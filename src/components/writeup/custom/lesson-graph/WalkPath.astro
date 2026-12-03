@@ -1,0 +1,550 @@
+---
+/**
+ * "Walk the path": a student learns a topic by walking a chain of steps, one
+ * at a time. The reader does the same on a small flowchart: Previous / Next
+ * buttons or the arrow keys move along it; the steps already walked fill in
+ * and what comes after the current step is outlined.
+ *
+ * The example is deliberately not medical: a flowchart about making tea,
+ * labelled as illustrative. The ordered list is the content and works
+ * without JS (every step open, in order); the script only adds the controls
+ * and folds the steps that are not current.
+ */
+import { drop } from "./geometry"
+
+interface Props {
+  lang: "en" | "es"
+  slug: string
+  data?: unknown
+  number?: number
+}
+
+const { lang } = Astro.props
+
+const W = 150
+const H = 44
+type Kind = "base" | "key" | "result"
+const steps: {
+  id: string
+  x: number
+  y: number
+  to: string[]
+  kind: Kind
+  en: [string, string]
+  es: [string, string]
+}[] = [
+  {
+    id: "fill",
+    x: 90,
+    y: 40,
+    to: ["boil"],
+    kind: "base",
+    en: ["Fill the kettle", "Water from the tap, as much as the cup needs."],
+    es: ["Llena la tetera", "Agua de la llave, la que necesite la taza."],
+  },
+  {
+    id: "boil",
+    x: 90,
+    y: 150,
+    to: ["pour"],
+    kind: "key",
+    en: ["Boil the water", "Nothing after this works until the water is hot."],
+    es: [
+      "Hierve el agua",
+      "Nada de lo que sigue funciona hasta que el agua esté caliente.",
+    ],
+  },
+  {
+    id: "warm",
+    x: 270,
+    y: 40,
+    to: ["pour"],
+    kind: "base",
+    en: [
+      "Warm the cup",
+      "A step with nothing before it: it can happen while the kettle works.",
+    ],
+    es: [
+      "Entibia la taza",
+      "Un paso sin nada antes: puede pasar mientras la tetera trabaja.",
+    ],
+  },
+  {
+    id: "pour",
+    x: 180,
+    y: 270,
+    to: ["steep"],
+    kind: "key",
+    en: [
+      "Pour the water over the tea",
+      "Two chains meet here: the hot water and the warm cup.",
+    ],
+    es: [
+      "Sirve el agua sobre el té",
+      "Aquí se juntan dos cadenas: el agua caliente y la taza tibia.",
+    ],
+  },
+  {
+    id: "steep",
+    x: 180,
+    y: 380,
+    to: ["tea"],
+    kind: "base",
+    en: ["Let it steep", "Wait."],
+    es: ["Deja reposar", "Espera."],
+  },
+  {
+    id: "tea",
+    x: 180,
+    y: 470,
+    to: [],
+    kind: "result",
+    en: ["Tea", "The end of the chain."],
+    es: ["Té", "El final de la cadena."],
+  },
+]
+const kinds = {
+  en: { base: "Base", key: "Key step", result: "Result" },
+  es: { base: "Base", key: "Paso clave", result: "Resultado" },
+}[lang]
+const byId = Object.fromEntries(steps.map((s) => [s.id, s]))
+const index = Object.fromEntries(steps.map((s, i) => [s.id, i]))
+// The longest label gets a wider box.
+const wide = (id: string) => (id === "pour" ? 200 : W)
+const box = (id: string) => ({ ...byId[id]!, w: wide(id), h: H })
+const edges = steps.flatMap((s) =>
+  s.to.map((to) => ({ from: s.id, to, ...drop(box(s.id), box(to)) }))
+)
+// Everything that comes after a step, in order.
+const after = (id: string): string[] => {
+  const seen = new Set<string>()
+  const walk = (x: string) =>
+    byId[x]!.to.forEach((n) => {
+      if (!seen.has(n)) {
+        seen.add(n)
+        walk(n)
+      }
+    })
+  walk(id)
+  return steps.map((s) => s.id).filter((s) => seen.has(s))
+}
+
+const t = {
+  en: {
+    flag: "Illustrative: a flowchart about making tea, not a lesson.",
+    list: "The steps, in order",
+    ctl: "Walk the path",
+    prev: "Previous step",
+    next: "Next step",
+    again: "Start again",
+    hint: "Arrow keys also work.",
+    after: "After this",
+    nothing: "Nothing: this is the end of the chain.",
+    now: "Step",
+    of: "of",
+  },
+  es: {
+    flag: "Ilustrativo: un diagrama sobre preparar té, no una lección.",
+    list: "Los pasos, en orden",
+    ctl: "Recorre el camino",
+    prev: "Paso anterior",
+    next: "Paso siguiente",
+    again: "Empezar de nuevo",
+    hint: "También funcionan las flechas del teclado.",
+    after: "Después de este",
+    nothing: "Nada: es el final de la cadena.",
+    now: "Paso",
+    of: "de",
+  },
+}[lang]
+const names = (ids: string[]) => ids.map((i) => byId[i]![lang][0]).join(", ")
+---
+
+<div
+  class="walk tone-ink"
+  data-walk
+  data-next={t.next}
+  data-again={t.again}
+  data-now={t.now}
+  data-of={t.of}
+>
+  <p class="meta walk-flag">{t.flag}</p>
+
+  <div class="walk-grid">
+    <svg class="walk-svg" viewBox="0 0 360 500" aria-hidden="true">
+      {edges.map((e) => (
+        <g class="edge" data-from={e.from} data-to={e.to}>
+          <path d={e.line} />
+          <path d={e.head} />
+        </g>
+      ))}
+      {steps.map((s, i) => (
+        <g
+          class="node"
+          data-id={s.id}
+          data-step={i}
+          data-kind={s.kind}
+          data-after={after(s.id)
+            .map((a) => index[a])
+            .join(" ")}
+        >
+          <rect
+            x={s.x - wide(s.id) / 2}
+            y={s.y - H / 2}
+            width={wide(s.id)}
+            height={H}
+            rx="3"
+          />
+          <text x={s.x} y={s.y + 4} text-anchor="middle">
+            {s[lang][0]}
+          </text>
+          <path
+            class="mark"
+            d={`M${s.x + wide(s.id) / 2 - 8} ${s.y - H / 2 - 8} l5 8 -5 8 -5 -8z`}
+          />
+        </g>
+      ))}
+    </svg>
+
+    <div class="walk-side">
+      <div class="walk-ctl" role="group" aria-label={t.ctl} hidden>
+        <button type="button" class="btn" data-prev>
+          {t.prev}
+        </button>
+        <span class="meta walk-count" data-count></span>
+        <button type="button" class="btn btn-main" data-forward>
+          {t.next}
+        </button>
+        <span class="meta walk-hint">{t.hint}</span>
+      </div>
+      <p class="sr-only" aria-live="polite" data-live></p>
+
+      <ol class="walk-list" aria-label={t.list}>
+        {steps.map((s, i) => (
+          <li class="step" data-step={i}>
+            <span class="step-num meta" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div class="step-main">
+              <h3 class="step-title">{s[lang][0]}</h3>
+              <p class="meta step-kind">{kinds[s.kind]}</p>
+              <div class="step-body">
+                <p>{s[lang][1]}</p>
+                <p class="step-after">
+                  <span class="meta">{t.after}:</span>{" "}
+                  {after(s.id).length ? names(after(s.id)) : t.nothing}
+                </p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* An ink plate inside the article: hairline border, the cover's corners. */
+  .walk {
+    padding: 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+    color: var(--title-color);
+  }
+
+  .walk-flag {
+    margin-bottom: 1.25rem;
+    color: var(--meta-color);
+  }
+
+  .walk-grid {
+    display: grid;
+    gap: 2rem 3rem;
+  }
+
+  .walk-svg {
+    display: block;
+    width: min(100%, 22rem);
+    height: auto;
+    justify-self: center;
+    overflow: visible;
+  }
+
+  .edge path {
+    fill: none;
+    stroke: var(--color-ice);
+    stroke-width: 1.4;
+    opacity: 0.35;
+    transition:
+      opacity 0.3s,
+      stroke-width 0.3s;
+  }
+
+  .edge[data-walked] path {
+    opacity: 1;
+    stroke-width: 2.4;
+  }
+
+  .node rect {
+    fill: #0a1024;
+    stroke: var(--color-ice);
+    stroke-opacity: 0.45;
+    stroke-width: 1.2;
+    transition:
+      fill 0.3s,
+      stroke-opacity 0.3s;
+  }
+
+  .node text {
+    fill: var(--color-ice);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: fill 0.3s;
+  }
+
+  .mark {
+    fill: var(--color-red);
+    opacity: 0;
+  }
+
+  .node[data-state="done"] rect {
+    fill: var(--color-cobalt);
+    stroke-opacity: 1;
+  }
+
+  .node[data-state="after"] rect {
+    stroke-opacity: 1;
+    stroke-dasharray: 5 4;
+  }
+
+  .node[data-state="current"] rect {
+    fill: var(--color-ice);
+    stroke-opacity: 1;
+    stroke-width: 3;
+  }
+
+  .node[data-state="current"] text {
+    fill: var(--color-navy);
+  }
+
+  .node[data-state="current"] .mark {
+    opacity: 1;
+  }
+
+  .walk-ctl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .walk-ctl[hidden] {
+    display: none;
+  }
+
+  .btn {
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border: 1px solid var(--color-ice);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--color-ice);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--color-ice) 16%, transparent);
+  }
+
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .btn-main {
+    background: var(--color-ice);
+    color: var(--color-navy);
+  }
+
+  .btn-main:hover:not(:disabled) {
+    background: #fff;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--color-ice);
+    outline-offset: 3px;
+  }
+
+  .walk-count {
+    min-width: 5.5rem;
+    text-align: center;
+    color: var(--title-color);
+  }
+
+  .walk-hint {
+    flex-basis: 100%;
+    color: var(--text-muted);
+  }
+
+  .walk-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: 0 0.75rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--rule);
+    transition: opacity 0.3s;
+  }
+
+  .step-num {
+    padding-top: 0.2rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+  }
+
+  .step-title {
+    font-size: 1.125rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .step-kind {
+    margin-top: 0.15rem;
+    color: var(--meta-color);
+  }
+
+  .step-body {
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+    text-wrap: pretty;
+  }
+
+  .step-after {
+    margin-top: 0.4rem;
+  }
+
+  /* With the script: the current step is open, the rest are folded to a line. */
+  .is-live .step:not([aria-current]) {
+    opacity: 0.6;
+  }
+
+  .is-live .step:not([aria-current]) .step-body,
+  .is-live .step:not([aria-current]) .step-kind {
+    display: none;
+  }
+
+  .is-live .step[aria-current] .step-num {
+    color: var(--color-ice);
+  }
+
+  .is-live .step[aria-current] {
+    border-top-color: var(--color-ice);
+  }
+
+  .is-live .step {
+    cursor: pointer;
+  }
+
+  @media (min-width: 48rem) {
+    .walk-grid {
+      grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .walk-svg {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+</style>
+
+<script>
+  /**
+   * Walks the path: sets the current step, marks the steps walked and those
+   * that come after, and answers the buttons and the arrow keys.
+   */
+  function walk(root: HTMLElement) {
+    if (root.classList.contains("is-live")) return
+    const nodes = Array.from(root.querySelectorAll<SVGGElement>(".node"))
+    const items = Array.from(root.querySelectorAll<HTMLElement>(".step"))
+    const edges = Array.from(root.querySelectorAll<SVGGElement>(".edge"))
+    const ctl = root.querySelector<HTMLElement>(".walk-ctl")!
+    const back = root.querySelector<HTMLButtonElement>("[data-prev]")!
+    const fwd = root.querySelector<HTMLButtonElement>("[data-forward]")!
+    const count = root.querySelector<HTMLElement>("[data-count]")!
+    const live = root.querySelector<HTMLElement>("[data-live]")!
+    const ids = nodes.map((n) => n.querySelector("text")!.textContent!)
+    const last = nodes.length - 1
+    let at = 0
+
+    const show = (next: number, announce: boolean) => {
+      at = Math.max(0, Math.min(last, next))
+      const after = (nodes[at]!.dataset.after ?? "")
+        .split(" ")
+        .filter(Boolean)
+        .map(Number)
+      nodes.forEach((n, i) =>
+        n.setAttribute(
+          "data-state",
+          i === at
+            ? "current"
+            : after.includes(i)
+              ? "after"
+              : i < at
+                ? "done"
+                : "later"
+        )
+      )
+      items.forEach((li, i) => {
+        if (i === at) li.setAttribute("aria-current", "step")
+        else li.removeAttribute("aria-current")
+      })
+      // An arrow is lit once it was walked: its end is at or behind the current step.
+      edges.forEach((e) => {
+        const to = nodes.find((n) => n.dataset.id === e.dataset.to)
+        e.toggleAttribute("data-walked", !!to && Number(to.dataset.step) <= at)
+      })
+      count.textContent = `${root.dataset.now} ${at + 1} ${root.dataset.of} ${last + 1}`
+      back.disabled = at === 0
+      fwd.textContent = at === last ? root.dataset.again! : root.dataset.next!
+      if (announce) live.textContent = `${count.textContent}: ${ids[at]}`
+    }
+    root.classList.add("is-live")
+    ctl.hidden = false
+    back.addEventListener("click", () => show(at - 1, true))
+    fwd.addEventListener("click", () => show(at === last ? 0 : at + 1, true))
+    nodes.forEach((n, i) => n.addEventListener("click", () => show(i, true)))
+    items.forEach((li, i) => li.addEventListener("click", () => show(i, true)))
+    root.addEventListener("keydown", (e) => {
+      const key = e.key
+      if (key === "ArrowRight") show(at + 1, true)
+      else if (key === "ArrowLeft") show(at - 1, true)
+      else if (key === "Home") show(0, true)
+      else if (key === "End") show(last, true)
+      else return
+      e.preventDefault()
+    })
+    show(0, false)
+  }
+
+  const run = () =>
+    document.querySelectorAll<HTMLElement>("[data-walk]").forEach(walk)
+  run()
+  document.addEventListener("astro:page-load", run)
+</script>

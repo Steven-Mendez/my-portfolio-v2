@@ -47,14 +47,14 @@ export const experience: readonly ExperienceEntry[] = [
     },
     bullets: {
       en: [
+        "Added LLM and RAG features to client products with vector retrieval on pgvector and Qdrant.",
         "Took features from first endpoint to production across client codebases by building Python REST APIs (FastAPI, Django, Flask) and the React interfaces on top of them.",
         "Ran client workloads on AWS (Lambda, ECS, S3, RDS, SQS, CloudWatch) with the infrastructure defined in Docker and Terraform and CI pipelines handling deployment.",
-        "Added LLM and RAG features to client products with vector retrieval on pgvector and Qdrant.",
       ],
       es: [
+        "Añadí funcionalidades LLM y RAG a productos de clientes con recuperación vectorial sobre pgvector y Qdrant.",
         "Llevé funcionalidades del primer endpoint a producción en varios codebases de clientes construyendo APIs REST en Python (FastAPI, Django, Flask) y sus interfaces en React.",
         "Diseñé y operé la infraestructura en AWS (Lambda, ECS, S3, RDS, SQS, CloudWatch) de los proyectos de clientes, definida en Docker y Terraform, con despliegues por pipelines de CI.",
-        "Añadí funcionalidades LLM y RAG a productos de clientes con recuperación vectorial sobre pgvector y Qdrant.",
       ],
     },
     stack: [
@@ -101,8 +101,8 @@ export const experience: readonly ExperienceEntry[] = [
     stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "AWS", "ETL"],
   },
   {
-    short: "EdTech",
-    company: { en: "US EdTech company", es: "Empresa EdTech de EE. UU." },
+    short: "MILRD",
+    company: { en: "MILRD AI", es: "MILRD AI" },
     role: {
       en: "Full Stack & AI Engineer",
       es: "Ingeniero Full Stack e IA",
@@ -114,19 +114,19 @@ export const experience: readonly ExperienceEntry[] = [
     start: "2025-03",
     end: "2025-12",
     summary: {
-      en: "Direct contract held alongside WERN with their authorization. The company's name is under NDA.",
-      es: "Contrato directo en paralelo a WERN y con su autorización. El nombre de la empresa está bajo NDA.",
+      en: "US company that builds AI copilots for teaching. A direct contract, held alongside WERN with their authorization.",
+      es: "Empresa de EE. UU. que construye copilotos de IA para la enseñanza. Contrato directo, en paralelo a WERN y con su autorización.",
     },
     bullets: {
       en: [
-        "Built an LLM benchmark and evaluation harness that runs models through 20-50 computer-use tasks and scores their output.",
-        "Delivered Generative AI features and LMS integrations on LLMs and RAG, retrieving learning content with pgvector, from the user interface to the services behind it.",
-        "Shipped full-stack features into the client's production codebase on two-week sprints inside their engineering team.",
+        "Built the web platform their team uses to run a computer-use benchmark on AWS: it puts models through 20-50 tasks, scores the results and lets anyone write a new task without code.",
+        "Built the flowchart editor of their virtual training platform, with AI generation, and delivered generative AI features on LLMs and RAG with pgvector inside their engineering team, on two-week sprints.",
+        "Built Vidlog from start to finish: a desktop app that records gameplay with the player's inputs, and the backend that stores and analyses it as machine-learning data.",
       ],
       es: [
-        "Construí un benchmark y harness de evaluación de LLM que ejecuta 20-50 tareas de computer-use con los modelos y califica sus resultados.",
-        "Entregué funcionalidades de IA generativa e integraciones con el LMS sobre LLM y RAG, recuperando contenido de aprendizaje con pgvector, desde la interfaz hasta los servicios.",
-        "Entregué funcionalidades full stack en el código de producción del cliente en sprints de dos semanas.",
+        "Construí la plataforma web con la que su equipo corre un benchmark de computer-use en AWS: pasa los modelos por 20-50 tareas, califica los resultados y deja que cualquiera escriba una tarea nueva sin código.",
+        "Construí el editor de diagramas de su plataforma de entrenamiento virtual, con generación por IA, y entregué funcionalidades de IA generativa sobre LLM y RAG con pgvector dentro de su equipo de ingeniería, en sprints de dos semanas.",
+        "Construí Vidlog de principio a fin: una app de escritorio que graba partidas con las entradas del jugador, y el backend que las guarda y las analiza como datos de machine learning.",
       ],
     },
     stack: [

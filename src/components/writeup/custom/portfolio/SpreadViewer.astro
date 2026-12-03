@@ -1,0 +1,314 @@
+---
+/**
+ * The spread viewer: real captures of this site (taken from the running
+ * page, one set per language) set as two-page spreads on the article's
+ * paper, with "side A / side B" captions and hairline crop marks. Side A is the home
+ * page and Work; side B is Experience and Stack. Without JavaScript both
+ * spreads are shown one under the other; with it, the tabs show one at a
+ * time. Each page opens in the page's lightbox (`data-zoom`).
+ */
+import { getImage, Picture } from "astro:assets"
+import type { ImageMetadata } from "astro"
+import Diamond from "@/components/hero/Diamond.astro"
+import type { Lang } from "@/i18n/ui"
+import heroEn from "@/assets/work/portfolio/hero.jpg"
+import heroEs from "@/assets/work/portfolio/hero-es.jpg"
+import workEn from "@/assets/work/portfolio/work.jpg"
+import workEs from "@/assets/work/portfolio/work-es.jpg"
+import expEn from "@/assets/work/portfolio/experience.jpg"
+import expEs from "@/assets/work/portfolio/experience-es.jpg"
+import stackEn from "@/assets/work/portfolio/stack.jpg"
+import stackEs from "@/assets/work/portfolio/stack-es.jpg"
+
+interface Props {
+  lang: Lang
+  slug: string
+  data?: unknown
+  number: number
+}
+const { lang } = Astro.props
+
+type L<T> = { en: T; es: T }
+interface Page {
+  image: L<ImageMetadata>
+  name: L<string>
+  alt: L<string>
+}
+const spreads: { side: string; label: L<string>; pages: [Page, Page] }[] = [
+  {
+    side: "A",
+    label: { en: "Side A", es: "Lado A" },
+    pages: [
+      {
+        image: { en: heroEn, es: heroEs },
+        name: { en: "The home page", es: "La página de inicio" },
+        alt: {
+          en: "The home page: the name STEVEN MENDEZ split around a portrait in cobalt blue and smoke",
+          es: "La página de inicio: el nombre STEVEN MENDEZ partido alrededor de un retrato en azul cobalto y humo",
+        },
+      },
+      {
+        image: { en: workEn, es: workEs },
+        name: { en: "Work", es: "Proyectos" },
+        alt: {
+          en: "The Work section: a title and a red line, two rows of filters and a grid of project tiles with a picture, a year and a title each",
+          es: "La sección de Proyectos: un título y una línea roja, dos filas de filtros y una cuadrícula de tarjetas con imagen, año y título",
+        },
+      },
+    ],
+  },
+  {
+    side: "B",
+    label: { en: "Side B", es: "Lado B" },
+    pages: [
+      {
+        image: { en: expEn, es: expEs },
+        name: { en: "Experience", es: "Experiencia" },
+        alt: {
+          en: "The opening of the Experience section over a texture of blue fur, with the first role listed below",
+          es: "La apertura de la sección de Experiencia sobre una textura de piel azul, con el primer puesto debajo",
+        },
+      },
+      {
+        image: { en: stackEn, es: stackEs },
+        name: { en: "Stack", es: "Stack" },
+        alt: {
+          en: "The Stack section on paper: a bento grid of tools, each with its mark: models and SDKs, orchestration and agents, RAG, backend and cloud",
+          es: "La sección de Stack sobre papel: una cuadrícula tipo bento de herramientas, cada una con su marca: modelos y SDKs, orquestación y agentes, RAG, backend y nube",
+        },
+      },
+    ],
+  },
+]
+
+// What the lightbox opens: each capture at its own size.
+const zoomed = new Map<ImageMetadata, string>()
+for (const s of spreads)
+  for (const p of s.pages) {
+    const img = p.image[lang]
+    zoomed.set(
+      img,
+      (await getImage({ src: img, format: "webp", width: 1420 })).src
+    )
+  }
+const t = {
+  zoom: { en: "Enlarge", es: "Ampliar" },
+  tabs: { en: "Spreads", es: "Páginas dobles" },
+  page: { en: "p.", es: "p." },
+  cap: {
+    en: "Captures of the site, taken from the running page.",
+    es: "Capturas del sitio, tomadas de la página en funcionamiento.",
+  },
+}
+let n = 0
+---
+
+<div class="viewer" data-viewer>
+  <div class="viewer-bar">
+    <p class="meta">{t.cap[lang]}</p>
+    <div class="tabs" role="group" aria-label={t.tabs[lang]} hidden data-tabs>
+      {spreads.map((s, i) => (
+        <button
+          type="button"
+          class="tab meta"
+          aria-pressed={i === 0 ? "true" : "false"}
+          data-tab={i}
+        >
+          <Diamond size={9} />
+          {s.label[lang]}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  {spreads.map((s, i) => (
+    <section class="spread" data-spread={i} aria-label={s.label[lang]}>
+      <span class="crop c-tl" aria-hidden="true" />
+      <span class="crop c-tr" aria-hidden="true" />
+      <span class="crop c-bl" aria-hidden="true" />
+      <span class="crop c-br" aria-hidden="true" />
+      <div class="sheet-paper">
+        {s.pages.map((p) => {
+          n++
+          return (
+            <figure class="page">
+              <div class="page-media">
+                <Picture
+                  src={p.image[lang]}
+                  alt={p.alt[lang]}
+                  formats={["avif", "webp"]}
+                  fallbackFormat="jpg"
+                  widths={[540, 720, 1080]}
+                  sizes="(min-width: 64rem) 34rem, calc(100vw - 4rem)"
+                  loading="lazy"
+                  decoding="async"
+                  class="page-img"
+                />
+                <button
+                  type="button"
+                  class="page-zoom"
+                  aria-label={`${t.zoom[lang]}: ${p.name[lang]}`}
+                  data-zoom="image"
+                  data-zoom-src={zoomed.get(p.image[lang])}
+                  data-zoom-alt={p.alt[lang]}
+                />
+              </div>
+              <figcaption class="meta">
+                <span>
+                  {s.label[lang]} · {t.page[lang]} {n}
+                </span>
+                <span>{p.name[lang]}</span>
+              </figcaption>
+            </figure>
+          )
+        })}
+      </div>
+    </section>
+  ))}
+</div>
+
+<style>
+  .viewer {
+    padding-block: 0.25rem;
+  }
+  .viewer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .tabs[hidden] {
+    display: none;
+  }
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--title-color);
+    cursor: pointer;
+  }
+  .tab :global(svg) {
+    opacity: 0;
+  }
+  .tab[aria-pressed="true"] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .tab[aria-pressed="true"] :global(svg) {
+    opacity: 1;
+  }
+  .tab:focus-visible,
+  .page-zoom:focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+
+  .spread {
+    position: relative;
+    margin: 0.9rem 0.9rem 1.25rem;
+  }
+  .spread[hidden] {
+    display: none;
+  }
+  /* The sheet: two pages side by side on wide screens, on the article's paper. */
+  .sheet-paper {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--rule);
+  }
+  @media (min-width: 52rem) {
+    .sheet-paper {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      padding: 1.5rem;
+    }
+  }
+  .page {
+    margin: 0;
+  }
+  .page-media {
+    position: relative;
+    aspect-ratio: 1420 / 796;
+    background: var(--color-ink);
+    outline: 1px solid var(--rule);
+  }
+  .page-media :global(.page-img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .page-zoom {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* Hairline crop marks at the sheet's four corners. */
+  .crop {
+    position: absolute;
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 0 solid var(--rule);
+  }
+  .c-tl {
+    top: -0.9rem;
+    left: -0.9rem;
+    border-width: 0 1px 1px 0;
+  }
+  .c-tr {
+    top: -0.9rem;
+    right: -0.9rem;
+    border-width: 0 0 1px 1px;
+  }
+  .c-bl {
+    bottom: -0.9rem;
+    left: -0.9rem;
+    border-width: 1px 1px 0 0;
+  }
+  .c-br {
+    bottom: -0.9rem;
+    right: -0.9rem;
+    border-width: 1px 0 0 1px;
+  }
+</style>
+
+<script>
+  // Tabs show one spread at a time; they exist only with JavaScript.
+  for (const viewer of document.querySelectorAll<HTMLElement>(
+    "[data-viewer]"
+  )) {
+    const tabs = viewer.querySelector<HTMLElement>("[data-tabs]")
+    const buttons = [
+      ...viewer.querySelectorAll<HTMLButtonElement>("[data-tab]"),
+    ]
+    const spreads = [...viewer.querySelectorAll<HTMLElement>("[data-spread]")]
+    const show = (i: number) => {
+      spreads.forEach((s, k) => (s.hidden = k !== i))
+      buttons.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)))
+    }
+    buttons.forEach((b, i) => b.addEventListener("click", () => show(i)))
+    if (tabs) tabs.hidden = false
+    show(0)
+  }
+</script>

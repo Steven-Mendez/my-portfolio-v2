@@ -1,0 +1,202 @@
+---
+/**
+ * The fallback chain, as a horizontal band in two levels: between sources
+ * (official APIs first, scraping providers after) and inside one page (four
+ * ways to read it, in order). A rhombus marks each point where a step gives
+ * way to the next. Below the second level, a note that a record of which
+ * way worked shows when a store changed its page. On a phone the chain
+ * turns vertical. The figure caption says it is a drawing.
+ */
+import Diamond from "@/components/hero/Diamond.astro"
+import type { Lang } from "@/i18n/ui"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const tr = (en: string, es: string) => (lang === "es" ? es : en)
+
+const sources = [
+  {
+    name: tr("Official APIs", "APIs oficiales"),
+    sub: tr("first, where they exist", "primero, donde existen"),
+  },
+  {
+    name: tr("Scraping providers", "Proveedores de scraping"),
+    sub: "Oxylabs · Bright Data",
+  },
+]
+
+const reads = [
+  tr("Structured data", "Datos estructurados"),
+  tr("Attributes", "Atributos"),
+  tr("Selectors", "Selectores"),
+  tr("Patterns in the text", "Patrones en el texto"),
+]
+
+const levels = [
+  {
+    meta: tr("Level 1", "Nivel 1"),
+    title: tr("Between sources", "Entre fuentes"),
+    items: sources.map((s) => ({ name: s.name, sub: s.sub })),
+  },
+  {
+    meta: tr("Level 2", "Nivel 2"),
+    title: tr("Inside one page", "Dentro de una página"),
+    items: reads.map((name) => ({ name, sub: "" })),
+  },
+]
+const els = tr("else", "si no")
+---
+
+<div class="fb">
+  {levels.map((level) => (
+    <section class="fb-level">
+      <header class="fb-head">
+        <p class="meta">{level.meta}</p>
+        <h3 class="fb-title">{level.title}</h3>
+      </header>
+      <ol class="fb-chain">
+        {level.items.map((item, i) => (
+          <>
+            {i > 0 && (
+              <li class="fb-gap" aria-hidden="true">
+                <span class="fb-gap-line" />
+                <Diamond size={11} />
+                <span class="meta fb-else">{els}</span>
+              </li>
+            )}
+            <li class="fb-node">
+              <span class="meta fb-n tabular-nums">{i + 1}</span>
+              <span class="fb-name">{item.name}</span>
+              {item.sub && <span class="fb-sub">{item.sub}</span>}
+            </li>
+          </>
+        ))}
+      </ol>
+    </section>
+  ))}
+
+  <p class="fb-note">
+    <Diamond size={9} />
+    <span>
+      {tr(
+        "A record of which way worked. The day a store changes its page, it shows.",
+        "Un registro de cuál funcionó. El día que una tienda cambia su página, se nota."
+      )}
+    </span>
+  </p>
+</div>
+
+<style>
+  .fb {
+    display: grid;
+    gap: 2.25rem;
+    padding-block: 1rem;
+  }
+
+  .fb-level {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .fb-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.6rem;
+  }
+
+  .fb-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--title-color);
+  }
+
+  .fb-chain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fb-node {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.7rem;
+    align-content: center;
+    padding: 0.9rem 1rem;
+    border: 1px solid color-mix(in oklab, var(--color-ice) 38%, transparent);
+    border-radius: 0.5rem;
+    background: color-mix(in oklab, var(--color-ice) 5%, transparent);
+    min-width: 0;
+  }
+
+  .fb-n {
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+
+  .fb-name {
+    color: var(--title-color);
+    overflow-wrap: anywhere;
+  }
+
+  .fb-sub {
+    grid-column: 2;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .fb-gap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.1rem 0 0.1rem 1.4rem;
+  }
+
+  .fb-gap-line {
+    width: 1px;
+    height: 1.6rem;
+    background: color-mix(in oklab, var(--color-ice) 38%, transparent);
+  }
+
+  .fb-note {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--title-color);
+    font-size: 0.95rem;
+  }
+
+  @media (width >= 48rem) {
+    .fb-chain {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .fb-node {
+      flex: 1 1 0;
+    }
+
+    .fb-gap {
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 0.6rem;
+      gap: 0.35rem;
+    }
+
+    .fb-gap-line {
+      width: 1.2rem;
+      height: 1px;
+    }
+  }
+</style>

@@ -1,0 +1,170 @@
+---
+/**
+ * Fig: a drawing of a Claude Code session using Keepwell's MCP server, not a
+ * recording. Tool names, parameters and result fields are the real ones of
+ * keepwell-api (`get_monthly_summary`, `create_transaction`; the write tool
+ * saves a pending movement the person confirms in an app); the values are
+ * invented sample data, and results are trimmed with "…". The lines appear
+ * one after another once; with reduced motion, or without CSS animation, all
+ * are there.
+ */
+interface Props {
+  lang: "en" | "es"
+  slug: string
+  data?: unknown
+  number?: number
+}
+
+const { lang } = Astro.props
+const en = lang === "en"
+
+type Kind = "you" | "call" | "out" | "ai" | "sys"
+const lines: { kind: Kind; who: string; text: string }[] = [
+  {
+    kind: "sys",
+    who: "mcp",
+    text: "keepwell · OAuth 2.1 + PKCE · scopes: read, write",
+  },
+  {
+    kind: "you",
+    who: en ? "you" : "tú",
+    text: en ? "How much did I spend this month?" : "¿Cuánto gasté este mes?",
+  },
+  {
+    kind: "call",
+    who: "call",
+    text: 'get_monthly_summary({ month: "2026-12" })',
+  },
+  {
+    kind: "out",
+    who: "→",
+    text: '{ currency: "USD", income: "450.00", expense: "72.70", spending_by_category: [{ category: "Groceries", amount: "54.20" }, …] }',
+  },
+  {
+    kind: "ai",
+    who: "claude",
+    text: en
+      ? "You spent $72.70 in December, $54.20 of it on groceries."
+      : "Gastaste $72.70 en diciembre, $54.20 en supermercado.",
+  },
+  {
+    kind: "you",
+    who: en ? "you" : "tú",
+    text: en
+      ? "Record a $4.50 coffee from my checking account."
+      : "Anota un café de $4.50 desde mi cuenta corriente.",
+  },
+  {
+    kind: "call",
+    who: "call",
+    text: 'create_transaction({ id: "…", kind: "expense", amount: "4.50", currency: "USD", account_id: "…", description: "Coffee", date: "2026-12-02" })',
+  },
+  {
+    kind: "out",
+    who: "→",
+    text: '{ status: "pending_confirmation", amount: { amount: "4.50", currency: "USD" }, description: "Coffee", … }',
+  },
+  {
+    kind: "ai",
+    who: "claude",
+    text: en
+      ? "Saved as pending. It counts once you confirm it in Keepwell."
+      : "Guardado como pendiente. Cuenta cuando lo confirmes en Keepwell.",
+  },
+]
+const alt = en
+  ? "Drawing of a Claude Code session, not a recording. The person asks how much they spent this month; Claude calls get_monthly_summary with month 2026-12 and answers that it was $72.70, $54.20 of it on groceries. Then the person asks to record a $4.50 coffee; Claude calls create_transaction, which returns status pending_confirmation, and says it counts once the person confirms it in Keepwell. All values are invented."
+  : "Dibujo de una sesión de Claude Code, no una grabación. La persona pregunta cuánto gastó este mes; Claude llama a get_monthly_summary con month 2026-12 y responde que fueron $72.70, $54.20 en supermercado. Luego pide anotar un café de $4.50; Claude llama a create_transaction, que devuelve status pending_confirmation, y dice que cuenta cuando la persona lo confirme en Keepwell. Todos los valores son inventados."
+---
+
+<div class="kw-term tone-ink" role="img" aria-label={alt}>
+  <ol class="kw-lines" aria-hidden="true">
+    {lines.map((l, i) => (
+      <li class={`kw-l kw-${l.kind}`} style={`--i:${i}`}>
+        <span class="meta kw-who">{l.who}</span>
+        <span class="kw-txt">{l.text}</span>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .kw-term {
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
+    padding: clamp(0.9rem, 4cqw, 1.5rem);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.75rem;
+    line-height: 1.55;
+  }
+
+  .kw-lines {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .kw-l {
+    display: grid;
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+
+  .kw-who {
+    font-size: 0.625rem;
+  }
+
+  .kw-txt {
+    overflow-wrap: anywhere;
+    color: var(--text-muted);
+  }
+
+  .kw-you .kw-txt,
+  .kw-ai .kw-txt {
+    color: var(--title-color);
+    font-family: var(--font-sans, inherit);
+    font-size: 0.875rem;
+  }
+
+  .kw-call .kw-txt {
+    color: var(--color-ice);
+  }
+
+  .kw-sys {
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .kw-ai .kw-who {
+    color: var(--title-color);
+  }
+
+  @media (max-width: 30rem) {
+    .kw-l {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.1rem;
+    }
+  }
+
+  /* Each line wipes in from the left, one after another, once. */
+  @media (prefers-reduced-motion: no-preference) {
+    .kw-l {
+      animation: kw-type 0.9s steps(24, end) both;
+      animation-delay: calc(0.5s + var(--i) * 1.1s);
+    }
+  }
+
+  @keyframes kw-type {
+    from {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0;
+    }
+    1% {
+      opacity: 1;
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+  }
+</style>

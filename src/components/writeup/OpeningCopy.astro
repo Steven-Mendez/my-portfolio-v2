@@ -1,0 +1,56 @@
+---
+/**
+ * The default opening's words: the kicker (Work, track number, reading
+ * time), the project's name as the page's h1 and the lead. A page's own
+ * `Opening.astro` may use it to keep the shared voice and put its own piece
+ * around it; if it writes its own title it must still be the only h1, with
+ * `id="writeup-title"`.
+ */
+import Diamond from "@/components/hero/Diamond.astro"
+
+interface Props {
+  /** "Work 03": the kicker's label. */
+  label: string
+  /** "4 min read". */
+  note: string
+  title: string
+  lead: string
+}
+
+const { label, note, title, lead } = Astro.props
+---
+
+<p class="meta writeup-kicker" data-reveal>
+  <Diamond size={9} />
+  <span>{label}</span>
+  <span aria-hidden="true">·</span>
+  <span>{note}</span>
+</p>
+<h1 id="writeup-title" class="writeup-title type-display" data-reveal>
+  {title}
+</h1>
+<p class="writeup-lead type-lead" data-reveal>
+  {lead}
+</p>
+
+<style>
+  .writeup-kicker {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    color: var(--title-color);
+  }
+
+  .writeup-title {
+    margin-top: var(--spacing-head-sm);
+    color: var(--title-color);
+  }
+
+  .writeup-lead {
+    max-width: 34rem;
+    margin-top: var(--spacing-inner);
+    color: var(--text-muted);
+    text-wrap: pretty;
+  }
+</style>

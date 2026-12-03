@@ -4,7 +4,7 @@
  * 12-column section grid, with the content in the rows below it:
  *
  *   watermark  the index, very large and very faint (from sm)
- *   kicker     diamond + short mono label ——— note ............... index
+ *   kicker     diamond + (optional) mono label ——— note ......... index
  *   title      large light uppercase display (the h2)
  *   intro      one muted sentence under it (optional; unused today)
  *   rule       the red hairline with the diamond, drawn on scroll
@@ -15,11 +15,15 @@
  * index at the end of the kicker row. number → kicker, kicker → title and
  * title → rule are all --spacing-head, in both layouts and at every width.
  *
+ * The section title is the nav label, so the kicker's text label would only
+ * repeat the h2 right below it: it renders only when `label` differs from
+ * `title`. Otherwise the kicker keeps the diamond, the note and the index.
+ *
  * Two layouts. `full` (default) spans the 12 columns and the content goes
  * in the rows below. `aside` takes the first four columns on lg and sticks
  * while the content beside it scrolls; there (lg only) its title steps down
- * to --text-display-sm, because "Certificaciones" is wider than four, or
- * five, columns at the display size. Below lg it is the full layout.
+ * to --text-display-sm, because long section words are wider than four
+ * columns at the display size. Below lg it is the full layout.
  *
  * `note` is one real fact about the section ("3 roles · 2023–present"),
  * set at the end of a grey hairline that only exists with it (a second
@@ -39,8 +43,8 @@ interface Props {
   /** id of the h2, referenced by the section's aria-labelledby. */
   titleId: string
   title: string
-  /** Short mono label in the kicker row (the nav name). */
-  label: string
+  /** Short mono label in the kicker row. Hidden when it equals `title`. */
+  label?: string
   /** One real fact in the kicker, e.g. "3 roles · 2023–present". */
   note?: string
   /** One muted sentence under the title. No section uses it today. */
@@ -62,6 +66,7 @@ const {
   as: Heading = "h2",
 } = Astro.props
 const aside = layout === "aside"
+const showLabel = !!label && label !== title
 ---
 
 <header
@@ -84,7 +89,7 @@ const aside = layout === "aside"
   >
     <span class="section-kicker-label flex items-center gap-2.5">
       <Diamond size={9} />
-      <span data-section-label>{label}</span>
+      {showLabel && <span data-section-label>{label}</span>}
     </span>
     {/* The hairline leads to the note, so it only appears with one. */}
     {note && <span class="section-kicker-line" data-section-line />}

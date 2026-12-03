@@ -1,0 +1,308 @@
+---
+/**
+ * One row of the session log, used by the session player.
+ * The spoken text is the real Spanish original (`lang="es"`), typed in by
+ * `typing.ts`; on the English page its translation sits under it, labelled.
+ * Text of the app (`ui`) is in the page's language. With `margin`, the
+ * author's note on who decides what sits beside the line.
+ */
+import { speakerLabel, type Row } from "./session"
+
+interface Props {
+  row: Row
+  lang: "en" | "es"
+  margin?: boolean
+}
+
+const { row, lang, margin = false } = Astro.props
+const who = speakerLabel[row.who][lang]
+// Interviewer and candidate speak in bubbles; the rest are ledger entries.
+const spoken = row.who === "interviewer" || row.who === "candidate"
+const gloss = lang === "en"
+const glossLabel = "EN"
+---
+
+<li class="row" data-row data-who={row.who} data-margin={margin || undefined}>
+  {margin && (
+    <p class="note">
+      <span class="note-mark" aria-hidden="true"></span>
+      {row.note[lang]}
+    </p>
+  )}
+  <div class:list={["entry", spoken ? "bubble" : "ledger"]}>
+    <p class="head meta">
+      {row.time && <time class="stamp">{row.time}</time>}
+      <span class="who">{who}</span>
+    </p>
+    {row.ui && <p class="ui">{row.ui[lang]}</p>}
+    {row.items && (
+      <ol class="topics" lang="es">
+        {row.items.map((item, i) => (
+          <li>
+            <span class="n" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span>
+              {item.es}
+              {gloss && (
+                <span class="gloss-inline" lang="en">
+                  {" "}
+                  · {item.en}
+                </span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ol>
+    )}
+    {row.say && (
+      <>
+        <p class="say" lang="es" data-typed>
+          {row.say.es}
+        </p>
+        {gloss && (
+          <p class="gloss" lang="en">
+            <span class="meta">{glossLabel}</span>
+            {row.say.en}
+          </p>
+        )}
+      </>
+    )}
+    {row.extra && (
+      <div class="extra">
+        <p class="meta extra-label">{row.extra.label[lang]}</p>
+        <p class="say" lang="es" data-typed>
+          {row.extra.say.es}
+        </p>
+        {gloss && (
+          <p class="gloss" lang="en">
+            <span class="meta">{glossLabel}</span>
+            {row.extra.say.en}
+          </p>
+        )}
+      </div>
+    )}
+  </div>
+</li>
+
+<style>
+  .row {
+    display: grid;
+    gap: 0.6rem;
+    min-width: 0;
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease;
+  }
+
+  /* Rows wait, invisible, until their turn (only when the script has run). */
+  .row[data-state="wait"] {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  .row[data-state="wait"] .gloss,
+  .row[data-state="typing"] .gloss,
+  .row[data-state="wait"] .gloss-inline,
+  .row[data-state="typing"] .gloss-inline {
+    opacity: 0;
+  }
+
+  .gloss,
+  .gloss-inline {
+    transition: opacity 0.4s ease;
+  }
+
+  .note {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    text-wrap: pretty;
+  }
+
+  /* The margin note's red rhombus, the page's small mark. */
+  .note-mark {
+    position: absolute;
+    top: 0.3em;
+    left: 0;
+    width: 0.4rem;
+    height: 0.6rem;
+    background: var(--color-red);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  .entry {
+    min-width: 0;
+    max-width: 44rem;
+  }
+
+  .bubble {
+    padding: 0.8rem 1rem 0.95rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+    background: color-mix(in oklab, var(--color-ice) 5%, transparent);
+  }
+
+  /* The interviewer's corner is square; the candidate's is, on the other side. */
+  .row[data-who="interviewer"] .bubble {
+    border-top-left-radius: 0.2rem;
+  }
+
+  .row[data-who="candidate"] .bubble {
+    border-top-right-radius: 0.2rem;
+    background: color-mix(in oklab, var(--color-cobalt) 38%, transparent);
+    border-color: color-mix(in oklab, var(--color-ice) 22%, transparent);
+  }
+
+  .row[data-who="candidate"] .entry {
+    justify-self: end;
+  }
+
+  .ledger {
+    padding: 0.7rem 0 0.2rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .row:first-child .ledger {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .stamp {
+    color: var(--title-color);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .who {
+    color: var(--meta-color);
+  }
+
+  .ui {
+    margin-bottom: 0.4rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--title-color);
+  }
+
+  .say {
+    position: relative;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--title-color);
+    text-wrap: pretty;
+  }
+
+  .gloss {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--rule);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .gloss .meta {
+    margin-right: 0.5rem;
+  }
+
+  .gloss-inline {
+    color: var(--text-muted);
+  }
+
+  .extra {
+    margin-top: 0.75rem;
+    padding-left: 0.8rem;
+    border-left: 1px solid var(--color-ice-muted);
+  }
+
+  .extra-label {
+    margin-bottom: 0.25rem;
+  }
+
+  .topics {
+    display: grid;
+    gap: 0.3rem;
+    margin-top: 0.1rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--title-color);
+  }
+
+  .topics li {
+    display: grid;
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+  }
+
+  .n {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.9;
+    color: var(--meta-color);
+  }
+
+  /* The typed part and the hidden rest, made by the script. */
+  .say :global(.ia-sr) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .say :global(.ia-r) {
+    visibility: hidden;
+  }
+
+  .say[data-active] :global(.ia-t)::after {
+    content: "";
+    display: inline-block;
+    width: 0.5ch;
+    height: 1em;
+    margin-left: 1px;
+    vertical-align: -0.12em;
+    background: var(--color-ice);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .say[data-active] :global(.ia-t)::after {
+      animation: ia-blink 0.9s steps(1) infinite;
+    }
+  }
+
+  @keyframes ia-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row {
+      transition: none;
+    }
+  }
+
+  /* Margin notes: beside the line on wide screens, above it on phones. */
+  @media (width >= 48rem) {
+    .row[data-margin] {
+      grid-template-columns: 13.5rem minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .row[data-margin] .note {
+      position: sticky;
+      top: 0.5rem;
+    }
+  }
+</style>

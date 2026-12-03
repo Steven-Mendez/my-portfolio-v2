@@ -1,0 +1,262 @@
+---
+/**
+ * The "Trust This Dupe" block of the app (public App Store crops) beside
+ * annotations that tie each line the shopper sees to the field the owner
+ * of this page added to the API. Numbered rhombus marks sit over the
+ * detail at the height of each line.
+ */
+import { getImage, Image } from "astro:assets"
+import phone from "@/assets/work/dupely/phone-5.jpg"
+import detail from "@/assets/work/dupely/trust.jpg"
+import type { Lang } from "@/i18n/ui"
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const tr = (en: string, es: string) => (lang === "es" ? es : en)
+
+const phoneFull = await getImage({ src: phone, format: "webp", width: 1100 })
+const detailFull = await getImage({ src: detail, format: "webp", width: 1010 })
+const phoneAlt = tr(
+  "A screen of the Dupely app, from its public App Store listing: a match with savings, reviews and rating, and the Trust This Dupe block below them.",
+  "Una pantalla de la app de Dupely, de su ficha pública en la App Store: una coincidencia con ahorro, reseñas y calificación, y debajo el bloque Trust This Dupe."
+)
+const detailAlt = tr(
+  "Detail of the Trust This Dupe block: bought in past month, 800 plus; seller rating, 90 percent; shoppers usually keep this item.",
+  "Detalle del bloque Trust This Dupe: comprado el último mes, más de 800; calificación del vendedor, 90 por ciento; quienes compran suelen quedarse con el artículo."
+)
+
+// `top` is the height of the line in the detail picture, as a share of it.
+const rows = [
+  {
+    top: 69.1,
+    seen: "Bought in past month: 800+",
+    field: tr("Units sold in a month", "Unidades vendidas en un mes"),
+  },
+  {
+    top: 78.8,
+    seen: "Seller Rating: 90%",
+    field: tr("Seller information", "Información del vendedor"),
+  },
+  {
+    top: 88.7,
+    seen: "Shoppers usually keep this item",
+    field: tr(
+      "Whether shoppers keep the item",
+      "Si quienes compran se quedan con el artículo"
+    ),
+  },
+]
+---
+
+<div class="ts">
+  <div class="ts-pics">
+    <div class="ts-phone">
+      <div class="ts-media">
+        <Image
+          src={phone}
+          alt={phoneAlt}
+          widths={[360, 540, 720]}
+          sizes="(min-width: 36rem) 11rem, 12rem"
+          loading="lazy"
+          class="ts-img"
+        />
+        <button
+          type="button"
+          class="ts-zoom"
+          aria-label={tr("Enlarge image", "Ampliar imagen")}
+          data-zoom="image"
+          data-zoom-src={phoneFull.src}
+          data-zoom-alt={phoneAlt}
+        ></button>
+      </div>
+    </div>
+
+    <div class="ts-media ts-detail">
+      <Image
+        src={detail}
+        alt={detailAlt}
+        widths={[540, 800, 1010]}
+        sizes="(min-width: 36rem) 30rem, calc(100vw - 2rem)"
+        loading="lazy"
+        class="ts-img"
+      />
+      {rows.map((r, i) => (
+        <span class="ts-mark" style={`top:${r.top}%`} aria-hidden="true">
+          <svg width="14" height="21" viewBox="0 0 8 12">
+            <path d="M4 0 8 6 4 12 0 6Z" />
+          </svg>
+          <b>{i + 1}</b>
+        </span>
+      ))}
+      <button
+        type="button"
+        class="ts-zoom"
+        aria-label={tr("Enlarge image", "Ampliar imagen")}
+        data-zoom="image"
+        data-zoom-src={detailFull.src}
+        data-zoom-alt={detailAlt}
+      ></button>
+    </div>
+  </div>
+
+  <ol class="ts-notes">
+    {rows.map((r, i) => (
+      <li class="ts-note">
+        <span class="meta ts-i tabular-nums" aria-hidden="true">
+          {String(i + 1).padStart(2, "0")}
+        </span>
+        <p class="ts-seen">
+          <span class="meta">{tr("The shopper sees", "Quien compra ve")}</span>
+          <span lang="en">{r.seen}</span>
+        </p>
+        <p class="ts-field">
+          <span class="meta">
+            {tr("Field added to the API", "Campo agregado a la API")}
+          </span>
+          <span>{r.field}</span>
+        </p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .ts {
+    display: grid;
+    gap: 1.5rem;
+    margin-block: 1rem;
+  }
+
+  /* Phone and detail share one height: their widths follow their aspect
+     ratios (720x1314 and 1010x690), so the pair fills the column. */
+  .ts-pics {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .ts-phone {
+    width: min(12rem, 100%);
+  }
+
+  .ts-media {
+    position: relative;
+  }
+
+  .ts :global(.ts-img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    border: 1px solid var(--rule);
+  }
+
+  .ts-zoom {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    border-radius: 1rem;
+    background: transparent;
+    cursor: zoom-in;
+  }
+
+  /* Marks sit at the right of each line, over the card's empty white. */
+  .ts-mark {
+    position: absolute;
+    left: 78%;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .ts-mark svg {
+    fill: var(--color-red);
+  }
+
+  .ts-mark b {
+    font: 500 0.75rem var(--font-mono);
+    color: var(--color-paper-ink);
+  }
+
+  .ts-notes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .ts-note {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.25rem 0.75rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ts-i {
+    grid-row: 1 / 3;
+    padding-top: 0.15rem;
+  }
+
+  .ts-seen,
+  .ts-field {
+    display: grid;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .ts-seen span:last-child {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .ts-field span:last-child {
+    color: var(--title-color);
+  }
+
+  @media (width >= 36rem) {
+    .ts-pics {
+      grid-template-columns: 0.548fr 1.464fr;
+      gap: 1.5rem;
+    }
+
+    .ts-phone {
+      width: 100%;
+    }
+
+    .ts-phone .ts-media,
+    .ts-detail {
+      height: 100%;
+    }
+
+    .ts-pics :global(.ts-img) {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ts-notes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      border-top: 0;
+    }
+
+    .ts-note {
+      grid-template-columns: 1fr;
+      align-content: start;
+      gap: 0.25rem;
+      padding: 0.75rem 0 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 0;
+    }
+
+    .ts-i {
+      grid-row: auto;
+      padding: 0 0 0.35rem;
+    }
+  }
+</style>

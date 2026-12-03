@@ -1,0 +1,574 @@
+---
+/**
+ * The builder as an annotated wireframe: a drawing of its layout (toolbar,
+ * canvas with two subgraphs, side drawer for the selected step), not a
+ * capture of the product. Six numbered pins point at the parts the write-up
+ * describes; the numbered list under it says what each one does. Pointing at
+ * or focusing an item in the list outlines its part of the drawing. The
+ * drawing is hidden from screen readers (the list carries the words).
+ * Labels in the drawing are generic, not the product's own.
+ */
+interface Props {
+  lang: "en" | "es"
+  slug: string
+  data?: unknown
+  number?: number
+}
+
+const { lang, data } = Astro.props
+const L = (en: string, es: string) => (lang === "en" ? en : es)
+
+// One step is "selected" in the drawing: step f, whose followers g, h and i are lit.
+const W = 76
+const H = 36
+const nodes: Record<string, [number, number]> = {
+  a: [62, 30],
+  b: [20, 106],
+  c: [104, 106],
+  d: [62, 182],
+  e: [62, 258],
+  f: [262, 30],
+  g: [230, 122],
+  h: [322, 122],
+  i: [276, 218],
+}
+const links: [string, string][] = [
+  ["a", "b"],
+  ["a", "c"],
+  ["b", "d"],
+  ["c", "d"],
+  ["d", "e"],
+  ["f", "g"],
+  ["f", "h"],
+  ["g", "i"],
+  ["h", "i"],
+]
+const lit = new Set(["f", "g", "h", "i"])
+const mid = (id: string, bottom: boolean): [number, number] => [
+  nodes[id]![0] + W / 2,
+  nodes[id]![1] + (bottom ? H : 0),
+]
+
+// The six notes come from the page's data, so the words are written once.
+const { notes } = data as {
+  notes: {
+    name: { en: string; es: string }
+    text: { en: string; es: string }
+  }[]
+}
+const items = notes.map((n) => [n.name[lang], n.text[lang]])
+---
+
+<div class="wfx" data-wfx>
+  <div class="wf" aria-hidden="true">
+    <div class="bar">
+      <span class="btn">{L("+ Node", "+ Nodo")}</span>
+      <span class="btn ai" data-r="4">
+        {L("Generate with AI", "Generar con IA")}
+        <b class="pin">4</b>
+      </span>
+      <span class="btn">{L("Subgraphs", "Subgrafos")}</span>
+      <span class="sel" data-r="3">
+        {L("Layout", "Orden")} ▾<b class="pin">3</b>
+      </span>
+      <span class="sel">{L("Topic", "Tema")} ▾</span>
+      <span class="grow"></span>
+      <span class="ro" data-r="5">
+        {L("Read only", "Solo lectura")}
+        <i class="sw"></i>
+        <b class="pin">5</b>
+      </span>
+      <span class="btn io" data-r="6">
+        {L("Import", "Importar")}
+      </span>
+      <span class="btn io" data-r="6">
+        {L("Export", "Exportar")}
+        <b class="pin">6</b>
+      </span>
+    </div>
+
+    <div class="main">
+      <div class="canvas">
+        <svg viewBox="0 0 420 300" preserveAspectRatio="xMidYMid meet">
+          <rect
+            class="grp"
+            data-r="1"
+            x="8"
+            y="8"
+            width="196"
+            height="284"
+            rx="6"
+          />
+          <rect
+            class="grp"
+            data-r="1"
+            x="216"
+            y="8"
+            width="196"
+            height="284"
+            rx="6"
+          />
+          {links.map(([a, b]) => {
+            const [x1, y1] = mid(a, true)
+            const [x2, y2] = mid(b, false)
+            return (
+              <path
+                class:list={["ln", lit.has(a) && "on"]}
+                data-r={lit.has(a) ? "2" : undefined}
+                d={`M${x1} ${y1} L${x2} ${y2 - 4}`}
+              />
+            )
+          })}
+          {Object.entries(nodes).map(([id, [x, y]]) => (
+            <g
+              class:list={[
+                "nd",
+                id === "f" && "sel-nd",
+                lit.has(id) && id !== "f" && "after",
+              ]}
+              data-r={lit.has(id) ? "2" : undefined}
+            >
+              <rect x={x} y={y} width={W} height={H} rx="4" />
+              <rect
+                class="bar1"
+                x={x + 10}
+                y={y + 11}
+                width="48"
+                height="5"
+                rx="2.5"
+              />
+              <rect
+                class="bar1"
+                x={x + 10}
+                y={y + 22}
+                width="30"
+                height="4"
+                rx="2"
+              />
+            </g>
+          ))}
+        </svg>
+        <span class="lab" style="left:3%;top:3%">
+          {L("Subgraph 1", "Subgrafo 1")}
+        </span>
+        <span class="lab" style="left:54%;top:3%">
+          {L("Subgraph 2", "Subgrafo 2")}
+        </span>
+        <b class="pin" style="left:44%;top:3%">
+          1
+        </b>
+        <b class="pin" style="left:78%;top:3%">
+          2
+        </b>
+      </div>
+
+      <div class="drawer">
+        <p class="cap">{L("Selected step", "Paso seleccionado")}</p>
+        <span class="field">
+          <i></i>
+        </span>
+        <span class="field tall">
+          <i></i>
+          <i class="s"></i>
+          <i></i>
+        </span>
+        <p class="cap">{L("Type", "Tipo")}</p>
+        <span class="chips">
+          <em>Base</em>
+          <em class="on">{L("Key step", "Paso clave")}</em>
+          <em>{L("Result", "Resultado")}</em>
+        </span>
+        <p class="cap">
+          {L("Steps that depend on it", "Pasos que dependen de él")}
+        </p>
+        <span class="dep" data-r="2">
+          <u></u>
+          <u class="s"></u>
+        </span>
+        <p class="cap saved">
+          {L("Saved automatically", "Guardado automático")}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <ol class="notes">
+    {items.map(([name, text], i) => (
+      <li class="note" data-n={i + 1}>
+        <b class="pin static" aria-hidden="true">
+          {i + 1}
+        </b>
+        <div>
+          <h3 class="note-name">{name}</h3>
+          <p class="note-text">{text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .wfx {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .wf {
+    overflow: hidden;
+    border: 1px solid color-mix(in oklab, var(--color-ice) 22%, transparent);
+    border-radius: 0.5rem;
+    background: var(--color-ink);
+    color: var(--color-ice);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.75rem;
+    border-bottom: 1px solid
+      color-mix(in oklab, var(--color-ice) 18%, transparent);
+  }
+
+  .grow {
+    flex: 1;
+  }
+
+  .btn,
+  .sel,
+  .ro {
+    position: relative;
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid color-mix(in oklab, var(--color-ice) 40%, transparent);
+    border-radius: 0.3rem;
+    background: #0a1024;
+    white-space: nowrap;
+  }
+
+  .ai {
+    background: var(--color-cobalt);
+  }
+
+  .ro {
+    border-color: transparent;
+    background: none;
+    color: var(--color-ice-muted);
+  }
+
+  .sw {
+    display: inline-block;
+    width: 1.7rem;
+    height: 0.95rem;
+    border-radius: 1rem;
+    background: var(--color-navy);
+    border: 1px solid color-mix(in oklab, var(--color-ice) 40%, transparent);
+    position: relative;
+  }
+
+  .sw::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--color-ice);
+  }
+
+  .pin {
+    position: absolute;
+    top: -0.55rem;
+    right: -0.4rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    background: var(--color-ice);
+    color: var(--color-navy);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  .main {
+    display: grid;
+  }
+
+  .canvas {
+    position: relative;
+    padding: 0.75rem;
+    background-image: radial-gradient(circle, #16203d 0 1px, transparent 1.4px);
+    background-size: 22px 22px;
+  }
+
+  .canvas svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .canvas .pin {
+    top: 0.45rem;
+    right: auto;
+    margin-left: 0.5rem;
+  }
+
+  .lab {
+    position: absolute;
+    margin: 0.7rem 0 0 0.9rem;
+    color: var(--color-ice-muted);
+    font-size: 10px;
+  }
+
+  .grp {
+    fill: none;
+    stroke: #6f87b3;
+    stroke-width: 1.2;
+    stroke-dasharray: 3 5;
+  }
+
+  .ln {
+    fill: none;
+    stroke: #6f87b3;
+    stroke-width: 1.4;
+  }
+
+  .ln.on {
+    stroke: var(--color-ice);
+    stroke-width: 2;
+  }
+
+  .nd rect:first-child {
+    fill: #0a1024;
+    stroke: #6f87b3;
+    stroke-width: 1.2;
+  }
+
+  .nd .bar1 {
+    fill: #3a4a70;
+  }
+
+  .nd.after rect:first-child {
+    fill: var(--color-navy);
+    stroke: var(--color-ice);
+  }
+
+  .nd.sel-nd rect:first-child {
+    fill: var(--color-cobalt);
+    stroke: var(--color-ice);
+    stroke-width: 2.4;
+  }
+
+  .drawer {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    padding: 0.9rem;
+    border-top: 1px solid color-mix(in oklab, var(--color-ice) 18%, transparent);
+  }
+
+  .cap {
+    margin: 0.5rem 0 0;
+    color: var(--color-ice-muted);
+    font-size: 10px;
+  }
+
+  .cap:first-child {
+    margin-top: 0;
+    color: var(--color-ice);
+  }
+
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.55rem;
+    border: 1px solid color-mix(in oklab, var(--color-ice) 28%, transparent);
+    border-radius: 0.3rem;
+    background: #0a1024;
+  }
+
+  .field i,
+  .dep u {
+    display: block;
+    height: 5px;
+    border-radius: 3px;
+    background: #3a4a70;
+  }
+
+  .field i {
+    width: 80%;
+  }
+
+  .field i.s,
+  .dep u.s {
+    width: 45%;
+  }
+
+  .field.tall {
+    padding-block: 0.7rem;
+  }
+
+  .chips {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .chips em {
+    padding: 0.25rem 0.55rem;
+    border: 1px solid color-mix(in oklab, var(--color-ice) 40%, transparent);
+    border-radius: 1rem;
+    font-style: normal;
+  }
+
+  .chips em.on {
+    background: var(--color-ice);
+    color: var(--color-navy);
+  }
+
+  .dep {
+    display: grid;
+    gap: 0.45rem;
+    padding: 0.3rem 0.2rem;
+  }
+
+  .dep u {
+    width: 70%;
+    background: var(--color-ice);
+    opacity: 0.8;
+  }
+
+  .dep u.s {
+    width: 50%;
+  }
+
+  .saved::before {
+    content: "";
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-ice);
+  }
+
+  /* The part of the drawing a note points at, outlined while the note is pointed at. */
+  [data-on="3"] .sel[data-r="3"],
+  [data-on="4"] .btn[data-r="4"],
+  [data-on="5"] .ro[data-r="5"],
+  [data-on="6"] .btn[data-r="6"],
+  [data-on="2"] .dep[data-r="2"] {
+    outline: 2px solid var(--color-ice);
+    outline-offset: 3px;
+  }
+
+  [data-on="1"] .grp {
+    stroke: var(--color-ice);
+    stroke-width: 2;
+    stroke-dasharray: 6 5;
+  }
+
+  [data-on="2"] .nd[data-r="2"] rect:first-child {
+    stroke: var(--color-ice);
+    stroke-width: 3;
+  }
+
+  .notes {
+    display: grid;
+    gap: 1.25rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+
+  .note {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    margin: -0.5rem;
+    border-radius: 0.3rem;
+  }
+
+  .note .pin.static {
+    position: static;
+    margin-top: 0.1rem;
+    background: var(--title-color);
+    color: var(--color-paper);
+  }
+
+  .note-name {
+    font-size: 1rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--title-color);
+  }
+
+  .note-text {
+    margin-top: 0.25rem;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    text-wrap: pretty;
+  }
+
+  .is-live .note {
+    cursor: default;
+  }
+
+  .note:hover,
+  .note:focus-visible {
+    background: color-mix(in oklab, var(--title-color) 6%, transparent);
+  }
+
+  .note:focus-visible {
+    outline: 2px solid var(--title-color);
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 40rem) {
+    .main {
+      grid-template-columns: minmax(0, 1fr) 14rem;
+    }
+
+    .drawer {
+      border-top: 0;
+      border-left: 1px solid
+        color-mix(in oklab, var(--color-ice) 18%, transparent);
+    }
+  }
+</style>
+
+<script>
+  /** Outlines the part of the drawing a note points at (pointer or focus). */
+  function wire() {
+    document.querySelectorAll<HTMLElement>("[data-wfx]").forEach((root) => {
+      if (root.classList.contains("is-live")) return
+      root.classList.add("is-live")
+      const wf = root.querySelector<HTMLElement>(".wf")!
+      root.querySelectorAll<HTMLElement>(".note").forEach((note) => {
+        note.tabIndex = 0
+        const on = () => wf.setAttribute("data-on", note.dataset.n!)
+        const off = () => wf.removeAttribute("data-on")
+        note.addEventListener("pointerenter", on)
+        note.addEventListener("pointerleave", off)
+        note.addEventListener("focus", on)
+        note.addEventListener("blur", off)
+      })
+    })
+  }
+  wire()
+  document.addEventListener("astro:page-load", wire)
+</script>

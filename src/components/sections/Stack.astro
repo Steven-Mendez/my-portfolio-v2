@@ -1,11 +1,38 @@
 ---
 /**
- * Stack — back on the booklet's paper after Work. The groups are numbered
- * tracks (the "01 / 02 / 03" row of the references): a diamond and index
- * over each label, a hairline under that head, and the tools listed below
- * as a tracklist, one name per row. Three across on lg. No bars, no
- * percentages.
+ * Stack — back on the booklet's paper after Work. A bento: one composed grid
+ * of cells of different size, tone and content, from `lg`. The ten groups
+ * are the cells, each with the same small head (diamond, index, label). The
+ * AI groups come first and take the big, dark cells; the general engineering
+ * tools follow as paper cells, one label per kind of tool, where the lesser
+ * tools are small chips:
+ *
+ *   models         ink cell, chips on the dark
+ *   orchestration  ink cell, chips on the dark (agents, MCP)
+ *   rag            cobalt cell, tall tiles; PostgreSQL carries its pgvector tag
+ *   backend        paper cell, the main tools as chips, the frameworks compact
+ *   data           paper cell, the databases (PostgreSQL is under RAG), chips
+ *   web            paper cell, React and Next.js as chips, mobile and the rest
+ *                  compact
+ *   cloud          paper cell: AWS with its services as bordered mono tags
+ *                  (the badges of Work), then the other tools as chips
+ *   observability  ink cell, the three tools as chips
+ *   languages      paper cell, Python, TypeScript and Rust as big tiles, the rest
+ *                  compact
+ *   daily          wide paper cell, the tools used every day as four tiles
+ *   numeral        ink cell, no group: the real count of tools listed in huge
+ *                  light mono, and the closing note ("not a closed list")
+ *
+ * Marks are monochrome inline SVG, read at build time from `simple-icons`
+ * and, for the brands it no longer ships, from `brand-marks.ts`. Every tool
+ * has its mark; the build fails on one without. No project counts, bars,
+ * percentages or years. Tiers: 1 column on phones, a 6-track grid from sm,
+ * the 12-column bento from lg. Every row of every tier is filled edge to
+ * edge: chips stretch to the cell's foot. Motion: `data-reveal="items"` on
+ * the grid; only hover colour moves.
  */
+import * as simpleIcons from "simple-icons"
+import { brandMarks } from "@/data/brand-marks"
 import Diamond from "@/components/hero/Diamond.astro"
 import SectionHeading from "./SectionHeading.astro"
 import { stack } from "@/data/skills"
@@ -19,6 +46,14 @@ interface Props {
 
 const { lang, index } = Astro.props
 const t = useTranslations(lang)
+
+const tools = stack.flatMap((g) => g.items)
+const total = tools.length
+
+type IconSet = Record<string, { path: string } | undefined>
+const icons: IconSet = { ...(simpleIcons as unknown as IconSet), ...brandMarks }
+for (const tool of tools)
+  if (!icons[tool.icon]) throw new Error(`No brand mark for: ${tool.name}`)
 ---
 
 <section
@@ -34,93 +69,385 @@ const t = useTranslations(lang)
       index={index}
     />
 
-    <ol class="stack-groups lg:col-span-12" data-reveal="items">
+    <div class="bento lg:col-span-12" data-reveal="items">
       {stack.map((group, i) => (
-        <li class="stack-group">
-          <div class="stack-head">
-            <p class="meta stack-no tabular-nums" aria-hidden="true">
+        <div class={`cell cell--${group.id}`}>
+          <div class="cell-head">
+            <p class="meta cell-no tabular-nums" aria-hidden="true">
               <Diamond size={9} />
               {String(i + 1).padStart(2, "0")}
             </p>
-            <h3 class="stack-label type-lead">{group.label[lang]}</h3>
+            <h3 class="cell-label type-lead">{group.label[lang]}</h3>
           </div>
-          <ul class="stack-items type-body">
-            {group.items.map((tool) => (
-              <li class="stack-tool">{tool.name}</li>
-            ))}
-          </ul>
-        </li>
+          {[
+            group.items.filter((x) => !x.compact),
+            group.items.filter((x) => x.compact),
+          ].map(
+            (list, n) =>
+              list.length > 0 && (
+                <ul class:list={["tools", n === 1 && "tools--compact"]}>
+                  {list.map((tool) => {
+                    const mark = icons[tool.icon]
+                    return (
+                      <li class:list={["tool", !mark && "tool--text"]}>
+                        {mark && (
+                          <svg
+                            class="tool-icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d={mark.path} />
+                          </svg>
+                        )}
+                        <span class="tool-name">{tool.name}</span>
+                        {tool.services && (
+                          <ul class="services" aria-label={t("stack.services")}>
+                            {tool.services.map((service) => (
+                              <li class="badge meta">{service}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ul>
+              )
+          )}
+        </div>
       ))}
-    </ol>
 
-    <p class="stack-note type-body lg:col-span-5" data-reveal>
-      {t("stack.note")}
-    </p>
+      <div class="cell cell--count">
+        <p class="count-figure tabular-nums">{total}</p>
+        <p class="meta count-label">{t("stack.count.label")}</p>
+        <p class="count-note type-body">{t("stack.note")}</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
-  .stack-groups {
+  .bento {
     display: grid;
-    gap: var(--spacing-row) 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
   }
 
-  .stack-head {
-    padding-bottom: 0.75rem;
+  .cell {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--rule);
+    background-color: color-mix(in oklab, white 35%, transparent);
+    color: var(--title-color);
+  }
+
+  /* Dark cells flip the role colours locally, as the ink sections do. */
+  .cell--count,
+  .cell--models,
+  .cell--observability,
+  .cell--orchestration {
+    --title-color: var(--color-ice);
+    --meta-color: var(--color-ice-muted);
+    --text-muted: var(--color-ice-muted);
+    --rule: color-mix(in oklab, var(--color-ice) 18%, transparent);
+    border-color: transparent;
+    background-color: var(--color-ink);
+  }
+
+  .cell--rag {
+    --title-color: var(--color-ice);
+    --meta-color: var(--color-ice-muted);
+    --text-muted: var(--color-ice-muted);
+    --rule: color-mix(in oklab, var(--color-ice) 28%, transparent);
+    border-color: transparent;
+    background-color: var(--color-cobalt);
+  }
+
+  /* Index and label share one line: a head costs one row, not two. */
+  .cell-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--rule);
   }
 
-  .stack-no {
+  .cell-no {
     display: flex;
     align-items: center;
     gap: 0.6rem;
   }
 
-  .stack-label {
-    margin-top: 1rem;
-    color: var(--title-color);
+  .cell-label {
+    min-width: 0;
   }
 
-  .stack-items {
+  /* The main tools: a grid whose rows stretch to the cell's foot, so a cell
+     taller than its content has no hole. */
+  .tools {
     display: grid;
-    gap: 0;
-    margin-top: var(--spacing-inner);
+    flex: 1;
+    grid-auto-rows: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
   }
 
-  .stack-tool {
-    padding-block: 0.375rem;
-    color: var(--title-color);
-    overflow-wrap: break-word;
+  /* An odd last chip takes the whole row. */
+  .tools > .tool:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
-  .stack-note {
-    max-width: 30rem;
-    color: var(--text-muted);
+  /* A tool: mark and name. Chips are the default. */
+  .tool {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--rule);
+    transition:
+      border-color 0.25s var(--ease-out-soft),
+      background-color 0.25s var(--ease-out-soft);
   }
 
+  .tool:hover {
+    border-color: var(--title-color);
+    background-color: color-mix(in oklab, var(--title-color) 6%, transparent);
+  }
+
+  .tool-icon {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    fill: currentColor;
+  }
+
+  .tool-name {
+    font-size: var(--text-body);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-body);
+    overflow-wrap: anywhere;
+  }
+
+  /* Phones: the chips are ~170px wide; tighter so a name stays whole. */
   @media (width < 40rem) {
-    .stack-tool {
-      padding-block: 0.3rem;
+    .tools:not(.tools--compact) .tool {
+      gap: 0.5rem;
+      padding: 0.5rem 0.5rem;
+    }
+
+    .tools:not(.tools--compact) .tool-name {
+      font-size: 0.9375rem;
     }
   }
 
+  /* The lesser tools: small chips that wrap, under the main ones. */
+  .tools--compact {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+  }
+
+  .tools--compact .tool {
+    gap: 0.4rem;
+    padding: 0.25rem 0.625rem;
+  }
+
+  .tools--compact .tool-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .tools--compact .tool-name {
+    font-size: 0.875rem;
+  }
+
+  /* Tools with a tag (AWS services, pgvector): the tags run under the name. */
+  .tool:has(.services) {
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+  }
+
+  .services {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .badge {
+    padding: 0.0625rem 0.4375rem;
+    border: 1px solid var(--rule);
+    color: var(--title-color);
+    text-transform: none;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  /* Cloud: AWS leads across the cell; an odd last chip takes the row. */
+  .cell--cloud .tools > .tool:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+
+  .cell--cloud .tools > .tool:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  /* Languages: Python and TypeScript as tall tiles with big marks. */
+  .cell--languages .tools:not(.tools--compact) .tool,
+  .cell--web .tools:not(.tools--compact) .tool,
+  .cell--daily .tool,
+  .cell--rag .tool {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    min-height: 5.5rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .cell--languages .tools:not(.tools--compact) .tool-icon,
+  .cell--web .tools:not(.tools--compact) .tool-icon,
+  .cell--daily .tool-icon,
+  .cell--rag .tool-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: auto;
+  }
+
+  /* Observability: three chips, one per row, so a long name stays whole. */
+  .cell--observability .tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* RAG: the tiles share the cell's height; the tag sits beside the name. */
+  .cell--rag .tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cell--rag .tool:has(.services) {
+    flex-wrap: nowrap;
+  }
+
+  .cell--rag .tool:has(.services) .services {
+    flex-basis: auto;
+  }
+
+  /* The numeral cell: the count huge, the rest set small at the foot. */
+  .cell--count {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: end;
+    column-gap: 1rem;
+    row-gap: 0.25rem;
+  }
+
+  .count-note {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .count-figure {
+    font-family: var(--font-mono);
+    font-size: clamp(4.5rem, 3.5rem + 2.5vw, 6rem);
+    font-weight: 300;
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    color: var(--title-color);
+  }
+
+  .count-note {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* Tablet, 6 tracks: models | orchestration, RAG | daily tools, backend | web
+     & mobile, databases | observability, then cloud and languages each across,
+     and the numeral. */
   @media (width >= 40rem) {
-    .stack-groups {
+    /* Cell names to grid areas, shared by the tablet and desktop templates. */
+    .cell--models {
+      grid-area: mod;
+    }
+    .cell--orchestration {
+      grid-area: orc;
+    }
+    .cell--rag {
+      grid-area: rag;
+    }
+    .cell--backend {
+      grid-area: bak;
+    }
+    .cell--data {
+      grid-area: dat;
+    }
+    .cell--web {
+      grid-area: web;
+    }
+    .cell--observability {
+      grid-area: obs;
+    }
+    .cell--cloud {
+      grid-area: cld;
+    }
+    .cell--languages {
+      grid-area: lng;
+    }
+    .cell--daily {
+      grid-area: day;
+    }
+    .cell--count {
+      grid-area: num;
+    }
+
+    .bento {
+      grid-template-areas:
+        "mod mod mod orc orc orc"
+        "rag rag rag day day day"
+        "bak bak bak web web web"
+        "dat dat dat obs obs obs"
+        "cld cld cld cld cld cld"
+        "lng lng lng lng lng lng"
+        "num num num num num num";
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    /* Daily tools: four tiles across on a wide cell. */
+    .cell--daily .tools {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
+  /*
+   * Bento, 12 columns, three rows:
+   *   models (4) | orchestration (5) | RAG (3)
+   *   backend (4) | databases (3) | web & mobile (5)
+   *   cloud (5) | observability (3) | languages (4)
+   *   daily tools (8) | numeral (4)
+   */
   @media (width >= 64rem) {
-    .stack-groups {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      row-gap: var(--spacing-row-lg);
+    .bento {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-areas:
+        "mod mod mod mod orc orc orc orc orc rag rag rag"
+        "bak bak bak bak dat dat dat web web web web web"
+        "cld cld cld cld cld obs obs obs lng lng lng lng"
+        "day day day day day day day day num num num num";
+      gap: 1rem;
     }
-  }
 
-  /* Wide screens: the six groups in one row, half the height. */
-  @media (width >= 80rem) {
-    .stack-groups {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+    .cell {
+      gap: 0.75rem;
+      padding: 1.25rem;
+    }
+
+    .cell--daily .tools {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>

@@ -1,0 +1,170 @@
+---
+/**
+ * "What a session looks like": one real practice session as a scrolling
+ * log. Each line is the real transcript (Spanish, verbatim); beside it, a
+ * margin note says which agent speaks and what it decides. Lines type in as
+ * they scroll into the player; "Replay" plays it again. With reduced motion
+ * or without JavaScript, every line is already there and the log just
+ * scrolls. See `session.ts` for where each line comes from.
+ */
+import LogRow from "./LogRow.astro"
+import { originNote, session } from "./session"
+
+interface Props {
+  lang: "en" | "es"
+  slug: string
+  data?: unknown
+  number?: number
+}
+
+const { lang } = Astro.props
+// The log scrolls, so it must take focus: a keyboard cannot scroll it otherwise.
+const focusable = { tabindex: 0 }
+const t = {
+  title: { en: "Session player", es: "Reproductor de sesión" },
+  region: {
+    en: "Session transcript with margin notes. Scroll to read.",
+    es: "Transcripción de la sesión con notas al margen. Desplázate para leer.",
+  },
+  replay: { en: "Replay", es: "Repetir" },
+  hint: { en: "Scroll the log", es: "Desplaza el registro" },
+}
+---
+
+<div class="sp tone-ink" data-ia-player>
+  <div class="sp-bar">
+    <p class="meta sp-title">
+      <span class="sp-dot" aria-hidden="true"></span>
+      {t.title[lang]}
+      <span class="sp-sess">{session.meta[lang]}</span>
+    </p>
+    <button type="button" class="meta sp-replay" data-ia-replay hidden>
+      [ {t.replay[lang]} ]
+    </button>
+  </div>
+  <!-- A scrolling region must take focus so a keyboard can scroll it. -->
+  <div
+    class="sp-scroll"
+    data-ia-scroll
+    {...focusable}
+    role="region"
+    aria-label={t.region[lang]}
+  >
+    <ol class="sp-rows">
+      {session.rows.map((row) => (
+        <LogRow {row} {lang} margin />
+      ))}
+    </ol>
+  </div>
+  <p class="sp-foot meta">
+    <span>{originNote[lang]}</span>
+    <span class="sp-hint" aria-hidden="true">
+      {t.hint[lang]} ↓
+    </span>
+  </p>
+</div>
+
+<script>
+  import { typeLog } from "./typing"
+
+  const player = document.querySelector<HTMLElement>("[data-ia-player]")
+  const scroller = player?.querySelector<HTMLElement>("[data-ia-scroll]")
+  const button = player?.querySelector<HTMLButtonElement>("[data-ia-replay]")
+  if (player && scroller) {
+    const replay = typeLog(player, { scroller })
+    // Without motion there is nothing to replay.
+    if (replay && button) {
+      button.hidden = false
+      button.addEventListener("click", replay)
+    }
+  }
+</script>
+
+<style>
+  .sp {
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .sp-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .sp-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.6rem;
+    color: var(--title-color);
+  }
+
+  .sp-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--color-red);
+  }
+
+  .sp-sess {
+    color: var(--meta-color);
+  }
+
+  /* Styled like the work list's pager buttons. */
+  .sp-replay {
+    min-height: 2.75rem;
+    border: 0;
+    color: var(--title-color);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .sp-replay:focus-visible,
+  .sp-scroll:focus-visible {
+    outline: 2px solid var(--color-ice);
+    outline-offset: -2px;
+  }
+
+  /* The scrolling part: a fixed window onto a long log. */
+  .sp-scroll {
+    max-height: min(36rem, 75vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.25rem 1rem;
+    scrollbar-color: var(--color-ice-muted) transparent;
+  }
+
+  .sp-rows {
+    display: grid;
+    gap: 1.6rem;
+  }
+
+  .sp-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.8rem 1rem;
+    border-top: 1px solid var(--rule);
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+
+  @media (width >= 48rem) {
+    .sp-scroll {
+      padding: 1.5rem 1.5rem;
+    }
+
+    .sp-bar,
+    .sp-foot {
+      padding-inline: 1.5rem;
+    }
+  }
+</style>

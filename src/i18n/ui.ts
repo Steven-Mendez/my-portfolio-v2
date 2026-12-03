@@ -10,13 +10,13 @@ export type Lang = keyof typeof languages
 
 export const ui = {
   en: {
-    "meta.title": "Steven Mendez (Ampaiz) — Full Stack Engineer, Nicaragua",
+    "meta.title": "Steven Mendez (Ampaiz) — AI Engineer, Nicaragua",
     "meta.description":
-      "Steven Mendez, aka Steven Ampaiz: full stack engineer in Managua, Nicaragua. Python and FastAPI backends, React front ends, AWS, and LLM and RAG features in production.",
+      "Steven Mendez, aka Steven Ampaiz: AI engineer in Managua, Nicaragua. I build products on top of LLMs: RAG, agents and evals, on Python and FastAPI backends, with a full stack background.",
     "nav.language": "Language",
     "nav.sections": "Sections",
-    // Section titles (`*.title`) must not repeat the nav label: the kicker
-    // names the section, the display title says something about it.
+    // Section titles (`*.title`) equal their nav label (`nav.*`) on purpose:
+    // the navbar and the section name the same thing the same way.
     "nav.home": "Home",
     "nav.about": "About",
     "nav.stack": "Stack",
@@ -30,7 +30,7 @@ export const ui = {
     "nav.resume": "Résumé",
     // Read after the link text.
     "nav.resume.file": "(PDF)",
-    "hero.role": "Full Stack Engineer",
+    "hero.role": "AI Engineer",
     "hero.scroll": "Scroll",
     "hero.localTime": "Local time",
     // Labels of the hero's meta cells (BASE, NOW, STATUS) and their parts.
@@ -41,33 +41,52 @@ export const ui = {
     "hero.meta.since": "since",
     "hero.image.alt":
       "Steven Mendez in profile against a cobalt blue backdrop, blue smoke rising, in the style of Cerati's Bocanada cover",
-    // Bio: facts from LinkedIn (2026-10-24). body.1 is the lead, body.2 and
-    // body.3 the continuation (current role, then languages). `{codingAge}` and `{tenure}` are filled by About from the
+    // Bio: facts from LinkedIn (2026-10-24). body.1 is the lead, body.2 to
+    // body.4 the continuation (what an AI engineer is, the background, languages). `{codingAge}` and `{tenure}` are filled by About from the
     // profile and the earliest job's start date, so the count never goes stale.
-    "about.title": "Who I am",
+    "about.title": "About",
     "about.body.1":
-      "Hi, I'm Steven, a full stack engineer in Managua, Nicaragua. Online I go by Steven Ampaiz. I started programming when I was {codingAge} and have been doing it professionally for {tenure}.",
+      "Hi, I'm Steven, an AI engineer in Managua, Nicaragua. Online I go by Steven Ampaiz. I started programming when I was {codingAge} and have been doing it professionally for {tenure}.",
     "about.body.2":
-      "Today I'm a full stack engineer at WERN, a development agency: Python APIs, React front ends, AWS infrastructure, and LLM and RAG features, first for its clients and now on its own products.",
+      "An AI engineer builds products on top of models that already exist, through their APIs, instead of training them. I have worked on RAG with pgvector for an AI tutor, built Interview Agent with three agents that plan, interview and grade, and made a platform that runs models through computer-use tasks and scores the results.",
     "about.body.3":
+      "I come from full stack and backend work: Python APIs, React front ends, AWS. That is what lets me take a model from a test to a working product. At WERN, a development agency, I added LLM and RAG features to client products, and now I work on its own products.",
+    "about.body.4":
       "Spanish is my first language, I speak English at B2, and I'm learning Japanese.",
-    "stack.title": "What I build with",
-    // One muted line under the rows.
+    "stack.title": "Stack",
+    // The closing line, set inside the numeral cell.
     "stack.note": "Not a closed list. I learn whatever the project needs.",
+    // The numeral cell: tools listed.
+    "stack.count.label": "technologies listed",
+    "stack.services": "Services and extensions",
     // Nouns for the section kickers' counts ("3 roles · 2023–2026").
     "section.note.role": "role",
     "section.note.roles": "roles",
     "section.note.credential": "credential",
     "section.note.credentials": "credentials",
-    "experience.title": "Where I've worked",
+    "experience.title": "Experience",
     "experience.present": "Present",
     "experience.current": "Current role",
-    "work.title": "Selected work",
+    "work.title": "Work",
     "work.code": "Code",
     "work.live": "Live",
     "work.video": "Video",
     // Spec-sheet labels beside each project.
     "work.stack": "Built with",
+    "work.client": "For",
+    "work.filter": "Filter by technology",
+    "work.all": "All",
+    "work.more": "more",
+    "work.kind": "Filter by whose work it is",
+    "work.kind.own": "Own",
+    "work.kind.work": "Professional",
+    "work.tag.own": "Own project",
+    "work.tag.work": "Professional work",
+    "work.anyTech": "Any technology",
+    "work.pages": "Pages of projects",
+    "work.prev": "Previous",
+    "work.next": "Next",
+    "work.empty": "No project matches both filters.",
     "work.links": "Links",
     // The row's link to the project's write-up (`/work/<slug>/`).
     "work.read": "Read more",
@@ -87,13 +106,13 @@ export const ui = {
     "writeup.all": "All work",
     "writeup.next": "Next",
     "writeup.previous": "Previous",
-    "education.title": "Degree and certifications",
+    "education.title": "Education",
     "education.verify": "Verify",
     "education.verifyOn": "Verify on {platform}",
     "education.kind.degree": "Degree",
     "education.kind.course": "Course",
     "education.kind.cert": "Certification",
-    "contact.title": "How to reach me",
+    "contact.title": "Contact",
     "contact.email": "Email",
     "contact.cv": "Résumé",
     "contact.cv.value": "PDF",
@@ -112,9 +131,9 @@ export const ui = {
     "footer.soundtrack.gloss": "you deserve what you dream",
   },
   es: {
-    "meta.title": "Steven Mendez (Ampaiz) — Ingeniero Full Stack, Nicaragua",
+    "meta.title": "Steven Mendez (Ampaiz) — Ingeniero de IA, Nicaragua",
     "meta.description":
-      "Steven Mendez, también Steven Ampaiz: ingeniero full stack en Managua, Nicaragua. Backends en Python y FastAPI, front ends en React, AWS y funcionalidades con LLMs y RAG en producción.",
+      "Steven Mendez, también Steven Ampaiz: ingeniero de IA en Managua, Nicaragua. Construyo productos sobre LLMs: RAG, agentes y evals, con backends en Python y FastAPI y experiencia full stack.",
     "nav.language": "Idioma",
     "nav.sections": "Secciones",
     "nav.home": "Inicio",
@@ -129,7 +148,7 @@ export const ui = {
     "nav.index": "Índice",
     "nav.resume": "CV",
     "nav.resume.file": "(PDF)",
-    "hero.role": "Ingeniero Full Stack",
+    "hero.role": "Ingeniero de IA",
     "hero.scroll": "Bajar",
     "hero.localTime": "Hora local",
     "hero.meta.base": "Base",
@@ -139,32 +158,50 @@ export const ui = {
     "hero.meta.since": "desde",
     "hero.image.alt":
       "Steven Mendez de perfil sobre un fondo azul cobalto, con humo azul que sube, al estilo de la portada de Bocanada de Cerati",
-    // Bio: facts from LinkedIn (2026-10-24). body.1 is the lead, body.2 and
-    // body.3 the continuation (current role, then languages). `{codingAge}` and `{tenure}` are filled by About from the
+    // Bio: facts from LinkedIn (2026-10-24). body.1 is the lead, body.2 to
+    // body.4 the continuation (what an AI engineer is, the background, languages). `{codingAge}` and `{tenure}` are filled by About from the
     // profile and the earliest job's start date, so the count never goes stale.
-    "about.title": "Quién soy",
+    "about.title": "Sobre mí",
     "about.body.1":
-      "Hola, soy Steven, ingeniero full stack en Managua, Nicaragua. En internet me encuentras como Steven Ampaiz. Empecé a programar a los {codingAge} y llevo {tenure} haciéndolo de forma profesional.",
+      "Hola, soy Steven, ingeniero de IA en Managua, Nicaragua. En internet me encuentras como Steven Ampaiz. Empecé a programar a los {codingAge} y llevo {tenure} haciéndolo de forma profesional.",
     "about.body.2":
-      "Hoy trabajo como ingeniero full stack en WERN, una agencia de desarrollo: APIs en Python, interfaces en React, infraestructura en AWS y funcionalidades con LLMs y RAG, primero para sus clientes y hoy en sus productos internos.",
+      "Un ingeniero de IA construye productos sobre modelos que ya existen, a través de sus APIs, en vez de entrenarlos. He trabajado en RAG con pgvector para un tutor de IA, construí Interview Agent con tres agentes que planifican, entrevistan y califican, y una plataforma que pone modelos a resolver tareas de computer-use y califica los resultados.",
     "about.body.3":
+      "Vengo del trabajo full stack y backend: APIs en Python, interfaces en React, AWS. Eso me permite llevar un modelo de una prueba a un producto que funciona. En WERN, una agencia de desarrollo, añadí funcionalidades con LLMs y RAG a productos de clientes y hoy trabajo en sus productos internos.",
+    "about.body.4":
       "Mi lengua materna es el español, hablo inglés a nivel B2 y estoy aprendiendo japonés.",
-    "stack.title": "Con qué construyo",
+    "stack.title": "Stack",
     // One muted line under the rows.
     "stack.note":
       "No es una lista cerrada. Aprendo lo que el proyecto necesite.",
+    "stack.count.label": "tecnologías en la lista",
+    "stack.services": "Servicios y extensiones",
     "section.note.role": "puesto",
     "section.note.roles": "puestos",
     "section.note.credential": "credencial",
     "section.note.credentials": "credenciales",
-    "experience.title": "Dónde he trabajado",
+    "experience.title": "Experiencia",
     "experience.present": "Actualidad",
     "experience.current": "Puesto actual",
-    "work.title": "Trabajo seleccionado",
+    "work.title": "Proyectos",
     "work.code": "Código",
     "work.live": "Ver",
     "work.video": "Video",
     "work.stack": "Hecho con",
+    "work.client": "Para",
+    "work.filter": "Filtrar por tecnología",
+    "work.all": "Todos",
+    "work.more": "más",
+    "work.kind": "Filtrar por de quién es el trabajo",
+    "work.kind.own": "Propios",
+    "work.kind.work": "Profesionales",
+    "work.tag.own": "Proyecto propio",
+    "work.tag.work": "Trabajo profesional",
+    "work.anyTech": "Cualquier tecnología",
+    "work.pages": "Páginas de proyectos",
+    "work.prev": "Anterior",
+    "work.next": "Siguiente",
+    "work.empty": "Ningún proyecto coincide con los dos filtros.",
     "work.links": "Enlaces",
     "work.read": "Leer más",
     "writeup.year": "Año",
@@ -182,13 +219,13 @@ export const ui = {
     "writeup.all": "Todos los proyectos",
     "writeup.next": "Siguiente",
     "writeup.previous": "Anterior",
-    "education.title": "Título y certificaciones",
+    "education.title": "Formación",
     "education.verify": "Verificar",
     "education.verifyOn": "Verificar en {platform}",
     "education.kind.degree": "Título",
     "education.kind.course": "Curso",
     "education.kind.cert": "Certificación",
-    "contact.title": "Cómo contactarme",
+    "contact.title": "Contacto",
     "contact.email": "Correo",
     "contact.cv": "CV",
     "contact.cv.value": "PDF",

@@ -1,0 +1,160 @@
+---
+/**
+ * The page's cover: real captures of Keepwell with sample data. The iPhone
+ * app (running its built-in sample data in the Simulator) stands in front of
+ * the web app, whose screen changes slowly between Home, Transactions and
+ * Summary (a ledger of invented movements entered in a local copy). With
+ * reduced motion, or without CSS animation, the first screen stays.
+ */
+import { Image } from "astro:assets"
+import ios from "@/assets/work/keepwell/ios-home.jpg"
+import webHome from "@/assets/work/keepwell/web-home.jpg"
+import webSummary from "@/assets/work/keepwell/web-summary.jpg"
+import webTransactions from "@/assets/work/keepwell/web-transactions.jpg"
+
+interface Props {
+  lang: "en" | "es"
+  slug: string
+  writeup?: unknown
+  project?: unknown
+}
+
+const { lang } = Astro.props
+const screens = [webHome, webTransactions, webSummary]
+const alt =
+  lang === "en"
+    ? "Captures of Keepwell with sample data: the iPhone app's Home in front of the web app, which changes slowly between its Home, Transactions and Summary screens."
+    : "Capturas de Keepwell con datos de ejemplo: la pantalla de inicio de la app de iPhone delante de la app web, que cambia despacio entre sus pantallas de Inicio, Movimientos y Resumen."
+const tag =
+  lang === "en" ? "Capture · sample data" : "Captura · datos de ejemplo"
+---
+
+<div class="kw-hero tone-ink" role="img" aria-label={alt}>
+  <div class="kw-in" aria-hidden="true">
+    <div class="kw-web">
+      {screens.map((src, i) => (
+        <Image
+          class:list={["kw-shot", `kw-s${i}`]}
+          src={src}
+          alt=""
+          widths={[480, 720, 1000]}
+          sizes="(min-width: 64rem) 36rem, 90vw"
+          loading={i === 0 ? "eager" : "lazy"}
+        />
+      ))}
+    </div>
+    <Image
+      class="kw-phone"
+      src={ios}
+      alt=""
+      widths={[240, 400]}
+      sizes="(min-width: 64rem) 12rem, 30vw"
+      loading="eager"
+    />
+    <p class="meta kw-tag">
+      <span class="kw-pip"></span>
+      {tag}
+    </p>
+  </div>
+</div>
+
+<style>
+  .kw-hero {
+    width: 100%;
+    height: 100%;
+    container-type: size;
+  }
+
+  .kw-in {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .kw-web {
+    position: absolute;
+    left: 24cqw;
+    top: 50%;
+    width: 70cqw;
+    aspect-ratio: 1512 / 806;
+    transform: translateY(-54%);
+    border: 1px solid var(--rule);
+    border-radius: 0.5cqw;
+    overflow: hidden;
+  }
+
+  .kw-shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+
+  .kw-s0 {
+    opacity: 1;
+  }
+
+  .kw-phone {
+    position: absolute;
+    left: 4cqw;
+    top: 50%;
+    width: 25cqw;
+    aspect-ratio: 800 / 1030;
+    object-fit: cover;
+    object-position: top;
+    transform: translateY(-50%);
+    border-radius: 2cqw;
+    border: 1px solid var(--rule);
+  }
+
+  .kw-tag {
+    position: absolute;
+    left: 4cqw;
+    bottom: 2.2cqw;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: clamp(0.4rem, 1.6cqw, 0.625rem);
+  }
+
+  .kw-pip {
+    width: 0.3rem;
+    height: 0.5rem;
+    background: var(--color-red);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kw-shot {
+      animation: kw-cycle 15s ease-in-out infinite both;
+    }
+
+    .kw-s0 {
+      animation-delay: -0.6s;
+    }
+
+    .kw-s1 {
+      animation-delay: 4.4s;
+    }
+
+    .kw-s2 {
+      animation-delay: 9.4s;
+    }
+  }
+
+  @keyframes kw-cycle {
+    0% {
+      opacity: 0;
+    }
+    4%,
+    30% {
+      opacity: 1;
+    }
+    36%,
+    100% {
+      opacity: 0;
+    }
+  }
+</style>

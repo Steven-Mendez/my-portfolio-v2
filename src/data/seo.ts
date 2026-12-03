@@ -4,10 +4,12 @@
  * is an Article by that author. Every node has a stable `@id` so the
  * graphs on different pages point at one Person and one WebSite.
  */
+import { existsSync } from "node:fs"
+import { join } from "node:path"
 import type { Lang } from "@/i18n/ui"
 import { getLocalizedPath, useTranslations } from "@/i18n/utils"
 import { profile } from "./profile"
-import type { Project } from "./projects"
+import { projectTitle, type Project } from "./projects"
 import type { Writeup } from "./writeups"
 
 export type JsonLd = Record<string, unknown>
@@ -72,6 +74,17 @@ export function homeJsonLd(site: URL, lang: Lang, pageUrl: URL): JsonLd {
   }
 }
 
+/**
+ * The share image of a write-up: `public/og/<slug>-<lang>.jpg`, or the
+ * home's while that file has not been made.
+ */
+export function ogImage(slug: string, lang: Lang): string {
+  const own = `/og/${slug}-${lang}.jpg`
+  return existsSync(join(process.cwd(), "public", own))
+    ? own
+    : `/og/home-${lang}.jpg`
+}
+
 export function writeupJsonLd(
   site: URL,
   lang: Lang,
@@ -90,11 +103,11 @@ export function writeupJsonLd(
       {
         "@type": "Article",
         "@id": `${pageUrl.href}#article`,
-        headline: project.title,
+        headline: projectTitle(project, lang),
         description: writeup.description[lang],
         url: pageUrl.href,
         mainEntityOfPage: pageUrl.href,
-        image: new URL(`/og/${writeup.slug}-${lang}.jpg`, site).href,
+        image: new URL(ogImage(writeup.slug, lang), site).href,
         inLanguage: lang,
         datePublished: writeup.published,
         dateModified: revised > writeup.published ? revised : writeup.published,
@@ -114,7 +127,11 @@ export function writeupJsonLd(
             name: t("nav.work"),
             item: `${home}#work`,
           },
-          { "@type": "ListItem", position: 3, name: project.title },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: projectTitle(project, lang),
+          },
         ],
       },
       person(site, lang),

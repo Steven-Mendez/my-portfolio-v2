@@ -4,7 +4,8 @@
  * a cover spread: on the left the kicker (Work, track number, reading
  * time), the project's name as the h1 and the lead; on the right, wider,
  * the cover: the project's video (played in place) or one screen of it,
- * set as a plate with rounded corners; under both, one ruled
+ * set as a plate with rounded corners (work with no screens to show takes
+ * its architecture diagram, on its paper, as the cover); under both, one ruled
  * line of facts (year, role, stack, links) in four cells.
  * Then, on paper, one centred 42rem reading column: each
  * chapter's number and heading sit in the column above its blocks.
@@ -14,22 +15,35 @@
  * The last row, back on ink, points to the neighbouring write-up and back
  * to the list.
  *
+ * A page may own parts of this (see design/README.md): a `Hero.astro` in
+ * `./custom/<slug>/` fills the cover slot with the page's own drawing, an `Opening.astro`
+ * in `./custom/<slug>/` replaces the cover spread's copy and cover (the
+ * spec row stays), `custom` blocks render components from the same folder,
+ * any block may take a `span` and a `tone` (see `Frame.astro`), a chapter a
+ * `tone` (a full-width band), and `mood` sets the accent and the grounds.
+ *
  * Motion hooks are the shared ones: data-reveal on blocks, `items` on
  * lists, `rows` + data-build on the spec sheets, data-draw on the rule.
  */
+import type { AstroComponentFactory } from "astro/runtime/server/index.js"
 import { getImage, Picture } from "astro:assets"
 import BracketLink from "@/components/hero/BracketLink.astro"
+import { groupTools } from "@/data/tech-categories"
 import Diamond from "@/components/hero/Diamond.astro"
 import StackLine from "@/components/sections/StackLine.astro"
 import Carousel from "./Carousel.astro"
+import Frame from "./Frame.astro"
+import OpeningCopy from "./OpeningCopy.astro"
 import Plate from "./Plate.astro"
 import YouTube from "./YouTube.astro"
-import { projects } from "@/data/projects"
+import { projectClient, projects, projectTitle } from "@/data/projects"
+import { techIcon } from "@/data/tech-icons"
 import {
   readingMinutes,
   writeupPath,
   writeups,
   type Block,
+  type BlockFrame,
   type Writeup,
 } from "@/data/writeups"
 import { formatMonth } from "@/i18n/dates"
@@ -51,6 +65,43 @@ const project = projects[position]!
 const index = String(position + 1).padStart(2, "0")
 const two = (n: number) => String(n).padStart(2, "0")
 
+// Components the page owns, found by folder: no registry to edit.
+const owned = import.meta.glob<{ default: AstroComponentFactory }>(
+  "./custom/*/*.astro"
+)
+async function load(name: string) {
+  const key = `./custom/${writeup.slug}/${name}.astro`
+  const module = owned[key]
+  if (!module) throw new Error(`No custom component ${key}`)
+  return (await module()).default
+}
+const Opening = owned[`./custom/${writeup.slug}/Opening.astro`]
+  ? await load("Opening")
+  : undefined
+// A page's own cover: a drawing or animated piece in the standard cover
+// slot, in the same frame on every page (see `.writeup-hero`). The copy on
+// the left stays the shared one, so the seven openings read as one family.
+const Hero =
+  !Opening && owned[`./custom/${writeup.slug}/Hero.astro`]
+    ? await load("Hero")
+    : undefined
+const customs = new Map<Block, AstroComponentFactory>()
+for (const chapter of writeup.chapters)
+  for (const block of chapter.blocks)
+    if (block.type === "custom") customs.set(block, await load(block.component))
+
+// The page's mood: the album's red and the grounds, unless it sets its own.
+const mood = writeup.mood ?? {}
+const openingTone = mood.opening ?? "ink"
+const bodyTone = mood.body ?? "paper"
+// Written out in full so Tailwind finds the utilities.
+const ground = {
+  ink: "tone-ink",
+  navy: "tone-navy",
+  cobalt: "tone-cobalt",
+  paper: "tone-paper",
+} as const
+
 const note = fill(t("writeup.readingTime"), {
   min: readingMinutes(writeup, lang),
 })
@@ -62,24 +113,34 @@ const firstFigure = writeup.chapters
 const cover: NonNullable<Writeup["cover"]> | undefined =
   writeup.cover ??
   (firstFigure && { image: firstFigure.image, alt: firstFigure.alt })
-if (!cover) throw new Error(`No cover for write-up: ${writeup.slug}`)
+// Work that cannot show its screens (under NDA): its first diagram instead.
+const coverDiagram = cover
+  ? undefined
+  : writeup.chapters
+      .flatMap((chapter) => chapter.blocks)
+      .find((block) => block.type === "diagram")
+if (!cover && !coverDiagram && !Opening)
+  throw new Error(`No cover for write-up: ${writeup.slug}`)
 // Seven of twelve columns on lg (the page measure is 100rem), full width below.
 const coverSizes = "(min-width: 64rem) min(56rem, 56vw), calc(100vw - 2rem)"
 // A screenshot cover opens in the lightbox at its own size, like the plates.
-const coverFull = cover.youtube
-  ? undefined
-  : await getImage({
-      src: cover.image,
-      format: "webp",
-      width: Math.min(cover.image.width, 2400),
-    })
+const coverFull =
+  !cover || cover.youtube
+    ? undefined
+    : await getImage({
+        src: cover.image,
+        format: "webp",
+        width: Math.min(cover.image.width, 2400),
+      })
 const updated = fill(t("writeup.updated"), {
   date: formatMonth(writeup.updated, lang),
 })
 
-// A screenshot borrowed as the cover is not shown again in the body.
+// A screenshot or diagram borrowed as the cover is not shown again in the body.
 const body = (blocks: readonly Block[]) =>
-  writeup.cover ? blocks : blocks.filter((block) => block !== firstFigure)
+  writeup.cover || Opening || Hero
+    ? blocks
+    : blocks.filter((block) => block !== firstFigure && block !== coverDiagram)
 
 // Figures are numbered across the page in reading order.
 const figures = new Map<Block, number>()
@@ -88,7 +149,8 @@ for (const chapter of writeup.chapters)
     if (
       block.type === "figure" ||
       block.type === "clip" ||
-      block.type === "diagram"
+      block.type === "diagram" ||
+      (block.type === "custom" && block.caption)
     )
       figures.set(block, figures.size + 1)
 
@@ -100,11 +162,14 @@ type Item =
   | Block
   | { type: "carousel"; slides: PlateBlock[] }
   | { type: "aside"; plate: PlateBlock; text: AsideBlock[] }
+// A block with a span or a tone of its own stands alone.
+const framed = (block: Block) => !!block.span || !!block.tone
 const isSlide = (block: Block): block is PlateBlock =>
-  block.type === "figure" ||
-  (block.type === "clip" && block.width >= block.height)
+  !framed(block) &&
+  (block.type === "figure" ||
+    (block.type === "clip" && block.width >= block.height))
 const isPortrait = (block: Block): block is PlateBlock =>
-  block.type === "clip" && block.height > block.width
+  !framed(block) && block.type === "clip" && block.height > block.width
 function group(blocks: readonly Block[]): Item[] {
   const items: Item[] = []
   let run: PlateBlock[] = []
@@ -143,7 +208,10 @@ const at = order.indexOf(writeup.slug)
 const neighbour = (slug: string | undefined) =>
   slug
     ? {
-        title: projects.find((p) => p.slug === slug)!.title,
+        title: projectTitle(
+          projects.find((p) => p.slug === slug)!,
+          lang
+        ),
         href: getLocalizedPath(lang, writeupPath(slug)),
       }
     : undefined
@@ -152,81 +220,147 @@ const next = neighbour(order[at + 1])
 const allWork = `${getLocalizedPath(lang).replace(/\/?$/, "/")}#work`
 ---
 
-<article class="writeup" aria-labelledby="writeup-title">
-  <header class="writeup-open px-gutter pt-36 pb-section sm:px-6 lg:px-12 lg:pt-40">
+<article
+  class="writeup"
+  aria-labelledby="writeup-title"
+  style={mood.accent ? `--color-red: ${mood.accent}` : undefined}
+>
+  <header
+    class:list={[
+      "writeup-open px-gutter pt-36 pb-section sm:px-6 lg:px-12 lg:pt-40",
+      ground[openingTone],
+    ]}
+  >
     <div class="dots-layer" aria-hidden="true"></div>
     <div class="shell writeup-masthead">
-      <div class="writeup-copy">
-        {/* What it is and how long, the title, the lead. */}
-        <p class="meta writeup-kicker" data-reveal>
-          <Diamond size={9} />
-          <span>
-            {t("nav.work")} {index}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span>{note}</span>
-        </p>
-        <h1 id="writeup-title" class="writeup-title type-display" data-reveal>
-          {project.title}
-        </h1>
-        <p class="writeup-lead type-lead" data-reveal>
-          {writeup.lead[lang]}
-        </p>
-      </div>
+      {Opening ? (
+        <div class="writeup-opening">
+          <Opening
+            lang={lang}
+            slug={writeup.slug}
+            writeup={writeup}
+            project={project}
+            title={projectTitle(project, lang)}
+            lead={writeup.lead[lang]}
+            label={`${t("nav.work")} ${index}`}
+            note={note}
+          />
+        </div>
+      ) : (
+        <div class="writeup-copy">
+          {/* What it is and how long, the title, the lead. */}
+          <OpeningCopy
+            label={`${t("nav.work")} ${index}`}
+            note={note}
+            title={projectTitle(project, lang)}
+            lead={writeup.lead[lang]}
+          />
+        </div>
+      )}
 
       {/* The cover: the project's video, or one screen of it, as a plate. */}
-      <div class="writeup-cover" data-reveal>
-        {cover.youtube ? (
-          <YouTube
-            id={cover.youtube}
-            poster={cover.image}
-            alt={cover.alt[lang]}
-            label={t("writeup.play")}
-            duration={cover.duration}
-            sizes={coverSizes}
+      {Hero && (
+        <div class="writeup-cover writeup-hero" data-reveal>
+          <Hero
+            lang={lang}
+            slug={writeup.slug}
+            writeup={writeup}
+            project={project}
           />
-        ) : (
-          <Picture
-            src={cover.image}
-            alt={cover.alt[lang]}
-            formats={["avif", "webp"]}
-            fallbackFormat="jpg"
-            widths={[720, 1080, 1440]}
-            sizes={coverSizes}
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="writeup-cover-img"
-          />
-        )}
-        {coverFull && (
-          <button
-            type="button"
-            class="cover-zoom"
-            aria-label={t("writeup.zoom")}
-            data-zoom="image"
-            data-zoom-src={coverFull.src}
-            data-zoom-alt={cover.alt[lang]}
-          >
-            <svg
-              class="cover-zoom-icon"
-              viewBox="0 0 12 12"
-              width="12"
-              height="12"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.25"
-              stroke-linecap="square"
-              aria-hidden="true"
+        </div>
+      )}
+      {!Opening && !Hero && (
+        <div class="writeup-cover" data-reveal>
+          {coverDiagram && (
+            <div
+              class:list={[
+                "diagram",
+                coverDiagram.tone === "ink" ? "diagram-ink" : "cover-diagram",
+              ]}
             >
-              <path d="M7.5 1.5h3v3M10.5 1.5 7 5M4.5 10.5h-3v-3M1.5 10.5 5 7"></path>
-            </svg>
-          </button>
-        )}
-      </div>
+              <picture>
+                <source
+                  media="(width >= 40rem)"
+                  srcset={`${coverDiagram.src}-wide-${lang}.svg`}
+                  width={coverDiagram.wide.width}
+                  height={coverDiagram.wide.height}
+                />
+                <img
+                  class="diagram-img"
+                  src={`${coverDiagram.src}-tall-${lang}.svg`}
+                  width={coverDiagram.tall.width}
+                  height={coverDiagram.tall.height}
+                  alt={coverDiagram.alt[lang]}
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </picture>
+              <button
+                type="button"
+                class="diagram-zoom"
+                aria-label={t("writeup.zoom")}
+                data-zoom="image"
+                data-zoom-src={`${coverDiagram.src}-wide-${lang}.svg${coverDiagram.tone === "ink" ? "#ink" : ""}`}
+                data-zoom-alt={coverDiagram.alt[lang]}
+              />
+            </div>
+          )}
+          {cover && cover.youtube ? (
+            <YouTube
+              id={cover.youtube}
+              poster={cover.image}
+              alt={cover.alt[lang]}
+              label={t("writeup.play")}
+              duration={cover.duration}
+              sizes={coverSizes}
+            />
+          ) : cover ? (
+            <Picture
+              src={cover.image}
+              alt={cover.alt[lang]}
+              formats={["avif", "webp"]}
+              fallbackFormat="jpg"
+              widths={[720, 1080, 1440]}
+              sizes={coverSizes}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="writeup-cover-img"
+            />
+          ) : null}
+          {coverFull && (
+            <button
+              type="button"
+              class="cover-zoom"
+              aria-label={t("writeup.zoom")}
+              data-zoom="image"
+              data-zoom-src={coverFull.src}
+              data-zoom-alt={cover?.alt[lang]}
+            >
+              <svg
+                class="cover-zoom-icon"
+                viewBox="0 0 12 12"
+                width="12"
+                height="12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.25"
+                stroke-linecap="square"
+                aria-hidden="true"
+              >
+                <path d="M7.5 1.5h3v3M10.5 1.5 7 5M4.5 10.5h-3v-3M1.5 10.5 5 7"></path>
+              </svg>
+            </button>
+          )}
+        </div>
+      )}
 
       {/* The facts of the project, on one ruled line. */}
-      <dl class="writeup-spec" data-reveal="items">
+      <dl
+        class:list={["writeup-spec", Opening && "writeup-spec--own"]}
+        data-reveal="items"
+      >
         <div class="spec-cell">
           <dt class="meta">{t("writeup.year")}</dt>
           <dd class="meta-name tabular-nums">{project.year}</dd>
@@ -235,6 +369,18 @@ const allWork = `${getLocalizedPath(lang).replace(/\/?$/, "/")}#work`
           <dt class="meta">{t("writeup.role")}</dt>
           <dd class="meta-name">{writeup.role[lang]}</dd>
         </div>
+        {projectClient(project, lang) && (
+          <div class="spec-cell">
+            <dt class="meta">{t("work.client")}</dt>
+            <dd class="meta-name">
+              <a
+                href={`${getLocalizedPath(lang).replace(/\/?$/, "/")}#experience`}
+              >
+                {projectClient(project, lang)}
+              </a>
+            </dd>
+          </div>
+        )}
         <div class="spec-cell">
           <dt class="meta">{t("work.stack")}</dt>
           <dd class="meta-name">
@@ -282,10 +428,20 @@ const allWork = `${getLocalizedPath(lang).replace(/\/?$/, "/")}#work`
     </div>
   </header>
 
-  <div class="writeup-body tone-paper px-gutter py-joint sm:px-6 lg:px-12 lg:py-joint-lg">
+  <div
+    class:list={[
+      "writeup-body px-gutter py-joint sm:px-6 lg:px-12 lg:py-joint-lg",
+      ground[bodyTone],
+    ]}
+  >
     <div class="shell writeup-layout">
       {/* On lg, the chapters as a sticky index beside the reading column. */}
-      <nav class="writeup-toc" aria-label={t("writeup.toc")}>
+      <nav
+        class="writeup-toc"
+        aria-label={t("writeup.toc")}
+        data-toc
+        data-tone={bodyTone}
+      >
         <p class="meta writeup-toc-label">{t("writeup.toc")}</p>
         <ol class="writeup-toc-list">
           {writeup.chapters.map((chapter, c) => (
@@ -304,7 +460,14 @@ const allWork = `${getLocalizedPath(lang).replace(/\/?$/, "/")}#work`
 
       <div class="writeup-main">
         {writeup.chapters.map((chapter, c) => (
-          <section class="chapter" aria-labelledby={`chapter-${c + 1}`}>
+          <section
+            class:list={[
+              "chapter",
+              chapter.tone && ["chapter-band", ground[chapter.tone]],
+            ]}
+            aria-labelledby={`chapter-${c + 1}`}
+            data-band={chapter.tone}
+          >
             <header class="chapter-head">
               <p
                 class="meta flex items-center gap-2.5 tabular-nums"
@@ -325,6 +488,12 @@ const allWork = `${getLocalizedPath(lang).replace(/\/?$/, "/")}#work`
 
             <div class="chapter-body">
               {group(body(chapter.blocks)).map((block, b) => {
+                const place: BlockFrame =
+                  block.type === "carousel" || block.type === "aside"
+                    ? {}
+                    : (block as BlockFrame)
+                const Custom =
+                  block.type === "custom" ? customs.get(block) : undefined
                 if (block.type === "aside")
                   return (
                     <div class="chapter-aside" data-reveal>
@@ -379,97 +548,168 @@ const allWork = `${getLocalizedPath(lang).replace(/\/?$/, "/")}#work`
                   )
                 if (block.type === "p")
                   return (
-                    <p
-                      class:list={[
-                        "chapter-p",
-                        b === 0 ? "chapter-lead type-lead" : "type-body",
-                      ]}
-                      data-reveal
-                    >
-                      {emphasis(block.text[lang]).map((part) =>
-                        part.strong ? <strong>{part.text}</strong> : part.text
-                      )}
-                    </p>
+                    <Frame span={place.span} tone={place.tone}>
+                      <p
+                        class:list={[
+                          "chapter-p",
+                          b === 0 ? "chapter-lead type-lead" : "type-body",
+                        ]}
+                        data-reveal
+                      >
+                        {emphasis(block.text[lang]).map((part) =>
+                          part.strong ? <strong>{part.text}</strong> : part.text
+                        )}
+                      </p>
+                    </Frame>
                   )
                 // Each item's text sits in one span, so the tick's grid sees a single cell.
                 if (block.type === "list")
                   return (
-                    <ul class="tick-list chapter-list" data-reveal="items">
-                      {block.items[lang].map((item) => (
-                        <li>
-                          <span>
-                            {emphasis(item).map((part) =>
-                              part.strong ? (
-                                <strong>{part.text}</strong>
-                              ) : (
-                                part.text
-                              )
-                            )}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                    <Frame span={place.span} tone={place.tone}>
+                      <ul class="tick-list chapter-list" data-reveal="items">
+                        {block.items[lang].map((item) => (
+                          <li>
+                            <span>
+                              {emphasis(item).map((part) =>
+                                part.strong ? (
+                                  <strong>{part.text}</strong>
+                                ) : (
+                                  part.text
+                                )
+                              )}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </Frame>
                   )
                 if (block.type === "figure" || block.type === "clip")
                   return (
-                    <Plate
-                      lang={lang}
-                      block={block}
-                      number={figures.get(block) ?? 0}
-                    />
+                    <Frame span={place.span} tone={place.tone}>
+                      <Plate
+                        lang={lang}
+                        block={block}
+                        number={figures.get(block) ?? 0}
+                      />
+                    </Frame>
                   )
                 if (block.type === "diagram")
                   return (
-                    <figure class="plate-wide" data-reveal>
-                      <div class="diagram">
-                        <picture>
-                          <source
-                            media="(width >= 40rem)"
-                            srcset={`${block.src}-wide-${lang}.svg`}
-                            width={block.wide.width}
-                            height={block.wide.height}
+                    <Frame span={place.span}>
+                      <figure class="plate-wide" data-reveal>
+                        <div
+                          class:list={[
+                            "diagram",
+                            block.tone === "ink" && "diagram-ink",
+                          ]}
+                        >
+                          <picture>
+                            <source
+                              media="(width >= 40rem)"
+                              srcset={`${block.src}-wide-${lang}.svg`}
+                              width={block.wide.width}
+                              height={block.wide.height}
+                            />
+                            <img
+                              class="diagram-img"
+                              src={`${block.src}-tall-${lang}.svg`}
+                              width={block.tall.width}
+                              height={block.tall.height}
+                              alt={block.alt[lang]}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </picture>
+                          <button
+                            type="button"
+                            class="diagram-zoom"
+                            aria-label={`${t("writeup.zoom")}: ${t("writeup.figure")} ${two(figures.get(block) ?? 0)}`}
+                            data-zoom="image"
+                            data-zoom-src={`${block.src}-wide-${lang}.svg${block.tone === "ink" ? "#ink" : ""}`}
+                            data-zoom-alt={block.alt[lang]}
                           />
-                          <img
-                            class="diagram-img"
-                            src={`${block.src}-tall-${lang}.svg`}
-                            width={block.tall.width}
-                            height={block.tall.height}
-                            alt={block.alt[lang]}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </picture>
-                        <button
-                          type="button"
-                          class="diagram-zoom"
-                          aria-label={`${t("writeup.zoom")}: ${t("writeup.figure")} ${two(figures.get(block) ?? 0)}`}
-                          data-zoom="image"
-                          data-zoom-src={`${block.src}-wide-${lang}.svg`}
-                          data-zoom-alt={block.alt[lang]}
-                        />
-                      </div>
-                      <figcaption class="plate-caption">
-                        <span class="meta tabular-nums">
-                          {t("writeup.figure")} {two(figures.get(block) ?? 0)}
-                        </span>
-                        <span class="meta-name">{block.caption[lang]}</span>
-                      </figcaption>
-                    </figure>
+                        </div>
+                        <figcaption class="plate-caption">
+                          <span class="meta tabular-nums">
+                            {t("writeup.figure")} {two(figures.get(block) ?? 0)}
+                          </span>
+                          <span class="meta-name">{block.caption[lang]}</span>
+                        </figcaption>
+                      </figure>
+                    </Frame>
                   )
-                return (
-                  <dl class="sheet rule-rows" data-reveal="rows">
-                    {block.rows.map((row) => (
-                      <div class="sheet-row">
-                        <dt class="meta-name sheet-name" data-build>
-                          {row.name}
-                        </dt>
-                        <dd class="type-body sheet-why" data-build>
-                          {row.why[lang]}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                )
+                if (block.type === "custom" && Custom)
+                  return (
+                    <Frame span={place.span} tone={place.tone}>
+                      {block.caption ? (
+                        <figure class="plate-wide">
+                          <Custom
+                            lang={lang}
+                            slug={writeup.slug}
+                            data={block.data}
+                            number={figures.get(block) ?? 0}
+                          />
+                          <figcaption class="plate-caption">
+                            <span class="meta tabular-nums">
+                              {t("writeup.figure")}{" "}
+                              {two(figures.get(block) ?? 0)}
+                            </span>
+                            <span class="meta-name">{block.caption[lang]}</span>
+                          </figcaption>
+                        </figure>
+                      ) : (
+                        <Custom
+                          lang={lang}
+                          slug={writeup.slug}
+                          data={block.data}
+                          number={0}
+                        />
+                      )}
+                    </Frame>
+                  )
+                if (block.type === "sheet")
+                  return (
+                    <Frame span={place.span} tone={place.tone}>
+                      <ul class="sheet" data-reveal="items">
+                        {groupTools(block.rows).map((group, n) => (
+                          <li class="sheet-row">
+                            <p class="sheet-head">
+                              <span
+                                class="meta sheet-no tabular-nums"
+                                aria-hidden="true"
+                              >
+                                <Diamond size={9} />
+                                {String(n + 1).padStart(2, "0")}
+                              </span>
+                              <span class="sheet-label">
+                                {group.label[lang]}
+                              </span>
+                            </p>
+                            <ul class="sheet-tools">
+                              {group.tools.map((tool) => {
+                                const mark = techIcon(tool)
+                                return (
+                                  <li class="sheet-tool">
+                                    {mark && (
+                                      <svg
+                                        class="sheet-icon"
+                                        viewBox="0 0 24 24"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                      >
+                                        <path d={mark.path} />
+                                      </svg>
+                                    )}
+                                    {tool}
+                                  </li>
+                                )
+                              })}
+                            </ul>
+                          </li>
+                        ))}
+                      </ul>
+                    </Frame>
+                  )
               })}
             </div>
           </section>
@@ -535,7 +775,30 @@ const allWork = `${getLocalizedPath(lang).replace(/\/?$/, "/")}#work`
     const chapters = links
       .map((a) => document.querySelector(a.hash)?.closest("section"))
       .filter((el): el is HTMLElement => !!el)
+    const toc = document.querySelector<HTMLElement>("[data-toc]")
+    const ground = toc?.dataset.tone ?? "paper"
+    // Chapter bands darken behind the index (it takes ice colours); a wide
+    // or full-bleed block runs under it, so it steps aside while they cross.
+    const bands = [
+      ...document.querySelectorAll<HTMLElement>("section[data-band]"),
+    ]
+    const wides = [
+      ...document.querySelectorAll<HTMLElement>(
+        '[data-span="wide"], [data-span="bleed"]'
+      ),
+    ]
+    const crosses = (list: HTMLElement[], y: number) =>
+      list.some((el) => {
+        const r = el.getBoundingClientRect()
+        return r.top <= y + 200 && r.bottom >= y
+      })
     const update = () => {
+      if (toc) {
+        const y = toc.getBoundingClientRect().top + 24
+        toc.dataset.tone =
+          crosses(bands, y) || ground === "ink" ? "ink" : "paper"
+        toc.toggleAttribute("data-away", crosses(wides, y))
+      }
       const line = innerHeight / 3
       let current = 0
       chapters.forEach((ch, i) => {
@@ -623,11 +886,22 @@ const allWork = `${getLocalizedPath(lang).replace(/\/?$/, "/")}#work`
 </script>
 
 <style>
+  /* Their ground is a tone-* utility: ink unless the page's mood says otherwise. */
   .writeup-open,
   .writeup-nav {
     position: relative;
     isolation: isolate;
-    background-color: var(--color-ink);
+  }
+
+  /* A page's own opening takes the whole masthead above the facts. */
+  .writeup-opening {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  /* Bleeding blocks are 100vw wide; the scrollbar's share must not scroll the page. */
+  .writeup-body {
+    overflow-x: clip;
   }
 
   /*
@@ -645,26 +919,6 @@ const allWork = `${getLocalizedPath(lang).replace(/\/?$/, "/")}#work`
     align-content: start;
   }
 
-  .writeup-kicker {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem 0.75rem;
-    color: var(--title-color);
-  }
-
-  .writeup-title {
-    margin-top: var(--spacing-head-sm);
-    color: var(--title-color);
-  }
-
-  .writeup-lead {
-    max-width: 34rem;
-    margin-top: var(--spacing-inner);
-    color: var(--text-muted);
-    text-wrap: pretty;
-  }
-
   .writeup-cover :global(.writeup-cover-img) {
     display: block;
     width: 100%;
@@ -677,6 +931,14 @@ const allWork = `${getLocalizedPath(lang).replace(/\/?$/, "/")}#work`
 
   .writeup-cover {
     position: relative;
+  }
+
+  /* A page's own cover sits in the frame a screenshot cover has. */
+  .writeup-hero {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
   }
 
   /* A screenshot cover is a button too; its mark shows on hover and focus. */
@@ -842,6 +1104,25 @@ const allWork = `${getLocalizedPath(lang).replace(/\/?$/, "/")}#work`
     }
   }
 
+  /* As the cover, on ink, the diagram keeps its paper. */
+  .cover-diagram {
+    padding: 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+    background-color: var(--color-paper);
+  }
+
+  /*
+   * A drawing made on ink is a plate of its own, on ink or on paper. Its
+   * zoom address ends in "#ink", so the lightbox leaves it without paper.
+   */
+  .diagram-ink {
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+    background-color: var(--color-ink);
+  }
+
   .diagram-zoom {
     position: absolute;
     inset: 0;
@@ -957,33 +1238,102 @@ const allWork = `${getLocalizedPath(lang).replace(/\/?$/, "/")}#work`
     cursor: default;
   }
 
-  /* ── Spec sheets ── */
+  /*
+   * ── Spec sheets ──
+   * The page's stack, as a small bento that echoes the Stack section of the
+   * home page: cells of ink, cobalt and paper, each a category with its
+   * index and its tools as bordered chips with their brand marks. Only what
+   * was used, grouped (`tech-categories.ts`); the rows' `why` is not shown.
+   * The first cell runs across; the rest pair up, an odd last one across.
+   */
   .sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
     margin-block: 0.75rem;
   }
 
   .sheet-row {
-    display: grid;
-    gap: 0.5rem;
-    padding-block: var(--spacing-inner);
-  }
-
-  .sheet-name {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 1.125rem;
+    border: 1px solid var(--rule);
+    background-color: color-mix(in oklab, white 35%, transparent);
     color: var(--title-color);
   }
 
-  .sheet-why {
-    color: var(--text-muted);
+  .sheet-row:first-child,
+  .sheet-row:nth-child(3) {
+    --title-color: var(--color-ice);
+    --meta-color: var(--color-ice-muted);
+    --text-muted: var(--color-ice-muted);
+    border-color: transparent;
+  }
+
+  .sheet-row:first-child {
+    --rule: color-mix(in oklab, var(--color-ice) 18%, transparent);
+    background-color: var(--color-ink);
+  }
+
+  .sheet-row:nth-child(3) {
+    --rule: color-mix(in oklab, var(--color-ice) 28%, transparent);
+    background-color: var(--color-cobalt);
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .sheet-no {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .sheet-label {
+    font-size: var(--text-lead);
+    line-height: var(--leading-snug);
+  }
+
+  .sheet-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* One tool of a cell: its brand mark, when it has one, then its name. */
+  .sheet-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--rule);
+    font-size: 0.9375rem;
+    line-height: var(--leading-snug);
+  }
+
+  .sheet-icon {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: currentColor;
   }
 
   @media (width >= 40rem) {
-    .sheet-row {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      gap: 0 1.5rem;
+    .sheet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .sheet-name {
-      padding-top: 0.2em;
+    /* The first runs across, so an even count leaves the last one alone. */
+    .sheet-row:first-child,
+    .sheet-row:last-child:nth-child(even) {
+      grid-column: 1 / -1;
     }
   }
 
@@ -1048,6 +1398,40 @@ const allWork = `${getLocalizedPath(lang).replace(/\/?$/, "/")}#work`
   .writeup-toc-link:focus-visible,
   .writeup-toc-link[aria-current="true"] {
     color: var(--title-color);
+  }
+
+  /* A chapter on a ground of its own runs the full width of the screen. */
+  .chapter-band {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding: var(--spacing-joint) var(--spacing-gutter);
+  }
+
+  .chapter + .chapter-band,
+  .chapter-band + .chapter {
+    margin-top: var(--spacing-row);
+  }
+
+  /* Over a dark band the index takes ice colours (see initToc). */
+  .writeup-toc[data-away] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .writeup-toc {
+    transition: opacity var(--duration-micro) ease;
+  }
+
+  .writeup-toc[data-tone="ink"] {
+    --title-color: var(--color-ice);
+    --text-muted: var(--color-ice-muted);
+    --meta-color: var(--color-ice-muted);
+  }
+
+  .writeup-toc[data-tone="paper"] {
+    --title-color: var(--color-paper-ink);
+    --text-muted: var(--color-paper-ink-muted);
+    --meta-color: var(--color-paper-ink);
   }
 
   .chapter {

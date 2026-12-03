@@ -1,15 +1,24 @@
 /**
- * Selected projects, newest first. Years are the repositories' creation
+ * Selected projects, in the order the owner wants them shown: Keepwell,
+ * Bidali, Dupely and Interview Agent lead, then the rest newest first. Years are the repositories' creation
  * dates on GitHub (Bidali: its first migration). Interview Agent's copy comes from
  * `../v2/lib/data.ts` and `../v2/lib/case-studies.ts`.
  */
+import type { Lang } from "@/i18n/ui"
+import { experience } from "./experience"
 import type { Localized } from "./localized"
 
 export interface Project {
   /** URL segment of its write-up: `/work/<slug>/` (see `writeups.ts`). */
   slug: string
-  title: string
+  /** One name, or one per language for work titled in both. */
+  title: string | Localized<string>
   year: string
+  /**
+   * Work done for an employer or client: the `short` of its entry in
+   * `experience.ts`, shown as "For". Personal projects have none.
+   */
+  client?: string
   /** One sentence on what it is. */
   summary: Localized<string>
   /** Two or three lines on how it was built. */
@@ -23,14 +32,49 @@ export interface Project {
 
 export const projects: readonly Project[] = [
   {
+    // The owner's own project: three public repositories (API, iOS, web).
+    // Year = creation of the earliest repo (keepwell-ios, 2026-11-03).
+    slug: "keepwell",
+    title: "Keepwell",
+    year: "2026",
+    summary: {
+      en: "A personal finance ledger for two currencies, on iPhone and the web, with an MCP server so Claude can read it.",
+      es: "Un libro de cuentas personal para dos monedas, en iPhone y en la web, con un servidor MCP para que Claude pueda leerlo.",
+    },
+    built: {
+      en: [
+        "A SwiftUI iPhone app with its data on the device, and a Next.js web app that works offline as a PWA.",
+        "A Hono API on AWS Lambda over Aurora DSQL that syncs both, without losing a payment or a deletion.",
+        "An MCP server on the same API, behind OAuth, so an assistant can read the ledger with the person's permission.",
+      ],
+      es: [
+        "Una app de iPhone en SwiftUI con sus datos en el dispositivo y una app web en Next.js que funciona sin conexión como PWA.",
+        "Una API en Hono sobre AWS Lambda y Aurora DSQL que sincroniza ambas, sin perder un pago ni un borrado.",
+        "Un servidor MCP en la misma API, detrás de OAuth, para que un asistente lea el libro con permiso de la persona.",
+      ],
+    },
+    stack: [
+      "Swift",
+      "SwiftUI",
+      "Hono",
+      "Next.js",
+      "Drizzle",
+      "AWS",
+      "Terraform",
+    ],
+    repoUrl: "https://github.com/Steven-Mendez/keepwell-api",
+    liveUrl: "https://keepwell-web.vercel.app",
+  },
+  {
     // Under NDA: no repository link; `videoUrl` is an early build on the
     // iPhone simulator. No `liveUrl` until it is deployed.
     slug: "bidali",
+    client: "WERN",
     title: "Bidali",
     year: "2026",
     summary: {
-      en: "Home deliveries for Nicaragua, an internal WERN product. Businesses publish orders, nearby couriers deliver them and the customer follows the order on a map.",
-      es: "Entregas a domicilio para Nicaragua, un producto interno de WERN. Los negocios publican pedidos, los repartidores cercanos los entregan y el cliente sigue su pedido en un mapa.",
+      en: "Home deliveries for Nicaragua: businesses publish orders, couriers deliver them and customers follow on a map.",
+      es: "Entregas a domicilio para Nicaragua: los negocios publican pedidos, los repartidores los entregan y el cliente los sigue en un mapa.",
     },
     built: {
       en: [
@@ -58,12 +102,46 @@ export const projects: readonly Project[] = [
     videoUrl: "https://youtu.be/Mk-9ScKfzTc",
   },
   {
+    // A public product; its code is private. No `repoUrl`. Copy from the
+    // "Dupely" entry in `experience.ts` and Steven's own commit history
+    // (Dec 2025 to Apr 2026; the year is where most of the work fell).
+    slug: "dupely",
+    client: "Dupely",
+    title: { en: "Dupely Backend", es: "Backend de Dupely" },
+    year: "2026",
+    summary: {
+      en: "The backend of a shopping assistant that finds the same product for less.",
+      es: "El backend de un asistente de compras que encuentra el mismo producto a menor precio.",
+    },
+    built: {
+      en: [
+        "FastAPI services, migrated from Flask, serve product and pricing data over HTTP and push results live over Socket.IO.",
+        "Product data comes from Amazon, Walmart, Wayfair and eBay through a layer that tries each source in order: official APIs first, scraping providers after.",
+        "PostgreSQL with async SQLAlchemy for users and products, and a Redis cache with distributed locks in front of the slow lookups.",
+      ],
+      es: [
+        "Servicios en FastAPI, migrados desde Flask, sirven productos y precios por HTTP y envían los resultados en vivo por Socket.IO.",
+        "Los datos de producto vienen de Amazon, Walmart, Wayfair y eBay a través de una capa que prueba cada fuente en orden: primero las APIs oficiales, después los proveedores de scraping.",
+        "PostgreSQL con SQLAlchemy asíncrono para usuarios y productos, y una caché en Redis con locks distribuidos delante de las consultas lentas.",
+      ],
+    },
+    stack: [
+      "Python",
+      "FastAPI",
+      "Socket.IO",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Redis",
+    ],
+    liveUrl: "https://www.dupely.io",
+  },
+  {
     slug: "interview-agent",
     title: "Interview Agent",
     year: "2026",
     summary: {
-      en: "Practise job interviews by voice. It prepares the interview from your CV and the job offer, talks with you live and grades each answer using what you said.",
-      es: "Practica entrevistas de trabajo por voz. Prepara la entrevista con tu CV y la oferta, conversa contigo en vivo y califica cada respuesta con lo que dijiste.",
+      en: "Practise job interviews by voice, with feedback on every answer.",
+      es: "Practica entrevistas de trabajo por voz, con comentarios sobre cada respuesta.",
     },
     built: {
       en: [
@@ -82,14 +160,51 @@ export const projects: readonly Project[] = [
     liveUrl: "https://interview-agent-lime-seven.vercel.app",
   },
   {
+    // Client work with private code (the "MILRD" entry in `experience.ts`): a
+    // title of my own (not the product's name), no client or product names, no links, no screenshots: the
+    // write-up's cover is its architecture diagram. Architecture and stack
+    // only, as Steven cleared on 2026-12-02.
+    slug: "benchmark-studio",
+    client: "MILRD",
+    title: { en: "Benchmark Studio", es: "Estudio de Benchmarks" },
+    year: "2026",
+    summary: {
+      en: "A web app to test AI agents on real desktops on AWS and to write new tests by describing them.",
+      es: "Una app web para probar agentes de IA en escritorios reales en AWS y escribir pruebas nuevas con solo describirlas.",
+    },
+    built: {
+      en: [
+        "A new task needs no programmer: the author uploads the files, a model writes the task and a real agent attempts it on a fresh desktop before it is published.",
+        "The code a model writes runs isolated, and every job has a budget for its model calls.",
+        "React web app and FastAPI API on AWS, declared in Terraform and deployed from GitHub Actions.",
+      ],
+      es: [
+        "Una tarea nueva no necesita programador: el autor sube los archivos, un modelo escribe la tarea y un agente real la intenta en un escritorio nuevo antes de publicarse.",
+        "El código que escribe un modelo corre aislado, y cada trabajo tiene un presupuesto para sus llamadas al modelo.",
+        "App web en React y API en FastAPI sobre AWS, declarado en Terraform y desplegado desde GitHub Actions.",
+      ],
+    },
+    stack: [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Docker",
+      "AWS",
+      "Terraform",
+      "Packer",
+      "GitHub Actions",
+    ],
+  },
+  {
     // PENDIENTE DE STEVEN: no `repoUrl` until he says the repo is public.
     // No Lighthouse figures until they are measured on v3.
     slug: "portfolio",
     title: "Portfolio",
     year: "2026",
     summary: {
-      en: "This site: a bilingual portfolio designed like an album booklet. It animates as you scroll and stays still when motion is turned off.",
-      es: "Este mismo sitio: un portfolio bilingüe diseñado como el libreto de un disco. Se anima al hacer scroll y se queda quieto si el movimiento está desactivado.",
+      en: "This site: a bilingual portfolio designed like an album booklet.",
+      es: "Este sitio: un portfolio bilingüe diseñado como el libreto de un disco.",
     },
     built: {
       en: [
@@ -106,4 +221,89 @@ export const projects: readonly Project[] = [
     stack: ["Astro", "TypeScript", "Tailwind CSS", "GSAP"],
     liveUrl: "https://www.stevenampaiz.com",
   },
+  {
+    // Client work with private code: see the note on `benchmark-studio`.
+    slug: "vidlog",
+    client: "MILRD",
+    title: "Vidlog",
+    year: "2025",
+    summary: {
+      en: "A desktop app that records gameplay with every key and mouse movement, as training data for AI.",
+      es: "Una app de escritorio que graba partidas con cada tecla y movimiento del mouse, como datos de entrenamiento para IA.",
+    },
+    built: {
+      en: [
+        "Desktop app in Electron and React for Windows, macOS and Linux that updates itself.",
+        "Uploads survive a closed app or a lost connection: each recording waits in a queue saved on disk.",
+        "FastAPI API over PostgreSQL, with the video analysed later by a worker fed from a queue.",
+      ],
+      es: [
+        "App de escritorio en Electron y React para Windows, macOS y Linux que se actualiza sola.",
+        "Las subidas sobreviven a una app cerrada o a una conexión perdida: cada grabación espera en una cola guardada en disco.",
+        "API en FastAPI sobre PostgreSQL, con el video analizado después por un worker que lee de una cola.",
+      ],
+    },
+    stack: [
+      "Electron",
+      "React",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "AWS S3",
+      "SQS",
+      "Clerk",
+    ],
+  },
+  {
+    // Client work with private code: see the note on `benchmark-studio`.
+    slug: "lesson-graph",
+    client: "MILRD",
+    title: { en: "Lesson Graph", es: "Grafo de Lecciones" },
+    year: "2025",
+    summary: {
+      en: "An editor where study flowcharts are drawn by hand or generated with AI.",
+      es: "Un editor donde los diagramas de estudio se dibujan a mano o se generan con IA.",
+    },
+    built: {
+      en: [
+        "Editor in React and React Flow, with three layouts the author can switch between.",
+        "A FastAPI service generates a flowchart from a prompt or attached files, always in the shape the editor expects.",
+        "The same flowcharts feed an AI tutor, whose backend I worked on, and study bots on Telegram.",
+      ],
+      es: [
+        "Editor en React y React Flow, con tres distribuciones entre las que el autor puede cambiar.",
+        "Un servicio en FastAPI genera un diagrama desde una instrucción o archivos adjuntos, siempre con la forma que el editor espera.",
+        "Los mismos diagramas alimentan un tutor de IA, en cuyo backend trabajé, y bots de estudio en Telegram.",
+      ],
+    },
+    stack: [
+      "React",
+      "React Flow",
+      "Dagre",
+      "Zustand",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "Django",
+      "OpenAI",
+    ],
+  },
 ]
+
+/** A project's name in `lang`. */
+export function projectTitle(project: Project, lang: Lang): string {
+  return typeof project.title === "string" ? project.title : project.title[lang]
+}
+
+/** The company a project was done for, as the Experience section names it. */
+export function projectClient(
+  project: Project,
+  lang: Lang
+): string | undefined {
+  if (!project.client) return undefined
+  const entry = experience.find((e) => e.short === project.client)
+  if (!entry)
+    throw new Error(`No experience entry for client: ${project.client}`)
+  return entry.company[lang]
+}

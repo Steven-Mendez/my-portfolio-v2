@@ -1,0 +1,103 @@
+---
+/**
+ * Gives a block its place against the reading column (`span`) and its
+ * ground (`tone`). With neither, it renders only its slot, so a plain block
+ * is untouched. Used by `Writeup.astro` around every block; page components
+ * do not need it (set `span` / `tone` on the block instead).
+ *
+ * A band of a tone other than paper is marked `data-band` so the sticky
+ * "on this page" index can take ice colours while it passes over it.
+ */
+import type { BlockFrame } from "@/data/writeups"
+
+type Props = BlockFrame
+
+const { span, tone } = Astro.props
+const framed = !!span || (!!tone && tone !== "paper")
+// Written out in full so Tailwind finds the utilities.
+const ground = {
+  paper: "tone-paper",
+  ink: "tone-ink",
+  navy: "tone-navy",
+  cobalt: "tone-cobalt",
+} as const
+const dark = tone && tone !== "paper"
+---
+
+{framed ? (
+  <div
+    class:list={["block-frame", tone && ground[tone]]}
+    data-span={span ?? "column"}
+    data-band={dark ? tone : undefined}
+  >
+    <div class="block-frame-in">
+      <slot />
+    </div>
+  </div>
+) : (
+  <slot />
+)}
+
+<style>
+  .block-frame {
+    position: relative;
+    max-width: none;
+  }
+
+  /*
+   * Every block keeps the margins of the text: a figure or an infographic is
+   * as wide as the 42rem reading column, whatever its `span`.
+   *
+   * A `wide` or `bleed` block was drawn for more room than the column has.
+   * From lg it is laid out at 52rem and scaled down to the column, whole,
+   * the way an image is (`--fit` is set by the script below; without it the
+   * block falls back to its own layout at the column's width). Its caption
+   * is scaled back to the text's size. Below lg the column is the screen and
+   * the block uses its narrow layout.
+   */
+  .block-frame[data-span] {
+    max-width: 42rem;
+  }
+
+  @media (width >= 64rem) {
+    .block-frame[data-fit] > .block-frame-in {
+      width: 52rem;
+      zoom: var(--fit, 1);
+    }
+
+    .block-frame[data-fit] :global(figcaption) {
+      zoom: calc(1 / var(--fit, 1));
+    }
+  }
+
+  /* A block with a ground of its own (the default one needs no inset). */
+  .block-frame:is([data-band], .tone-paper) {
+    padding-block: var(--spacing-row);
+  }
+
+  .block-frame:is([data-band], .tone-paper) {
+    padding-inline: 1.5rem;
+    border-radius: 0.75rem;
+  }
+</style>
+
+<script>
+  // Scales the wide blocks to the reading column (see the styles above).
+  const DESIGN = 52 * 16
+  const frames = document.querySelectorAll<HTMLElement>(
+    '.block-frame[data-span="wide"], .block-frame[data-span="bleed"]'
+  )
+  const fit = (frame: HTMLElement) => {
+    const style = getComputedStyle(frame)
+    const room =
+      frame.clientWidth -
+      parseFloat(style.paddingLeft) -
+      parseFloat(style.paddingRight)
+    frame.style.setProperty("--fit", String(Math.min(1, room / DESIGN)))
+    frame.dataset.fit = ""
+  }
+  const watch = new ResizeObserver((entries) => {
+    for (const entry of entries) fit(entry.target as HTMLElement)
+  })
+  frames.forEach((frame) => watch.observe(frame))
+</script>

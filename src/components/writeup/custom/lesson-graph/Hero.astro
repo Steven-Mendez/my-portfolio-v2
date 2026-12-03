@@ -1,0 +1,312 @@
+---
+/**
+ * Cover of the Lesson Graph page: a small study flowchart of placeholder
+ * steps, drawn on cobalt to fit the 16:9 cover frame. On its own, one path
+ * through it (1, 2, Key, 4, End) lights up step by step, holds, and fades
+ * out in the same order, on a loop. Pointing at a step or focusing it takes
+ * over: everything that comes after that step lights up (graph.ts). Under
+ * reduced motion, or without JS, the path is simply drawn lit. The steps are
+ * illustrative, not course content, and a tag says so.
+ */
+import { link } from "./geometry"
+
+interface Props {
+  lang: "en" | "es"
+}
+
+const { lang } = Astro.props
+
+const W = 76
+const H = 36
+// Left to right in five columns; `path` marks the walk that lights on its own.
+const steps = [
+  { id: "a", x: 60, y: 135, to: ["b", "c"], t: "1", path: 0 },
+  { id: "b", x: 150, y: 80, to: ["d"], t: "2", path: 1 },
+  { id: "c", x: 150, y: 190, to: ["d"], t: "3" },
+  {
+    id: "d",
+    x: 240,
+    y: 135,
+    to: ["e", "f"],
+    t: lang === "en" ? "Key" : "Clave",
+    path: 2,
+    key: true,
+  },
+  { id: "e", x: 330, y: 80, to: ["g"], t: "4", path: 3 },
+  { id: "f", x: 330, y: 190, to: ["g"], t: "5" },
+  {
+    id: "g",
+    x: 420,
+    y: 135,
+    to: [],
+    t: lang === "en" ? "End" : "Fin",
+    path: 4,
+  },
+]
+const byId = Object.fromEntries(steps.map((s) => [s.id, s]))
+const box = (id: string) => ({ ...byId[id]!, w: W, h: H })
+const onPath = (a: string, b: string) => {
+  const pa = byId[a]!.path
+  const pb = byId[b]!.path
+  return pa !== undefined && pb !== undefined && pb === pa + 1
+}
+const edges = steps.flatMap((s) =>
+  s.to.map((to) => ({
+    from: s.id,
+    path: onPath(s.id, to) ? byId[s.id]!.path : undefined,
+    ...link(box(s.id), box(to)),
+  }))
+)
+const name = (id: string) => byId[id]!.t
+const copy = {
+  en: {
+    graph:
+      "A small flowchart of placeholder steps. One path through it lights up step by step; point at a step to light everything that comes after it.",
+    tag: "Illustrative",
+    leads: "leads to",
+    end: "last step",
+  },
+  es: {
+    graph:
+      "Un diagrama pequeño con pasos de ejemplo. Un camino se ilumina paso a paso; apunta a un paso para iluminar todo lo que viene después.",
+    tag: "Ilustrativo",
+    leads: "lleva a",
+    end: "último paso",
+  },
+}[lang]
+---
+
+<div class="hero tone-cobalt" data-graph>
+  <svg viewBox="0 0 480 270" role="group" aria-label={copy.graph}>
+    <g class="edges" aria-hidden="true">
+      {edges.map((e) => (
+        <g
+          class:list={["edge", e.path !== undefined && "on"]}
+          data-edge
+          data-from={e.from}
+          style={e.path !== undefined ? `--k:${e.path}` : undefined}
+        >
+          <path d={e.line} />
+          <path d={e.head} />
+        </g>
+      ))}
+    </g>
+    {steps.map((s) => (
+      <g
+        class:list={["node", s.path !== undefined && "on", s.key && "key"]}
+        data-id={s.id}
+        data-to={s.to.join(" ")}
+        tabindex="0"
+        role="button"
+        aria-pressed="false"
+        aria-label={`${s.t}, ${s.to.length ? `${copy.leads} ${s.to.map(name).join(", ")}` : copy.end}`}
+        style={s.path !== undefined ? `--k:${s.path}` : undefined}
+      >
+        <rect x={s.x - W / 2} y={s.y - H / 2} width={W} height={H} rx="3" />
+        <text x={s.x} y={s.y + 5} text-anchor="middle">
+          {s.t}
+        </text>
+        {s.key && (
+          <path
+            class="mark"
+            d={`M${s.x + W / 2 - 6} ${s.y - H / 2 - 7} l5 7 -5 7 -5 -7z`}
+          />
+        )}
+      </g>
+    ))}
+  </svg>
+  <span class="meta tag">{copy.tag}</span>
+</div>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-cobalt);
+    background-image: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--color-ice) 22%, transparent) 0 1px,
+      transparent 1.4px
+    );
+    background-size: 20px 20px;
+  }
+
+  .hero svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0.5rem 0.25rem;
+  }
+
+  .tag {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.5rem;
+    color: var(--color-ice-muted);
+  }
+
+  .edge path {
+    fill: none;
+    stroke: var(--color-ice);
+    stroke-width: 1.5;
+    opacity: 0.35;
+    transition:
+      opacity 0.25s,
+      stroke-width 0.25s;
+  }
+
+  .node {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .node rect {
+    fill: var(--color-navy);
+    stroke: var(--color-ice);
+    stroke-opacity: 0.55;
+    stroke-width: 1.3;
+    transition:
+      fill 0.25s,
+      stroke-opacity 0.25s;
+  }
+
+  .node text {
+    fill: var(--color-ice);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    pointer-events: none;
+    transition: fill 0.25s;
+  }
+
+  .mark {
+    fill: var(--color-red);
+    pointer-events: none;
+  }
+
+  /* The path that lights on its own is drawn lit: the final state. */
+  .node.on rect {
+    fill: var(--color-ice);
+    stroke-opacity: 1;
+  }
+
+  .node.on text {
+    fill: var(--color-navy);
+  }
+
+  .edge.on path {
+    opacity: 1;
+    stroke-width: 2.5;
+  }
+
+  /* Pointing at or focusing a step replaces the path with what follows it. */
+  [data-lit] .node:not([data-hot]) rect {
+    fill: var(--color-navy);
+    stroke-opacity: 0.35;
+  }
+
+  [data-lit] .node:not([data-hot]) text {
+    fill: var(--color-ice);
+    opacity: 0.55;
+  }
+
+  [data-lit] .edge:not([data-hot]) path {
+    opacity: 0.2;
+    stroke-width: 1.5;
+  }
+
+  .node[data-hot] rect {
+    fill: var(--color-ice);
+    stroke-opacity: 1;
+  }
+
+  .node[data-hot] text {
+    fill: var(--color-navy);
+  }
+
+  .node[data-self] rect {
+    stroke-width: 3;
+  }
+
+  .edge[data-hot] path {
+    opacity: 1;
+    stroke-width: 2.5;
+  }
+
+  .node:focus-visible rect {
+    stroke: var(--color-red);
+    stroke-opacity: 1;
+    stroke-width: 3;
+    stroke-dasharray: 6 3;
+  }
+
+  /*
+   * The walk: each step on the path lights in turn, all hold, then they
+   * fade out in the same order (every one runs the same 9s cycle, started
+   * 0.9s after the one before it).
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero:not([data-lit]) .edge.on path {
+      animation: hero-edge 9s infinite backwards;
+      animation-delay: calc(0.5s + var(--k) * 0.9s);
+    }
+
+    .hero:not([data-lit]) .node.on rect {
+      animation: hero-lit 9s infinite backwards;
+      animation-delay: calc(0.5s + var(--k) * 0.9s);
+    }
+
+    .hero:not([data-lit]) .node.on text {
+      animation: hero-text 9s infinite backwards;
+      animation-delay: calc(0.5s + var(--k) * 0.9s);
+    }
+
+    @keyframes hero-lit {
+      0%,
+      100% {
+        fill: var(--color-navy);
+        stroke-opacity: 0.55;
+      }
+      8%,
+      80% {
+        fill: var(--color-ice);
+        stroke-opacity: 1;
+      }
+    }
+
+    @keyframes hero-edge {
+      0%,
+      100% {
+        opacity: 0.35;
+        stroke-width: 1.5;
+      }
+      8%,
+      80% {
+        opacity: 1;
+        stroke-width: 2.5;
+      }
+    }
+
+    @keyframes hero-text {
+      0%,
+      100% {
+        fill: var(--color-ice);
+      }
+      8%,
+      80% {
+        fill: var(--color-navy);
+      }
+    }
+  }
+</style>
+
+<script>
+  import { wireGraphs } from "./graph"
+
+  wireGraphs()
+  document.addEventListener("astro:page-load", wireGraphs)
+</script>

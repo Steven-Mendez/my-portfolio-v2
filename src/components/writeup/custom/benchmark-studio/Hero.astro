@@ -1,0 +1,155 @@
+---
+/**
+ * Cover of the Benchmark Studio write-up: a small run board on ink, tasks as
+ * rows and runs as columns, every cell in one of four states (passed, failed,
+ * running, queued). Cells settle one after another and the cycle repeats
+ * calmly; the markup is the final state, so reduced motion and no JavaScript
+ * (there is none here) show the finished board. States are shapes as well as
+ * tones: filled, crossed, hatched, dashed. No scores and no model names.
+ */
+interface Props {
+  lang: "en" | "es"
+}
+
+const { lang } = Astro.props
+
+const text = {
+  en: {
+    head: "Run board",
+    tag: "Illustrative",
+    alt: "Illustrative run board, not real results: a grid of five tasks by six runs whose cells settle as passed or failed, with a few still running or queued.",
+  },
+  es: {
+    head: "Tablero de corridas",
+    tag: "Ilustrativo",
+    alt: "Tablero de corridas ilustrativo, no resultados reales: una cuadrícula de cinco tareas por seis corridas cuyas celdas se resuelven como aprobadas o fallidas, con algunas aún en curso o en cola.",
+  },
+}[lang]
+
+// p passed, f failed, r running, q queued. Columns are runs, left to right.
+const board = ["pppppr", "ppfppq", "pppprq", "pfpppq", "ppppqq"].map((row) =>
+  row.split("")
+)
+---
+
+<div class="hero tone-ink" role="img" aria-label={text.alt}>
+  <p class="meta head" aria-hidden="true">
+    <span>{text.head}</span>
+    <span class="tag">{text.tag}</span>
+  </p>
+  <div class="grid" aria-hidden="true">
+    {board.map((row, r) =>
+      row.map((state, c) => (
+        <i class={`cell ${state}`} style={`--d: ${(c * 5 + r * 3) * 0.28}s`} />
+      ))
+    )}
+  </div>
+</div>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(0.5rem, 3cqw, 1.25rem);
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 6% 7%;
+    container-type: inline-size;
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.625rem;
+  }
+
+  .tag {
+    padding: 0 0.35rem;
+    border: 1px solid currentColor;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(3px, 1.2cqw, 8px);
+  }
+
+  .cell {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    box-sizing: border-box;
+    border: 1px dashed color-mix(in oklab, var(--title-color) 45%, transparent);
+  }
+
+  /* The settled look of a cell sits on ::before, which the cycle fades in. */
+  .cell::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid var(--title-color);
+  }
+
+  .p::before {
+    background: var(--title-color);
+  }
+
+  .f::before {
+    background: linear-gradient(
+      to top right,
+      transparent calc(50% - 0.75px),
+      var(--color-red) calc(50% - 0.75px) calc(50% + 0.75px),
+      transparent calc(50% + 0.75px)
+    );
+  }
+
+  .r::before {
+    border-color: var(--color-cobalt);
+    background: repeating-linear-gradient(
+      135deg,
+      var(--color-cobalt) 0 2px,
+      transparent 2px 5px
+    );
+  }
+
+  .q::before {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .p::before,
+    .f::before {
+      animation: settle 14s ease-in-out var(--d) infinite backwards;
+    }
+
+    .r::before {
+      animation: pulse 2s ease-in-out infinite;
+    }
+  }
+
+  @keyframes settle {
+    0% {
+      opacity: 0;
+    }
+    5%,
+    88% {
+      opacity: 1;
+    }
+    97%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.4;
+    }
+  }
+</style>

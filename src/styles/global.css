@@ -216,6 +216,40 @@
   --rule: color-mix(in oklab, var(--color-paper-ink) 20%, transparent);
 }
 
+/*
+ * The other grounds, for bands inside a write-up: the role colours are the
+ * ice ones the sections set on :root, on ink, navy or cobalt.
+ */
+@utility tone-ink {
+  background-color: var(--color-ink);
+  color: var(--color-ice);
+  --title-color: var(--color-ice);
+  --meta-color: var(--color-ice-muted);
+  --text-muted: var(--color-ice-muted);
+  --link-color: var(--color-ice);
+  --rule: color-mix(in oklab, var(--color-ice) 12%, transparent);
+}
+
+@utility tone-navy {
+  background-color: var(--color-navy);
+  color: var(--color-ice);
+  --title-color: var(--color-ice);
+  --meta-color: var(--color-ice-muted);
+  --text-muted: var(--color-ice-muted);
+  --link-color: var(--color-ice);
+  --rule: color-mix(in oklab, var(--color-ice) 18%, transparent);
+}
+
+@utility tone-cobalt {
+  background-color: var(--color-cobalt);
+  color: var(--color-ice);
+  --title-color: var(--color-ice);
+  --meta-color: var(--color-ice-muted);
+  --text-muted: var(--color-ice-muted);
+  --link-color: var(--color-ice);
+  --rule: color-mix(in oklab, var(--color-ice) 24%, transparent);
+}
+
 @layer base {
   /* Role colours on ink (the default); see `tone-paper` for the flip. */
   :root {

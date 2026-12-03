@@ -1,0 +1,274 @@
+---
+/**
+ * The design rules as a colophon: the six colour tokens as swatches and the
+ * type roles as specimens in Geist and Geist Mono. Every value is read from
+ * `src/styles/global.css` at build time (as raw text), so the page cannot
+ * drift from the site: change a token there and this page follows.
+ */
+import Diamond from "@/components/hero/Diamond.astro"
+import css from "@/styles/global.css?raw"
+import type { Lang } from "@/i18n/ui"
+
+interface Props {
+  lang: Lang
+  slug: string
+  data?: unknown
+  number: number
+}
+const { lang } = Astro.props
+
+// The first declaration of every custom property in the stylesheet.
+const vars = new Map<string, string>()
+for (const m of css.matchAll(/(--[\w-]+):\s*([^;]+);/g))
+  if (!vars.has(m[1]!)) vars.set(m[1]!, m[2]!.trim())
+const v = (name: string) => vars.get(name) ?? ""
+
+// What each colour is for: the comments beside the tokens in global.css.
+const swatches = [
+  {
+    name: "ink",
+    use: {
+      en: "Fur shadows, the dark page",
+      es: "Sombras de la piel, la página oscura",
+    },
+  },
+  {
+    name: "navy",
+    use: {
+      en: "The deep blue of the cover's corners",
+      es: "El azul profundo de las esquinas de la portada",
+    },
+  },
+  {
+    name: "cobalt",
+    use: { en: "The field of the photo", es: "El campo de la foto" },
+  },
+  {
+    name: "ice",
+    use: {
+      en: "Smoke highlights, main text",
+      es: "Luces del humo, texto principal",
+    },
+  },
+  {
+    name: "paper",
+    use: { en: "The booklet's paper", es: "El papel del libreto" },
+  },
+  {
+    name: "red",
+    use: {
+      en: "Thin marks only, never text",
+      es: "Solo marcas finas, nunca texto",
+    },
+  },
+] as const
+
+const specimens = [
+  {
+    cls: "type-display",
+    role: "display",
+    token: "--text-display",
+    weight: "300",
+    sample: { en: "Cobalt, smoke, ink", es: "Cobalto, humo, tinta" },
+  },
+  {
+    cls: "type-statement",
+    role: "statement",
+    token: "--text-statement",
+    weight: "350",
+    sample: {
+      en: "Red marks; it never writes.",
+      es: "El rojo marca; nunca escribe.",
+    },
+  },
+  {
+    cls: "type-lead",
+    role: "lead",
+    token: "--text-lead",
+    weight: "350",
+    sample: {
+      en: "One scale, whatever the section.",
+      es: "Una sola escala, sea cual sea la sección.",
+    },
+  },
+  {
+    cls: "type-body",
+    role: "body",
+    token: "--text-body",
+    weight: "400",
+    sample: {
+      en: "Each section has its own layout, but the same kind of title is always the same size.",
+      es: "Cada sección tiene su propio diseño, pero el mismo tipo de título siempre mide lo mismo.",
+    },
+  },
+] as const
+
+const t = {
+  tokens: { en: "Tokens", es: "Tokens" },
+  type: { en: "Type", es: "Tipografía" },
+  source: {
+    en: "Values read from global.css",
+    es: "Valores leídos de global.css",
+  },
+  sans: { en: "for reading", es: "para leer" },
+  mono: {
+    en: "for labels and numerals",
+    es: "para etiquetas y numerales",
+  },
+  label: { en: "Work 03 · 4 min read", es: "Proyectos 03 · 4 min de lectura" },
+}
+---
+
+<div class="colophon">
+  <div class="red-line" aria-hidden="true">
+    <span></span>
+    <Diamond size={10} />
+  </div>
+  <p class="meta head">
+    {t.tokens[lang]} · {t.source[lang]}
+  </p>
+  <ul class="swatches">
+    {swatches.map((s) => (
+      <li class="swatch">
+        <span
+          class="chip"
+          style={`background:${v(`--color-${s.name}`)}`}
+        ></span>
+        <span class="meta-name nm">--color-{s.name}</span>
+        <span class="meta-name hex">{v(`--color-${s.name}`)}</span>
+        <span class="use">{s.use[lang]}</span>
+      </li>
+    ))}
+  </ul>
+
+  <p class="meta head">{t.type[lang]}</p>
+  <div class="faces">
+    <div class="face">
+      <p class="aa" aria-hidden="true">
+        Aa
+      </p>
+      <p class="meta-name">Geist · {t.sans[lang]}</p>
+    </div>
+    <div class="face">
+      <p class="aa mono" aria-hidden="true">
+        01
+      </p>
+      <p class="meta-name">Geist Mono · {t.mono[lang]}</p>
+      <p class="meta label">{t.label[lang]}</p>
+    </div>
+  </div>
+  <dl class="specimens">
+    {specimens.map((s) => (
+      <div class="spec">
+        <dt class="meta-name">
+          {s.role} · {s.weight}
+          <br />
+          {v(s.token)}
+        </dt>
+        <dd class={s.cls} style="text-transform:none">
+          {s.sample[lang]}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  .colophon {
+    padding-block: 0.5rem;
+  }
+  .red-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .red-line span {
+    flex: 1;
+    height: 1px;
+    background: var(--color-red);
+  }
+  .head {
+    margin: 2rem 0 1rem;
+  }
+  .swatches {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 40rem) {
+    .swatches {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .swatches {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  .swatch {
+    display: grid;
+    gap: 0.2rem;
+    align-content: start;
+  }
+  .chip {
+    display: block;
+    height: 5.5rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--rule);
+  }
+  .hex {
+    color: var(--title-color);
+  }
+  .use {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--text-muted);
+  }
+  .faces {
+    display: grid;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 40rem) {
+    .faces {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .aa {
+    font-size: clamp(5rem, 14vw, 9rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--title-color);
+  }
+  .aa.mono {
+    font-family: var(--font-mono);
+    letter-spacing: 0;
+  }
+  .label {
+    margin-top: 0.5rem;
+  }
+  .specimens {
+    margin: 0;
+  }
+  .spec {
+    display: grid;
+    gap: 0.5rem 2rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 48rem) {
+    .spec {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+  .spec dd {
+    margin: 0;
+    color: var(--title-color);
+  }
+</style>

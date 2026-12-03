@@ -1,0 +1,42 @@
+---
+/** The three public repositories, as the site's bracket links. */
+import BracketLink from "@/components/hero/BracketLink.astro"
+
+interface Props {
+  lang: "en" | "es"
+  slug: string
+  data?: unknown
+  number?: number
+}
+
+const { lang } = Astro.props
+const repos = ["keepwell-ios", "keepwell-web", "keepwell-api"]
+---
+
+<ul
+  class="kw-repos"
+  aria-label={lang === "en" ? "Repositories" : "Repositorios"}
+>
+  {repos.map((name) => (
+    <li>
+      <BracketLink
+        href={`https://github.com/Steven-Mendez/${name}`}
+        external
+        me={false}
+        newTabLabel={
+          lang === "en" ? "(opens in a new tab)" : "(se abre en otra pestaña)"
+        }
+      >
+        {name}
+      </BracketLink>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .kw-repos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+</style>

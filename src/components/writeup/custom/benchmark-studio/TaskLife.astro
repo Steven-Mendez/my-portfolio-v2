@@ -1,0 +1,403 @@
+---
+/**
+ * "The life of a new task": the write-up's four steps as rows, three
+ * illustrative tasks as columns, every cell in one of the run board's
+ * states. Task A passes everything and publishes itself, task B fails its
+ * attempt and is not published, task C is still being attempted. The markup is
+ * the final picture; when motion is allowed a small script replays it once,
+ * as the block scrolls into view, advancing each task stage by stage, and a
+ * Replay button runs it again. With reduced motion, or without JavaScript,
+ * all the states are simply there.
+ */
+interface Props {
+  lang: "en" | "es"
+}
+
+const { lang } = Astro.props
+
+const text = {
+  en: {
+    stages: [
+      {
+        name: "Upload",
+        body: "The author uploads the starting files and what a correct result looks like.",
+      },
+      {
+        name: "Write",
+        body: "A model writes the task and its tests from that material.",
+      },
+      {
+        name: "Attempt",
+        body: "A real agent attempts it on a fresh desktop, inside an isolated worker.",
+      },
+      {
+        name: "Publish",
+        body: "If it passes every check, it publishes itself.",
+      },
+    ],
+    words: {
+      p: "Passed",
+      f: "Failed",
+      r: "Running",
+      q: "Queued",
+      h: "Not published",
+      pub: "Published",
+    },
+    tasks: "Three illustrative tasks, A, B and C. Not real results.",
+    replay: "Replay",
+  },
+  es: {
+    stages: [
+      {
+        name: "Subir",
+        body: "El autor sube los archivos de partida y cómo se ve un resultado correcto.",
+      },
+      {
+        name: "Escribir",
+        body: "Un modelo escribe la tarea y sus pruebas con ese material.",
+      },
+      {
+        name: "Intentar",
+        body: "Un agente real la intenta en un escritorio nuevo, dentro de un worker aislado.",
+      },
+      {
+        name: "Publicar",
+        body: "Si pasa todos los controles, se publica sola.",
+      },
+    ],
+    words: {
+      p: "Pasó",
+      f: "Falló",
+      r: "En curso",
+      q: "En cola",
+      h: "No se publica",
+      pub: "Publicada",
+    },
+    tasks: "Tres tareas ilustrativas, A, B y C. No son resultados reales.",
+    replay: "Repetir",
+  },
+}[lang]
+
+const w = text.words
+// Final state of each task at each stage (A, B, C), and the word it shows.
+const grid = [
+  [
+    ["p", w.p],
+    ["p", w.p],
+    ["p", w.p],
+  ],
+  [
+    ["p", w.p],
+    ["p", w.p],
+    ["p", w.p],
+  ],
+  [
+    ["p", w.p],
+    ["f", w.f],
+    ["r", w.r],
+  ],
+  [
+    ["p", w.pub],
+    ["h", w.h],
+    ["q", w.q],
+  ],
+]
+const tags = ["A", "B", "C"]
+---
+
+<div class="life" data-life data-queued={w.q} data-running={w.r}>
+  <div class="life-bar">
+    <p class="meta life-note">{text.tasks}</p>
+    <button type="button" class="meta life-replay" data-life-replay hidden>
+      {text.replay}
+    </button>
+  </div>
+  <ol class="stages">
+    {text.stages.map((stage, s) => (
+      <li class="stage">
+        <span class="num" aria-hidden="true">
+          {String(s + 1).padStart(2, "0")}
+        </span>
+        <div class="said">
+          <p class="name">{stage.name}</p>
+          <p class="body">{stage.body}</p>
+        </div>
+        <ul class="cells">
+          {grid[s].map(([state, word], c) => (
+            <li
+              class={`lc ${state}`}
+              data-state={state}
+              data-final={state}
+              data-word={word}
+              data-stage={s}
+              data-task={c}
+            >
+              <span class="lc-tag">{tags[c]}</span>
+              <span class="lc-word">{word}</span>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .life {
+    --on: var(--color-paper);
+  }
+
+  .life-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .life-replay {
+    padding: 0.25rem 0.6rem;
+    border: 1px solid currentColor;
+    background: none;
+    cursor: pointer;
+    color: var(--title-color);
+  }
+
+  .life-replay:hover {
+    background: var(--title-color);
+    color: var(--on);
+  }
+
+  .life-replay:focus-visible {
+    outline: 2px solid var(--title-color);
+    outline-offset: 3px;
+  }
+
+  .stages {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--title-color);
+  }
+
+  .name {
+    font-size: 1.125rem;
+    font-weight: 400;
+    color: var(--title-color);
+  }
+
+  .body {
+    margin-top: 0.25rem;
+    max-width: 30rem;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .cells {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-height: 2.75rem;
+    padding: 0.3rem 0.45rem;
+    box-sizing: border-box;
+    border: 1px solid var(--title-color);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  .lc-tag {
+    opacity: 0.7;
+  }
+
+  .lc-word {
+    overflow-wrap: anywhere;
+  }
+
+  .lc.p {
+    background: var(--title-color);
+    color: var(--on);
+  }
+
+  .lc.f::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to top right,
+      transparent calc(50% - 0.75px),
+      var(--color-red) calc(50% - 0.75px) calc(50% + 0.75px),
+      transparent calc(50% + 0.75px)
+    );
+  }
+
+  .lc.r {
+    border-color: var(--color-cobalt);
+    background: repeating-linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--color-cobalt) 22%, transparent) 0 2px,
+      transparent 2px 5px
+    );
+  }
+
+  .lc.q,
+  .lc.h {
+    border-style: dashed;
+    border-color: color-mix(in oklab, var(--title-color) 50%, transparent);
+    color: var(--text-muted);
+  }
+
+  /* Not published: dashed, with a short red tick, never a pass. */
+  .lc.h::before {
+    content: "";
+    position: absolute;
+    right: 0.4rem;
+    top: 0.4rem;
+    width: 0.5rem;
+    height: 1px;
+    background: var(--color-red);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lc.r {
+      animation: life-pulse 1.8s ease-in-out infinite;
+    }
+  }
+
+  @keyframes life-pulse {
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .stage {
+      grid-template-columns: 3.5rem minmax(0, 1fr) 21rem;
+      align-items: center;
+    }
+
+    .num {
+      font-size: 2.5rem;
+    }
+
+    .cells {
+      grid-column: 3;
+    }
+
+    .lc {
+      font-size: var(--text-meta);
+    }
+  }
+</style>
+
+<script>
+  // Replays the life of the three tasks once when the block enters the view
+  // (and on demand), only when motion is allowed. The server-rendered cells
+  // are the final state, so nothing depends on this running.
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
+
+  function setup(root: HTMLElement) {
+    const cells = Array.from(root.querySelectorAll<HTMLElement>(".lc"))
+    const button = root.querySelector<HTMLButtonElement>("[data-life-replay]")
+    const queued = root.dataset.queued ?? ""
+    const running = root.dataset.running ?? ""
+    let timers: number[] = []
+
+    const paint = (cell: HTMLElement, state: string, word: string) => {
+      cell.className = `lc ${state}`
+      cell.dataset.state = state
+      const label = cell.querySelector(".lc-word")
+      if (label) label.textContent = word
+    }
+    const final = (cell: HTMLElement) =>
+      paint(cell, cell.dataset.final ?? "q", cell.dataset.word ?? "")
+
+    function play() {
+      timers.forEach(clearTimeout)
+      timers = []
+      for (const cell of cells) paint(cell, "q", queued)
+      for (const cell of cells) {
+        const s = Number(cell.dataset.stage)
+        const c = Number(cell.dataset.task)
+        const start = 400 + c * 450 + s * 1100
+        // A cell that ends queued or held back simply never starts.
+        if (cell.dataset.final === "q" || cell.dataset.final === "h") {
+          timers.push(window.setTimeout(() => final(cell), start + 900))
+          continue
+        }
+        timers.push(window.setTimeout(() => paint(cell, "r", running), start))
+        if (cell.dataset.final !== "r")
+          timers.push(window.setTimeout(() => final(cell), start + 900))
+      }
+    }
+
+    function settle() {
+      timers.forEach(clearTimeout)
+      timers = []
+      cells.forEach(final)
+    }
+
+    const sync = () => {
+      if (button) button.hidden = reduce.matches
+      if (reduce.matches) settle()
+    }
+    sync()
+    reduce.addEventListener("change", sync)
+    button?.addEventListener("click", play)
+
+    if (!reduce.matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return
+          io.disconnect()
+          if (!reduce.matches) play()
+        },
+        { threshold: 0.4 }
+      )
+      io.observe(root)
+    }
+  }
+
+  // Runs on first load and after every view transition.
+  document.addEventListener("astro:page-load", () => {
+    document
+      .querySelectorAll<HTMLElement>("[data-life]")
+      .forEach((root) => setup(root))
+  })
+</script>
