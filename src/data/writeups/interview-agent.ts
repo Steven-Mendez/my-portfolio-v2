@@ -42,15 +42,15 @@ export const interviewAgent: Writeup = {
         {
           type: "p",
           text: {
-            en: "This started after a job interview I had with a bot. It was slow to answer, it talked over me and it cut my answers short.",
-            es: "Esto empezó después de una entrevista de trabajo con un bot. Tardaba en responder, me interrumpía y cortaba mis respuestas.",
+            en: "It started with a job interview a bot gave me: it was slow to answer, talked over me and cut my answers short.",
+            es: "Todo empezó con una entrevista de trabajo que me hizo un bot: tardaba en responder, me interrumpía y me cortaba las respuestas.",
           },
         },
         {
           type: "p",
           text: {
-            en: "Afterwards I wrote down what I'd actually want from an interviewer: one that waits until I finish, answers quickly, remembers what I said and judges what I said, not how smoothly I said it. Interview Agent is my own project, and that list is what I built it around.",
-            es: "Después anoté lo que yo querría de un entrevistador: uno que espere a que termine, responda rápido, recuerde lo que dije y juzgue lo que dije, no lo fluido que sonó. Interview Agent es un proyecto mío, y esa lista es lo que usé para construirlo.",
+            en: "Afterwards I wrote down what I'd want from an interviewer: wait until I finish, answer quickly, remember what I said and judge the content, not how smoothly I said it. I built Interview Agent from that list.",
+            es: "Al salir anoté lo que le pediría a un entrevistador: que espere a que termine, que responda rápido, que recuerde lo que dije y que juzgue el contenido, no qué tan fluido soné. Con esa lista armé Interview Agent.",
           },
         },
       ],
@@ -61,8 +61,8 @@ export const interviewAgent: Writeup = {
         {
           type: "p",
           text: {
-            en: "You upload your CV, paste the job offer and choose the level, the language, the length and the type of questions. The interview then happens by voice, in English or Spanish.",
-            es: "Subes tu CV, pegas la oferta y eliges el nivel, el idioma, la duración y el tipo de preguntas. Después la entrevista es por voz, en inglés o en español.",
+            en: "You upload your CV, paste the job offer and pick the level, language, length and type of questions. The interview itself is by voice, in English or Spanish.",
+            es: "Subes tu CV, pegas la oferta y eliges nivel, idioma, duración y tipo de preguntas. La entrevista es por voz, en inglés o en español.",
           },
         },
         {
@@ -99,8 +99,8 @@ export const interviewAgent: Writeup = {
         {
           type: "p",
           text: {
-            en: "Under the screens there's a React web app, a FastAPI API and a voice worker, all around one PostgreSQL database. The work is split between three agents. They all run on the same OpenAI model, but I made the interviewer the one that thinks the least, because it has to answer fast.",
-            es: "Debajo de las pantallas hay una app web en React, una API en FastAPI y un worker de voz, todo alrededor de una sola base de datos PostgreSQL. El trabajo se reparte entre tres agentes. Todos usan el mismo modelo de OpenAI, pero hice que el entrevistador sea el que menos piensa, porque tiene que responder rápido.",
+            en: "Underneath there's a React web app, a FastAPI API and a voice worker, all on one PostgreSQL database. The work is split between three agents on the same OpenAI model; the interviewer is the one that reasons the least, because it has to answer fast.",
+            es: "Por debajo hay una app web en React, una API en FastAPI y un worker de voz, todos sobre la misma base de datos PostgreSQL. El trabajo se reparte entre tres agentes que usan el mismo modelo de OpenAI; el entrevistador es el que menos razona, porque tiene que responder rápido.",
           },
         },
         {
@@ -108,13 +108,13 @@ export const interviewAgent: Writeup = {
           items: {
             en: [
               "**The planner** reads the offer and the CV and decides which topics to cover.",
-              "**The interviewer** talks with you in real time. LiveKit handles the audio and LangGraph decides the next question.",
-              "**The evaluator** grades the interview once it is over, always with quotes from what you said.",
+              "**The interviewer** talks with you in real time: LiveKit handles the audio and LangGraph decides the next question.",
+              "**The evaluator** grades the interview once it's over, always quoting what you said.",
             ],
             es: [
               "**El planificador** lee la oferta y el CV y decide qué temas cubrir.",
-              "**El entrevistador** habla contigo en tiempo real. LiveKit se encarga del audio y LangGraph decide la siguiente pregunta.",
-              "**El evaluador** califica la entrevista cuando termina, siempre con citas de lo que dijiste.",
+              "**El entrevistador** habla contigo en tiempo real: LiveKit lleva el audio y LangGraph decide la siguiente pregunta.",
+              "**El evaluador** califica al terminar, siempre citando lo que dijiste.",
             ],
           },
         },
@@ -124,7 +124,7 @@ export const interviewAgent: Writeup = {
           span: "wide",
           caption: {
             en: "A real session, as a log. The margin says which agent speaks and what it decides.",
-            es: "Una sesión real, como registro. El margen dice qué agente habla y qué decide.",
+            es: "Una sesión real, como registro. Al margen, qué agente habla y qué decide.",
           },
           text: {
             en: session.rows.map((r) => r.note.en),
@@ -134,8 +134,8 @@ export const interviewAgent: Writeup = {
         {
           type: "p",
           text: {
-            en: "In the session above, the interviewer asks, listens, asks again when an answer is vague and moves on when a topic is done. I learned that a fast interviewer felt better than a smarter, slower one. The planner and the evaluator return a fixed format, so their results reach the screen without anyone checking them first. I didn't use a vector database either: a CV is short enough to give to each agent whole.",
-            es: "En la sesión de arriba, el entrevistador pregunta, escucha, repregunta cuando una respuesta queda vaga y avanza cuando un tema está cubierto. Aprendí que un entrevistador rápido se sintió mejor que uno más listo y más lento. El planificador y el evaluador devuelven un formato fijo, así que sus resultados llegan a la pantalla sin que nadie los revise antes. Tampoco usé una base de datos vectorial: un CV es lo bastante corto para dárselo entero a cada agente.",
+            en: "In the session above the interviewer asks, listens, follows up when an answer is vague and moves on when a topic is covered. A fast interviewer feels better than a smarter, slower one. The planner and the evaluator return a fixed format, so their output goes straight to the screen. There's no vector database: a CV is short enough to hand to each agent whole.",
+            es: "En la sesión de arriba el entrevistador pregunta, escucha, repregunta si la respuesta quedó vaga y avanza cuando el tema está cubierto. Un entrevistador rápido se siente mejor que uno más listo pero lento. El planificador y el evaluador devuelven un formato fijo, y sus resultados van directo a la pantalla. No hay base de datos vectorial: un CV es corto y se lo paso entero a cada agente.",
           },
         },
       ],
@@ -147,7 +147,7 @@ export const interviewAgent: Writeup = {
           type: "p",
           text: {
             en: "When the interview ends, each weak answer appears next to a better version written only with what you said, and each topic gets a grade with quotes. The full transcript is saved.",
-            es: "Al terminar la entrevista, cada respuesta floja aparece junto a una versión mejor escrita solo con lo que dijiste, y cada tema recibe una nota con citas. La transcripción completa queda guardada.",
+            es: "Al terminar, cada respuesta floja aparece junto a una versión mejor, escrita solo con lo que tú dijiste, y cada tema recibe una nota con citas. La transcripción completa queda guardada.",
           },
         },
         {
@@ -167,8 +167,8 @@ export const interviewAgent: Writeup = {
         {
           type: "p",
           text: {
-            en: "I was careful about what gets graded. Only what was heard counts: lost audio is never marked as a wrong answer. And if the interview left out important topics, you get feedback per topic but no overall score.",
-            es: "Fui cuidadoso con lo que se califica. Solo cuenta lo que se oyó: un audio perdido nunca se marca como respuesta incorrecta. Y si la entrevista dejó fuera temas importantes, recibes comentarios por tema pero no una nota global.",
+            en: "Only what was heard gets graded: lost audio never counts as a wrong answer. And if the interview didn't get to important topics, you get feedback per topic but no overall score.",
+            es: "Solo se califica lo que se oyó: un audio perdido nunca cuenta como respuesta incorrecta. Y si la entrevista no llegó a temas importantes, hay comentarios por tema pero no nota global.",
           },
         },
       ],
@@ -182,15 +182,15 @@ export const interviewAgent: Writeup = {
         {
           type: "p",
           text: {
-            en: "Most of my time went into the parts a screenshot doesn't show. My first version built the audio myself, and it never felt human. Now LiveKit handles echo, interruptions and reconnection, and a trained model decides when you have finished talking. Building my own audio showed me my time was better spent on the agents.",
-            es: "Casi todo mi tiempo se fue en lo que no se ve en una captura. En mi primera versión hice el audio yo mismo y nunca sonó humana. Ahora LiveKit se encarga del eco, las interrupciones y la reconexión, y un modelo entrenado decide cuándo terminaste de hablar. Hacer mi propio audio me mostró que mi tiempo rendía más en los agentes.",
+            en: "In the first version I built the audio myself, and it never sounded human. Now LiveKit handles echo, interruptions and reconnection, and a trained model decides when you've finished talking. My time goes into the agents.",
+            es: "En la primera versión hice el audio yo mismo, y nunca sonó humano. Ahora LiveKit se encarga del eco, las interrupciones y la reconexión, y un modelo entrenado decide cuándo terminaste de hablar. Mi tiempo se va en los agentes.",
           },
         },
         {
           type: "p",
           text: {
-            en: "The other thing I cared about was not losing anything. Every answer is saved as it happens, so if the connection drops the interview continues where it stopped.",
-            es: "Lo otro que me importó fue no perder nada. Cada pregunta y respuesta se guarda en el momento, así que si se cae la conexión, la entrevista sigue donde quedó.",
+            en: "Every question and answer is saved as it happens: if the connection drops, the interview picks up where it stopped.",
+            es: "Cada pregunta y cada respuesta se guarda en el momento: si se cae la conexión, la entrevista sigue donde quedó.",
           },
         },
       ],
@@ -240,7 +240,7 @@ export const interviewAgent: Writeup = {
               name: "PostgreSQL · Neon",
               why: {
                 en: "The data, and sign-in with Google or GitHub.",
-                es: "Los datos, y el acceso con Google o GitHub.",
+                es: "Los datos, y el inicio de sesión con Google o GitHub.",
               },
             },
             {

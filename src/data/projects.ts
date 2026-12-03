@@ -38,8 +38,8 @@ export const projects: readonly Project[] = [
     title: "Keepwell",
     year: "2026",
     summary: {
-      en: "The finance ledger I built for my own money in two currencies, on iPhone and the web, with an MCP server so Claude can read it.",
-      es: "El libro de cuentas que hice para mi propio dinero en dos monedas, en iPhone y en la web, con un servidor MCP para que Claude pueda leerlo.",
+      en: "The app where I keep track of my own money in two currencies, on iPhone and the web, with an MCP server so Claude can work with it.",
+      es: "La app donde llevo mis cuentas en dos monedas, en iPhone y en la web, con un servidor MCP para que Claude trabaje con ellas.",
     },
     built: {
       en: [
@@ -73,8 +73,8 @@ export const projects: readonly Project[] = [
     title: "Bidali",
     year: "2026",
     summary: {
-      en: "A home delivery app for Nicaragua that I built at WERN: businesses publish orders, couriers deliver them and customers follow on a map.",
-      es: "Una app de entregas a domicilio para Nicaragua que hice en WERN: los negocios publican pedidos, los repartidores los entregan y el cliente los sigue en un mapa.",
+      en: "A home delivery app for Nicaragua: a business posts an order, a courier delivers it and the customer follows it on a map.",
+      es: "Una app de entregas a domicilio para Nicaragua: el negocio publica el pedido, un repartidor lo lleva y el cliente lo sigue en el mapa.",
     },
     built: {
       en: [
@@ -110,8 +110,8 @@ export const projects: readonly Project[] = [
     title: { en: "Dupely Backend", es: "Backend de Dupely" },
     year: "2026",
     summary: {
-      en: "I worked on the backend of a shopping assistant that finds the same product for less.",
-      es: "Trabajé en el backend de un asistente de compras que encuentra el mismo producto a menor precio.",
+      en: "The backend of a shopping assistant that finds you the same product for less.",
+      es: "El backend de un asistente de compras que te encuentra el mismo producto más barato.",
     },
     built: {
       en: [
@@ -140,8 +140,8 @@ export const projects: readonly Project[] = [
     title: "Interview Agent",
     year: "2026",
     summary: {
-      en: "I built it to practise job interviews by voice and get feedback on every answer.",
-      es: "Lo hice para practicar entrevistas de trabajo por voz y recibir comentarios sobre cada respuesta.",
+      en: "An AI interviewer to practise job interviews out loud and see how to improve each answer.",
+      es: "Un entrevistador con IA para practicar entrevistas de trabajo en voz alta y ver cómo mejorar cada respuesta.",
     },
     built: {
       en: [
@@ -167,8 +167,8 @@ export const projects: readonly Project[] = [
     title: "Sushi Matsuri 2026",
     year: "2026",
     summary: {
-      en: "A landing page for a fictional sushi festival, in Japanese and Spanish, which began as a poster assignment for my Japanese class. Daiara Flores designed it and I built the front end.",
-      es: "La página de un festival de sushi ficticio, en japonés y español, que nació de una tarea de afiche para mi clase de japonés. Daiara Flores la diseñó y yo hice el front end.",
+      en: "The site of a made-up sushi festival, in Japanese and Spanish, which began as an assignment for my Japanese class. Design by Daiara Flores, front end by me.",
+      es: "La web de un festival de sushi inventado, en japonés y español, que nació de una tarea de mi clase de japonés. Diseño de Daiara Flores, front end mío.",
     },
     built: {
       en: [
@@ -196,8 +196,8 @@ export const projects: readonly Project[] = [
     title: { en: "Benchmark Studio", es: "Estudio de Benchmarks" },
     year: "2026",
     summary: {
-      en: "A web app I built to test AI agents on real desktops on AWS, and to write new tests just by describing them.",
-      es: "Una app web que hice para probar agentes de IA en escritorios reales en AWS y escribir pruebas nuevas con solo describirlas.",
+      en: "A web platform to test AI agents on real desktops on AWS, and to write new tests just by describing them.",
+      es: "Una plataforma web para probar agentes de IA en escritorios reales en AWS y crear pruebas nuevas con solo describirlas.",
     },
     built: {
       en: [
@@ -230,8 +230,8 @@ export const projects: readonly Project[] = [
     title: "Portfolio",
     year: "2026",
     summary: {
-      en: "This site. I designed my portfolio like an album booklet, in two languages.",
-      es: "Este sitio. Diseñé mi portfolio como el libreto de un disco, en dos idiomas.",
+      en: "This site: my portfolio, designed like an album booklet.",
+      es: "Este sitio: mi portfolio, diseñado como el libreto de un disco.",
     },
     built: {
       en: [
@@ -289,8 +289,8 @@ export const projects: readonly Project[] = [
     title: { en: "Lesson Graph", es: "Grafo de Lecciones" },
     year: "2025",
     summary: {
-      en: "An editor I built where study flowcharts are drawn by hand or generated with AI.",
-      es: "Un editor que hice donde los diagramas de estudio se dibujan a mano o se generan con IA.",
+      en: "An editor for study flowcharts: draw them by hand or let AI generate them.",
+      es: "Un editor de diagramas de estudio: los dibujas a mano o los genera la IA.",
     },
     built: {
       en: [

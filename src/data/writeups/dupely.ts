@@ -7,8 +7,8 @@ export const dupely: Writeup = {
   // is drawn in `design/client-work/`. No code and no internal figures.
   slug: "dupely",
   lead: {
-    en: "Dupely is a shopping assistant: you're looking at a product and it finds you the same thing for less, with a score for how close each match is. I worked on the backend from December 2025 to April 2026, through WERN.",
-    es: "Dupely es un asistente de compras: estás viendo un producto y te busca lo mismo más barato, con un puntaje de qué tan parecida es cada opción. Yo trabajé en el backend, de diciembre de 2025 a abril de 2026, a través de WERN.",
+    en: "Dupely is a shopping assistant: you're looking at a product and it finds you the same thing for less, with a score for how close each match is. I worked on its backend from December 2025 to April 2026, through WERN.",
+    es: "Dupely es un asistente de compras: estás viendo un producto y te busca lo mismo más barato, con un puntaje de qué tan parecida es cada opción. Trabajé en su backend de diciembre de 2025 a abril de 2026, a través de WERN.",
   },
   pageTitle: {
     en: "Dupely: FastAPI Backend for a Shopping Assistant",
@@ -42,8 +42,8 @@ export const dupely: Writeup = {
         {
           type: "p",
           text: {
-            en: "Dupely starts from something most of us have run into: the same product is often sold under several names at very different prices, and you only see the listing you landed on. Dupely finds the other listings of the same item and gives each one a score, the DupeScore, so you can tell a real match from a lookalike.",
-            es: "Dupely parte de algo con lo que casi todos nos hemos topado: el mismo producto muchas veces se vende con varios nombres a precios muy distintos, y tú solo ves la publicación a la que llegaste. Dupely encuentra las otras publicaciones del mismo artículo y le da a cada una un puntaje, el DupeScore, para que distingas una coincidencia real de un parecido.",
+            en: "The same product is sold under several names at very different prices, and you only see the listing you landed on. Dupely finds the others and gives each one a score, the DupeScore, so you can tell a real match from a lookalike.",
+            es: "El mismo producto se vende con varios nombres y a precios muy distintos, y uno solo ve la publicación a la que llegó. Dupely busca las demás y le pone a cada una un puntaje, el DupeScore, para distinguir una coincidencia real de algo que solo se parece.",
           },
         },
       ],
@@ -54,29 +54,29 @@ export const dupely: Writeup = {
         {
           type: "p",
           text: {
-            en: "Dupely is a browser extension and a mobile app with a backend behind them. It belongs to its owners, and so do its name, its logo and the screens on this page, which are crops of its public App Store listing. I was a contractor in a team of five, working on the backend, and I own no part of it. The code is private.",
-            es: "Dupely es una extensión de navegador y una app móvil con un backend detrás. Es de sus dueños, igual que su nombre, su logo y las pantallas de esta página, que son recortes de su ficha pública en la App Store. Yo era contratista en un equipo de cinco, en el backend, y no soy dueño de ninguna parte. El código es privado.",
+            en: "Dupely is a browser extension and a mobile app with a backend behind them. I was a contractor on a team of five, on the backend side. The product and the code belong to its owners; the screens on this page come from its public App Store listing.",
+            es: "Dupely es una extensión de navegador y una app móvil, con un backend detrás. Fui contratista en un equipo de cinco, del lado del backend. El producto y el código son de sus dueños; las pantallas de esta página salen de su ficha pública en la App Store.",
           },
         },
         {
           type: "p",
           text: {
-            en: "The scoring was already there, designed by others. What I took was everything it depends on: the product data, the routes the apps call, the database and the cache. It was four months and 105 commits, the second most on the team.",
-            es: "El puntaje ya existía, diseñado por otros. Yo me quedé con todo aquello de lo que depende: los datos de producto, las rutas que llaman las apps, la base de datos y la caché. Fueron cuatro meses y 105 commits, la segunda cifra más alta del equipo.",
+            en: "The scoring already existed. My part was everything it depends on: the product data, the routes the apps call, the database and the cache. Four months and 105 commits, the second most on the team.",
+            es: "El puntaje ya existía. Lo mío fue todo aquello de lo que depende: los datos de producto, las rutas que llaman las apps, la base de datos y la caché. Cuatro meses y 105 commits, el segundo con más commits del equipo.",
           },
         },
         {
           type: "list",
           items: {
             en: [
-              "**HTTP, not only live.** I added evaluating and searching over HTTP, with end-to-end tests.",
-              "**The wishlist.** It keeps the product as it was when saved.",
-              "**Flask to FastAPI.** I laid the base of the migration and made database access asynchronous.",
+              "**Evaluating and searching over HTTP**, not only live, with end-to-end tests.",
+              "**The wishlist**, which keeps the product as it was when you saved it.",
+              "**Flask to FastAPI**: I laid the base of the migration and made database access asynchronous.",
             ],
             es: [
-              "**HTTP, no solo en vivo.** Agregué evaluar y buscar por HTTP, con pruebas de punta a punta.",
-              "**La lista de deseos.** Guarda el producto como estaba al guardarlo.",
-              "**De Flask a FastAPI.** Puse la base de la migración e hice asíncrono el acceso a la base de datos.",
+              "**Evaluar y buscar por HTTP**, no solo en vivo, con pruebas de punta a punta.",
+              "**La lista de deseos**, que guarda el producto tal como estaba al guardarlo.",
+              "**De Flask a FastAPI**: puse la base de la migración y pasé el acceso a la base de datos a asíncrono.",
             ],
           },
         },
@@ -85,8 +85,8 @@ export const dupely: Writeup = {
           component: "TrustScreens",
           span: "column",
           caption: {
-            en: "The Trust This Dupe block under the score. Some of this data comes from fields I added to the API: units sold in a month, seller information and whether shoppers keep the item. Images: Dupely's App Store listing.",
-            es: "El bloque Trust This Dupe, debajo del puntaje. Parte de estos datos sale de campos que agregué a la API: unidades vendidas en un mes, información del vendedor y si quienes compran se quedan con el artículo. Imágenes: ficha de Dupely en la App Store.",
+            en: "The Trust This Dupe block, under the score. Several of its figures come from fields I added to the API: units sold in a month, seller information and whether shoppers keep the item. Images: Dupely's App Store listing.",
+            es: "El bloque Trust This Dupe, debajo del puntaje. Varios de sus datos salen de campos que agregué a la API: unidades vendidas en un mes, información del vendedor y si quienes compran se quedan con el artículo. Imágenes: ficha de Dupely en la App Store.",
           },
           text: {
             en: [
@@ -108,8 +108,8 @@ export const dupely: Writeup = {
         {
           type: "p",
           text: {
-            en: "Each marketplace is read through more than one source: official APIs first, scraping providers after. When one fails, the next takes over, and the rest of the backend never finds out which one answered.",
-            es: "Cada marketplace se lee por más de una fuente: primero las APIs oficiales y después los proveedores de scraping. Cuando una falla, sigue la siguiente, y el resto del backend nunca se entera de cuál respondió.",
+            en: "Each marketplace is read through more than one source: official APIs first, scraping providers after. When one fails the next takes over, and the rest of the backend never finds out which one answered.",
+            es: "Cada marketplace se lee por más de una fuente: primero las APIs oficiales, después los proveedores de scraping. Si una falla, entra la siguiente, y el resto del backend ni se entera de cuál respondió.",
           },
         },
         {
@@ -118,8 +118,8 @@ export const dupely: Writeup = {
           span: "bleed",
           tone: "ink",
           caption: {
-            en: "The chain at two levels: between sources, and inside one page. A drawing of the idea, not a capture.",
-            es: "La cadena en dos niveles: entre fuentes, y dentro de una página. Un dibujo de la idea, no una captura.",
+            en: "The chain at two levels: between sources, and inside a single page. A drawing of the idea, not a capture.",
+            es: "La cadena en dos niveles: entre fuentes y dentro de una misma página. Un dibujo de la idea, no una captura.",
           },
           text: {
             en: [
@@ -133,8 +133,8 @@ export const dupely: Writeup = {
         {
           type: "p",
           text: {
-            en: "With a fallback at each level, a broken scraper became a line in a log instead of an outage. That's the habit I'd carry to any project that depends on someone else's data.",
-            es: "Con un respaldo en cada nivel, un scraper roto pasó a ser una línea en un registro y no una caída. Es el hábito que me llevaría a cualquier proyecto que dependa de datos de otros.",
+            en: "With a fallback at each level, a broken scraper is a line in the log instead of an outage.",
+            es: "Con un respaldo en cada nivel, un scraper roto es una línea en el log y no una caída.",
           },
         },
       ],
@@ -148,15 +148,15 @@ export const dupely: Writeup = {
         {
           type: "p",
           text: {
-            en: "A full evaluation takes 12 to 15 seconds, and that's too long to wait in silence. So matches are sent in batches over Socket.IO as they're found, with a progress figure that rises. They're easier to wait for that way than a blank screen.",
-            es: "Una evaluación completa tarda de 12 a 15 segundos, y eso es mucho para esperar en silencio. Por eso las coincidencias se envían por lotes por Socket.IO a medida que aparecen, con una cifra de avance que sube. Así se esperan mejor que una pantalla en blanco.",
+            en: "A full evaluation takes 12 to 15 seconds, too long to stare at a blank screen. So matches go out over Socket.IO in batches, as they're found, along with a progress figure.",
+            es: "Una evaluación completa tarda de 12 a 15 segundos, demasiado para esperar frente a una pantalla en blanco. Por eso las coincidencias salen por Socket.IO en lotes, conforme aparecen, junto con una cifra de avance.",
           },
         },
         {
           type: "p",
           text: {
-            en: "The backend keeps no state in memory, so it runs on many servers, and that made the live part trickier. I fixed live events that arrived twice, and I added a Redis-backed manager so events reach a user on whichever server they're connected to.",
-            es: "El backend no guarda estado en memoria, así que corre en muchos servidores, y eso complicó la parte en vivo. Corregí eventos que llegaban dos veces y agregué un manager respaldado en Redis para que los eventos lleguen a la persona en el servidor al que esté conectada.",
+            en: "The backend keeps no state in memory and runs on several servers, which makes the live part trickier. I fixed events that arrived twice and added a Redis-backed manager so each event reaches the user whichever server they're connected to.",
+            es: "El backend no guarda estado en memoria y corre en varios servidores, lo que complica la parte en vivo. Corregí eventos que llegaban duplicados y agregué un manager sobre Redis para que cada evento le llegue al usuario sin importar a qué servidor esté conectado.",
           },
         },
       ],
@@ -167,8 +167,8 @@ export const dupely: Writeup = {
         {
           type: "p",
           text: {
-            en: "One API serves both apps: quick questions go over HTTP, live results over Socket.IO. Products are stored with a lifetime that depends on their category, and Redis locks stop two servers from repeating the same expensive lookup. I'd say cache first whatever costs money.",
-            es: "Una sola API atiende a las dos apps: las preguntas rápidas van por HTTP y los resultados en vivo por Socket.IO. Los productos se guardan con una vigencia según su categoría, y los locks en Redis evitan que dos servidores repitan la misma consulta cara. Yo guardaría primero en caché lo que cuesta dinero.",
+            en: "One API serves the extension and the app: quick requests go over HTTP, live results over Socket.IO. Each product is cached with a lifetime that depends on its category, and Redis locks stop two servers from running the same expensive lookup.",
+            es: "Una sola API atiende a la extensión y a la app: lo rápido va por HTTP y los resultados en vivo, por Socket.IO. Cada producto se guarda con una vigencia según su categoría, y unos locks en Redis evitan que dos servidores repitan la misma consulta cara.",
           },
         },
         {
@@ -197,14 +197,14 @@ export const dupely: Writeup = {
               name: "Python · FastAPI",
               why: {
                 en: "The API, after the move from Flask.",
-                es: "La API, después del paso desde Flask.",
+                es: "La API, ya migrada desde Flask.",
               },
             },
             {
               name: "Socket.IO",
               why: {
                 en: "Live results while an evaluation is still running.",
-                es: "Resultados en vivo mientras una evaluación sigue corriendo.",
+                es: "Resultados en vivo mientras la evaluación sigue corriendo.",
               },
             },
             {
@@ -232,7 +232,7 @@ export const dupely: Writeup = {
               name: "Oxylabs · Bright Data",
               why: {
                 en: "Reading marketplaces that offer no API for it.",
-                es: "Leer marketplaces que no ofrecen una API para eso.",
+                es: "Para leer los marketplaces que no tienen API.",
               },
             },
             {

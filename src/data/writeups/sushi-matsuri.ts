@@ -41,15 +41,15 @@ export const sushiMatsuri: Writeup = {
         {
           type: "p",
           text: {
-            en: "Since it came out of a class assignment, the festival is made up, and the repository's README says so. The site is in Japanese at the root and in Spanish under /es/.",
-            es: "Como salió de una tarea de clase, el festival es inventado, y el README del repositorio lo dice. El sitio está en japonés en la raíz y en español bajo /es/.",
+            en: "The festival is made up, and the repository's README says so. The site is in Japanese at the root and in Spanish under /es/.",
+            es: "El festival es inventado, y el README del repositorio lo aclara. El sitio está en japonés en la raíz y en español en /es/.",
           },
         },
         {
           type: "p",
           text: {
-            en: "It's my own project, and I made it with **Daiara Flores**, a UX/UI designer. She did the design: the layout, the look and the mockups. I did the front end. My job was to turn her mockups into a real site without changing what she drew.",
-            es: "Es un proyecto propio, y lo hice con **Daiara Flores**, diseñadora UX/UI. Ella hizo el diseño: la composición, el aspecto y las maquetas. Yo hice el front end. Mi trabajo fue convertir sus maquetas en un sitio real sin cambiar lo que dibujó.",
+            en: "I made it with **Daiara Flores**, a UX/UI designer. She did the design: the layout, the look and the mockups. I did the front end: turning her mockups into a real site without changing what she drew.",
+            es: "Lo hice con **Daiara Flores**, diseñadora UX/UI. Ella hizo el diseño: la composición, el estilo y las maquetas. Yo, el front end: convertir sus maquetas en un sitio real sin cambiar lo que dibujó.",
           },
         },
       ],
@@ -63,22 +63,22 @@ export const sushiMatsuri: Writeup = {
         {
           type: "p",
           text: {
-            en: "Daiara's mockups come at two sizes: 390 px wide for phones and 1240 px for desktop. I didn't want to convert every measure by hand, and I didn't want the site to drift away from her design.",
-            es: "Las maquetas de Daiara vienen en dos tamaños: 390 px de ancho para teléfono y 1240 px para escritorio. No quería convertir cada medida a mano, y tampoco quería que el sitio se alejara de su diseño.",
+            en: "Daiara's mockups come in two widths: 390 px for phones and 1240 px for desktop. I didn't want to convert every measurement by hand, or for the site to drift from her design.",
+            es: "Las maquetas de Daiara vienen en dos anchos: 390 px para teléfono y 1240 px para escritorio. No quería convertir cada medida a mano, ni que el sitio se fuera alejando de su diseño.",
           },
         },
         {
           type: "p",
           text: {
-            en: "So I measure the whole site in a single unit: **1u is 1px of the mockup**, and it scales with the screen. Every Tailwind number, like `w-10` or `mt-24`, means design pixels, so a value I read off her file goes straight into the code. Both of us now talk in the same numbers.",
-            es: "Así que mido todo el sitio con una sola unidad: **1u es 1px de la maqueta**, y escala con la pantalla. Cada número de Tailwind, como `w-10` o `mt-24`, son píxeles del diseño, de modo que un valor que leo en su archivo pasa directo al código. Los dos hablamos con los mismos números.",
+            en: "So the whole site is measured in one unit: **1u is 1px of the mockup**, and it scales with the screen. Every Tailwind number, like `w-10` or `mt-24`, means design pixels: a value I read off her file goes straight into the code, and we both talk in the same numbers.",
+            es: "Por eso todo el sitio se mide con una sola unidad: **1u es 1px de la maqueta**, y escala con la pantalla. Cada número de Tailwind, como `w-10` o `mt-24`, son píxeles del diseño: el valor que leo en su archivo pasa directo al código, y los dos hablamos con los mismos números.",
           },
         },
         {
           type: "p",
           text: {
-            en: "The edges took more care. Past about 416 px the unit grows more slowly, so a tablet gains room instead of just zooming in. On desktop, each full-screen section knows its height in the mockup and shrinks its unit until it fits the window.",
-            es: "Los bordes pidieron más cuidado. Pasados unos 416 px la unidad crece más despacio, así que una tableta gana espacio en vez de solo agrandarse. En escritorio, cada sección de pantalla completa conoce su alto en la maqueta y encoge su unidad hasta caber en la ventana.",
+            en: "The extremes took more care. Past about 416 px the unit grows more slowly, so a tablet gains room instead of just zooming in. On desktop, each full-screen section knows its height in the mockup and shrinks its unit until it fits the window.",
+            es: "Los extremos pidieron más cuidado. Pasados unos 416 px la unidad crece más despacio, para que una tableta gane espacio en vez de solo agrandarse. En escritorio, cada sección de pantalla completa sabe cuánto mide en la maqueta y encoge su unidad hasta caber en la ventana.",
           },
         },
       ],
@@ -92,8 +92,8 @@ export const sushiMatsuri: Writeup = {
         {
           type: "p",
           text: {
-            en: "The page is one long scroll: a hero, the festival's story, a menu, a gallery and a reservation section. A few pieces move. The menu is a sushi train. Five dishes, with their price in yen, ride past like a conveyor belt; the belt slows to a stop when you hover, and you can drag it with inertia.",
-            es: "La página es un solo scroll largo: una portada, la historia del festival, un menú, una galería y una sección de reservas. Algunas piezas se mueven. El menú es un tren de sushi. Cinco platos, con su precio en yenes, pasan como en una cinta; la cinta se frena hasta detenerse al pasar el cursor y se puede arrastrar con inercia.",
+            en: "The page is one long scroll: a hero, the festival's story, a menu, a gallery and reservations. The menu is a sushi train: five dishes, priced in yen, ride past like a conveyor belt. It slows to a stop when you hover, and you can drag it with inertia.",
+            es: "La página es un solo scroll: portada, la historia del festival, menú, galería y reservas. El menú es un tren de sushi: cinco platos, con su precio en yenes, pasan como en una cinta. Si le pones el cursor encima se frena hasta detenerse, y se puede arrastrar con inercia.",
           },
         },
         {
@@ -104,22 +104,22 @@ export const sushiMatsuri: Writeup = {
             es: "Tres pantallas de teléfono del sitio en vivo: el tren de sushi con sus dos primeros platos y precios, el afiche y el formulario de reserva, y la galería de fotos",
           },
           caption: {
-            en: "Real captures of the live site on a phone, signed out. The design is Daiara Flores's; the code is mine.",
-            es: "Capturas reales del sitio en vivo en un teléfono, sin iniciar sesión. El diseño es de Daiara Flores; el código es mío.",
+            en: "Real captures of the live site on a phone. The design is Daiara Flores's; the code is mine.",
+            es: "Capturas reales del sitio en un teléfono. El diseño es de Daiara Flores; el código, mío.",
           },
         },
         {
           type: "p",
           text: {
-            en: "Next to the reservation form there's a poster carousel, and on a phone, tapping the poster opens it full screen. The form itself is only simulated: the event is fictional, so nothing is sent anywhere. Sections also rise into place as you scroll, but only when JavaScript runs and the visitor allows motion.",
-            es: "Junto al formulario de reserva hay un carrusel de afiches, y en un teléfono, tocar el afiche lo abre a pantalla completa. El formulario es solo una simulación: el evento es ficticio, así que no se envía nada a ningún lado. Las secciones también suben a su lugar al hacer scroll, pero solo si corre JavaScript y la persona permite el movimiento.",
+            en: "Next to the reservation form there's a poster carousel; on a phone, tapping a poster opens it full screen. The form is simulated: the event isn't real, so nothing is sent.",
+            es: "Junto al formulario de reserva hay un carrusel de afiches; en un teléfono, al tocar uno se abre a pantalla completa. El formulario es simulado: el evento no existe y no se envía nada.",
           },
         },
         {
           type: "p",
           text: {
-            en: "I built the plain version first. Without JavaScript the sushi train still moves with CSS, and the scroll reveals leave everything visible.",
-            es: "Construí primero la versión simple. Sin JavaScript el tren de sushi igual avanza con CSS, y las apariciones al hacer scroll dejan todo visible.",
+            en: "I built the version without JavaScript first: the train moves with CSS and everything is visible. The scroll animations only run when there's JavaScript and the visitor hasn't asked for reduced motion.",
+            es: "Primero hice la versión sin JavaScript: el tren avanza con CSS y todo el contenido está visible. Las animaciones al hacer scroll solo se activan si hay JavaScript y la persona no pidió reducir el movimiento.",
           },
         },
       ],
@@ -133,22 +133,22 @@ export const sushiMatsuri: Writeup = {
         {
           type: "p",
           text: {
-            en: "Underneath it's static Astro pages: `/` in Japanese and `/es/` in Spanish, built from the same components. The menu, gallery and posters are data files with a name per language. The language choice happens on the server. A Vercel redirect sends visitors with Spanish in their browser, or a saved choice, to `/es/`, and no script runs for it.",
-            es: "Por debajo son páginas estáticas en Astro: `/` en japonés y `/es/` en español, hechas con los mismos componentes. El menú, la galería y los afiches son archivos de datos con un nombre por idioma. El idioma se resuelve en el servidor. Una redirección de Vercel lleva a `/es/` a quien tiene español en su navegador, o una elección guardada, y no corre ningún script.",
+            en: "It's static Astro pages, `/` in Japanese and `/es/` in Spanish, built from the same components. The menu, gallery and posters are data files with a name per language. The language is decided on the server: a Vercel redirect sends anyone with a Spanish browser, or a saved choice, to `/es/`, with no script.",
+            es: "Son páginas estáticas en Astro, `/` en japonés y `/es/` en español, hechas con los mismos componentes. El menú, la galería y los afiches son archivos de datos con un nombre por idioma. El idioma se decide en el servidor: una redirección de Vercel manda a `/es/` a quien tiene el navegador en español o ya eligió ese idioma, sin ningún script.",
           },
         },
         {
           type: "p",
           text: {
-            en: "The fonts were the heavy part. Each full Japanese font weighs about 600 KB, and the site only needs the characters it shows. So a script cuts three of them down to those characters, on every build. Images go through `astro:assets`.",
-            es: "Las fuentes eran lo pesado. Cada fuente japonesa completa pesa unos 600 KB, y el sitio solo necesita los caracteres que muestra. Así que un script recorta tres de ellas a esos caracteres, en cada build. Las imágenes pasan por `astro:assets`.",
+            en: "The fonts were the heavy part: each full Japanese font weighs about 600 KB, and the site only needs the characters it shows. A script cuts three of them down to those characters on every build. Images go through `astro:assets`.",
+            es: "Lo pesado eran las fuentes: cada fuente japonesa completa pesa unos 600 KB, y el sitio solo necesita los caracteres que muestra. Un script recorta tres de ellas a esos caracteres en cada build. Las imágenes pasan por `astro:assets`.",
           },
         },
         {
           type: "p",
           text: {
-            en: "For search and sharing I added `hreflang`, a sitemap, the event's structured data and a share image per language, which a script captures from the hero. Every push to `main` deploys to Vercel. Commits follow Conventional Commits, and a pre-commit hook runs the format and type checks.",
-            es: "Para buscadores y para compartir agregué `hreflang`, un sitemap, los datos estructurados del evento y una imagen para compartir por idioma, que un script captura de la portada. Cada push a `main` despliega en Vercel. Los commits siguen Conventional Commits, y un hook de pre-commit corre las revisiones de formato y de tipos.",
+            en: "For search and sharing I added `hreflang`, a sitemap, the event's structured data and a share image per language, which a script captures from the hero. Every push to `main` deploys to Vercel.",
+            es: "Para buscadores y redes agregué `hreflang`, un sitemap, los datos estructurados del evento y una imagen para compartir por idioma, que un script captura de la portada. Cada push a `main` se despliega en Vercel.",
           },
         },
       ],
@@ -170,7 +170,7 @@ export const sushiMatsuri: Writeup = {
               name: "Tailwind CSS",
               why: {
                 en: "Styling in the mockup's own unit.",
-                es: "Estilos en la unidad propia de la maqueta.",
+                es: "Los estilos, en la unidad de la maqueta.",
               },
             },
             {
@@ -183,8 +183,8 @@ export const sushiMatsuri: Writeup = {
             {
               name: "pnpm · Prettier · Husky · Commitlint",
               why: {
-                en: "Packages, formatting and the commit hooks.",
-                es: "Paquetes, formato y los hooks de commit.",
+                en: "Packages, formatting and the commit hooks, with Conventional Commits.",
+                es: "Paquetes, formato y los hooks de commit, con Conventional Commits.",
               },
             },
           ],

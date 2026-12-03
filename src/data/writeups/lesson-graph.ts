@@ -20,8 +20,8 @@ const notes = [
       es: "Eliges un paso y ves qué depende de él",
     },
     text: {
-      en: "The nodes are kept in topological order, so the editor can highlight everything that comes after a step.",
-      es: "Los nodos se mantienen en orden topológico, así que el editor puede resaltar todo lo que viene después de un paso.",
+      en: "The nodes are kept in topological order, which lets the editor highlight everything that comes after a step.",
+      es: "Los nodos se guardan en orden topológico; por eso el editor puede resaltar todo lo que viene después de un paso.",
     },
   },
   {
@@ -30,22 +30,22 @@ const notes = [
       es: "Más de una forma de acomodarlo",
     },
     text: {
-      en: "No layout suits every graph. Dagre, a grid and one column per subgraph sit behind the same interface, and the author switches between them.",
-      es: "Ninguna distribución le sirve a todos los grafos. Dagre, una cuadrícula y una columna por subgrafo están detrás de la misma interfaz, y el autor cambia entre ellas.",
+      en: "No layout suits every graph. Dagre, a grid and one column per subgraph sit behind the same interface, and the author switches between them. That cost me less than hunting for the one layout that fits them all.",
+      es: "Ninguna distribución sirve para todos los grafos. Dagre, una cuadrícula y una columna por subgrafo comparten la misma interfaz, y el autor cambia entre ellas. Me costó menos que buscar la que sirviera para todos.",
     },
   },
   {
     name: { en: "Generate with AI", es: "Generar con IA" },
     text: {
       en: "The author writes a prompt or attaches files. A FastAPI service asks OpenAI for the flowchart with structured outputs, so the answer always arrives in the shape the editor expects.",
-      es: "El autor escribe una instrucción o adjunta archivos. Un servicio en FastAPI le pide el diagrama a OpenAI con salidas estructuradas, así que la respuesta siempre llega con la forma que el editor espera.",
+      es: "El autor escribe una instrucción o adjunta archivos. Un servicio en FastAPI le pide el diagrama a OpenAI con salidas estructuradas, y la respuesta siempre llega con la forma que el editor espera.",
     },
   },
   {
     name: { en: "Nothing is lost", es: "Nada se pierde" },
     text: {
       en: "The editor saves by itself and keeps the flowchart's identifier in the address. A read-only mode shows a flowchart without the risk of changing it.",
-      es: "El editor guarda solo y mantiene el identificador del diagrama en la dirección. Un modo de solo lectura muestra un diagrama sin riesgo de cambiarlo.",
+      es: "El editor guarda solo y mantiene el identificador del diagrama en la dirección. El modo de solo lectura muestra un diagrama sin riesgo de cambiarlo.",
     },
   },
   {
@@ -55,7 +55,7 @@ const notes = [
     },
     text: {
       en: "Import and export go through a single serializer, so everything that reads a flowchart gets the same shape.",
-      es: "Importar y exportar pasan por un único serializador, así que todo lo que lee un diagrama recibe la misma forma.",
+      es: "Importar y exportar pasan por un único serializador: todo lo que lee un diagrama recibe la misma forma.",
     },
   },
 ] as const
@@ -102,15 +102,15 @@ export const lessonGraph: Writeup = {
         {
           type: "p",
           text: {
-            en: "At MILRD AI a medical topic is a chain of steps. Each one leads to the next, and a student learns the topic by walking the chain. Those flowcharts were being made outside the product, and my job was to bring them inside.",
-            es: "En MILRD AI un tema de medicina es una cadena de pasos. Cada uno lleva al siguiente, y el estudiante aprende el tema recorriendo la cadena. Esos diagramas se hacían fuera del producto, y mi trabajo era traerlos adentro.",
+            en: "At MILRD AI a medical topic is a chain of steps: each one leads to the next, and the student learns it by walking the chain.",
+            es: "En MILRD AI un tema de medicina es una cadena de pasos: cada uno lleva al siguiente, y el estudiante aprende recorriéndola.",
           },
         },
         {
           type: "p",
           text: {
-            en: "Here's that walk on a made-up flowchart about tea. Use the buttons or the arrow keys.",
-            es: "Este es ese recorrido en un diagrama inventado sobre preparar té. Usa los botones o las flechas del teclado.",
+            en: "Here's that walk on a made-up flowchart about making tea. Use the buttons or the arrow keys.",
+            es: "Así se recorre uno, en este caso un diagrama inventado sobre preparar té. Usa los botones o las flechas del teclado.",
           },
         },
         {
@@ -118,8 +118,8 @@ export const lessonGraph: Writeup = {
           component: "WalkPath",
           span: "wide",
           caption: {
-            en: "Walking a flowchart one step at a time. Illustrative: the steps are about tea, not course content.",
-            es: "Recorrer un diagrama un paso a la vez. Ilustrativo: los pasos son sobre el té, no contenido de un curso.",
+            en: "A flowchart, one step at a time. Illustrative: the steps are about tea, not course content.",
+            es: "Un diagrama, paso a paso. Ilustrativo: los pasos son sobre té, no contenido de un curso.",
           },
           text: {
             en: "Fill the kettle. Boil the water. Warm the cup. Pour the water over the tea. Let it steep. Tea. After this: the steps that come next.",
@@ -137,15 +137,15 @@ export const lessonGraph: Writeup = {
         {
           type: "p",
           text: {
-            en: "I was one person inside a bigger product, so it helps to say where my work starts and stops. The virtual training platform is the company's main product, and a larger team built it. The Telegram bots carry the same flowcharts and study content to the student's phone. The builder lives inside the platform, and that one is mine from start to finish: it's where a flowchart gets drawn by hand or generated with AI.",
-            es: "Fui una persona dentro de un producto más grande, así que conviene decir dónde empieza y dónde termina mi trabajo. La plataforma de entrenamiento virtual es el producto principal de la empresa, y la hizo un equipo más grande. Los bots de Telegram llevan los mismos diagramas y el contenido de estudio al teléfono del estudiante. El constructor vive dentro de la plataforma, y ese sí es mío de principio a fin: es donde un diagrama se dibuja a mano o se genera con IA.",
+            en: "The virtual training platform is the company's main product, built by a larger team. My part, start to finish, is the builder that lives inside it: where a flowchart is drawn by hand or generated with AI. I also wrote the flowchart's JSON specification and the AI tutor's backend.",
+            es: "La plataforma de entrenamiento virtual es el producto principal de la empresa, y la hizo un equipo más grande. Lo mío, de principio a fin, es el constructor que vive dentro: ahí un diagrama se dibuja a mano o se genera con IA. También escribí la especificación JSON del diagrama y el backend del tutor de IA.",
           },
         },
         {
           type: "p",
           text: {
-            en: "Besides the builder, I wrote the flowchart's JSON specification and the AI tutor's backend. The rest of the platform is the team's. The builder is a React app on React Flow, and each number in the drawing is something it does.",
-            es: "Además del constructor, escribí la especificación JSON del diagrama y el backend del tutor de IA. El resto de la plataforma es del equipo. El constructor es una app en React sobre React Flow, y cada número del dibujo es algo que hace.",
+            en: "The builder is a React app on React Flow. Each number in the drawing is something it does.",
+            es: "El constructor es una app en React sobre React Flow. Cada número del dibujo es algo que hace.",
           },
         },
         {
@@ -154,27 +154,12 @@ export const lessonGraph: Writeup = {
           span: "wide",
           data: { notes },
           caption: {
-            en: "The builder, as an annotated wireframe: a drawing of the layout, not a capture (the code is private).",
-            es: "El constructor, como wireframe anotado: un dibujo de la disposición, no una captura (el código es privado).",
+            en: "The builder, as an annotated wireframe: a drawing, not a capture (the code is private).",
+            es: "El constructor, como wireframe anotado: un dibujo, no una captura (el código es privado).",
           },
           text: {
             en: notes.map((n) => `${n.name.en}. ${n.text.en}`),
             es: notes.map((n) => `${n.name.es}. ${n.text.es}`),
-          },
-        },
-      ],
-    },
-    {
-      heading: {
-        en: "Layouts the author can swap",
-        es: "Distribuciones que el autor cambia",
-      },
-      blocks: [
-        {
-          type: "p",
-          text: {
-            en: "No layout suits every graph, so I didn't pick one for the author. Dagre, a grid and one column per subgraph all sit behind the same interface, and the author switches between them. Swappable layouts cost me less than hunting for the one that would fit every graph.",
-            es: "Ninguna distribución le sirve a todos los grafos, así que no elegí una por el autor. Dagre, una cuadrícula y una columna por subgrafo están detrás de la misma interfaz, y el autor cambia entre ellas. Tener distribuciones intercambiables me costó menos que buscar la que sirviera a todos los grafos.",
           },
         },
       ],
@@ -188,15 +173,15 @@ export const lessonGraph: Writeup = {
         {
           type: "p",
           text: {
-            en: "A generated flowchart has to open in the editor like a hand-made one. The author writes a prompt or attaches files, and a FastAPI service asks OpenAI for the flowchart with structured outputs. I ask the model for a shape, not for prose, so the answer always arrives the way the editor expects it.",
-            es: "Un diagrama generado tiene que abrirse en el editor como uno hecho a mano. El autor escribe una instrucción o adjunta archivos, y un servicio en FastAPI le pide el diagrama a OpenAI con salidas estructuradas. Le pido al modelo una forma, no un texto, y así la respuesta siempre llega como el editor la espera.",
+            en: "A generated flowchart has to open in the editor just like a hand-made one. So I ask the model for a shape, not for prose: with OpenAI's structured outputs, the answer always arrives the way the editor expects.",
+            es: "Un diagrama generado tiene que abrirse en el editor igual que uno hecho a mano. Por eso al modelo le pido una forma, no un texto: con las salidas estructuradas de OpenAI, la respuesta siempre llega como el editor la espera.",
           },
         },
         {
           type: "p",
           text: {
-            en: "The AI tutor works from the same flowcharts. In the platform, it takes the student through one step at a time. It marks each answer correct, partly correct or incorrect and says what was missing. I chained its prompts in small modules.",
-            es: "El tutor de IA trabaja con esos mismos diagramas. En la plataforma, lleva al estudiante paso a paso. Marca cada respuesta como correcta, parcialmente correcta o incorrecta y dice qué faltó. Encadené sus prompts en módulos pequeños.",
+            en: "The AI tutor works from the same flowcharts: it takes the student through one step at a time, marks each answer correct, partly correct or incorrect and says what was missing. I chained its prompts in small modules.",
+            es: "El tutor de IA trabaja con esos mismos diagramas: lleva al estudiante paso a paso, marca cada respuesta como correcta, parcialmente correcta o incorrecta y dice qué faltó. Encadené sus prompts en módulos pequeños.",
           },
         },
       ],
@@ -210,8 +195,8 @@ export const lessonGraph: Writeup = {
         {
           type: "p",
           text: {
-            en: "I agreed on the data before the screens. The flowchart is a directed acyclic graph in JSON, and I wrote its specification down. The builder produces it; the training platform and the bots read it. With it in writing, each piece could be built against the same thing. The bots run on FastAPI and handle study content for exams such as the MCAT and the USMLE.",
-            es: "Acordé los datos antes que las pantallas. El diagrama es un grafo dirigido acíclico en JSON, y dejé su especificación por escrito. El constructor lo produce; la plataforma de entrenamiento y los bots lo leen. Con eso escrito, cada pieza se pudo construir contra lo mismo. Los bots corren sobre FastAPI y manejan contenido de estudio para exámenes como el MCAT y el USMLE.",
+            en: "I agreed on the data before the screens. The flowchart is a directed acyclic graph in JSON, with its specification in writing: the builder produces it, and the platform and the bots read it. The bots run on FastAPI and carry study content for exams such as the MCAT and the USMLE.",
+            es: "Acordé los datos antes que las pantallas. El diagrama es un grafo dirigido acíclico en JSON, con su especificación por escrito: el constructor lo produce, y la plataforma y los bots lo leen. Los bots corren sobre FastAPI y llevan contenido de estudio para exámenes como el MCAT y el USMLE.",
           },
         },
         {

@@ -46,13 +46,13 @@ export const ui = {
     // profile and the earliest job's start date, so the count never goes stale.
     "about.title": "About",
     "about.body.1":
-      "Hi, I'm Steven, an AI engineer in Managua, Nicaragua. Online you'll find me as Steven Ampaiz. I've been programming since I was {codingAge}, and doing it for a living for {tenure}.",
+      "Hi, I'm Steven, an AI engineer in Managua, Nicaragua. Online you'll find me as Steven Ampaiz. I've been programming since I was {codingAge} and doing it for a living for {tenure}.",
     "about.body.2":
-      "I build products on top of models that already exist, without training them: RAG with pgvector for an AI tutor, Interview Agent, with three agents that plan, run and grade an interview, and a platform that puts models through computer-use tasks.",
+      "I don't train models. I build products on the ones that already exist: an AI tutor with RAG, a voice interviewer run by three agents, and a platform that tests agents that use a computer.",
     "about.body.3":
-      "I come from full stack and backend work (Python, React, AWS), which is what lets me take a model from a test to something people use. These days I work on the internal products of WERN, a development agency.",
+      "My background is backend and full stack (Python, React, AWS), so what I build with AI makes it to production. These days I work on the in-house products at WERN, a development agency.",
     "about.body.4":
-      "I speak Spanish, English at B2, and I'm learning Japanese.",
+      "I speak Spanish and English (B2), and I'm learning Japanese.",
     "stack.title": "Stack",
     // The closing line, set inside the numeral cell.
     "stack.note": "Not a closed list. I learn whatever the project needs.",
@@ -165,11 +165,10 @@ export const ui = {
     "about.body.1":
       "Hola, soy Steven, ingeniero de IA en Managua, Nicaragua. En internet me encuentras como Steven Ampaiz. Programo desde los {codingAge} y llevo {tenure} viviendo de esto.",
     "about.body.2":
-      "Construyo productos sobre modelos que ya existen, sin entrenarlos: RAG con pgvector para un tutor de IA, Interview Agent, con tres agentes que planifican, conducen y califican una entrevista, y una plataforma que pone modelos a resolver tareas de computer-use.",
+      "No entreno modelos: hago productos con los que ya existen. Un tutor de IA con RAG, un entrevistador por voz con tres agentes y una plataforma que pone a prueba agentes que usan una computadora.",
     "about.body.3":
-      "Vengo del full stack y backend (Python, React, AWS), y eso me permite llevar un modelo de una prueba a algo que la gente usa. Hoy trabajo en los productos internos de WERN, una agencia de desarrollo.",
-    "about.body.4":
-      "Hablo español, inglés a nivel B2 y estoy aprendiendo japonés.",
+      "Vengo del backend y del full stack (Python, React, AWS): lo que hago con IA lo llevo hasta producción. Hoy trabajo en los productos propios de WERN, una agencia de desarrollo.",
+    "about.body.4": "Hablo español e inglés (B2), y estoy aprendiendo japonés.",
     "stack.title": "Stack",
     // One muted line under the rows.
     "stack.note":
