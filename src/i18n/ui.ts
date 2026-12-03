@@ -46,13 +46,13 @@ export const ui = {
     // profile and the earliest job's start date, so the count never goes stale.
     "about.title": "About",
     "about.body.1":
-      "Hi, I'm Steven. I'm an AI engineer in Managua, Nicaragua, and online you'll find me as Steven Ampaiz. I started programming at {codingAge}, and I've been doing it for a living for {tenure}.",
+      "Hi, I'm Steven, an AI engineer in Managua, Nicaragua. Online you'll find me as Steven Ampaiz. I've been programming since I was {codingAge}, and doing it for a living for {tenure}.",
     "about.body.2":
-      "What I do is build products on top of models that already exist. I don't train them, I use them through their APIs. So far that's meant RAG with pgvector for an AI tutor, Interview Agent, where three agents plan, run and grade an interview, and a platform that puts models through computer-use tasks and scores how they did.",
+      "I build products on top of models that already exist, without training them: RAG with pgvector for an AI tutor, Interview Agent, with three agents that plan, run and grade an interview, and a platform that puts models through computer-use tasks.",
     "about.body.3":
-      "I come from full stack and backend work: Python APIs, React front ends, AWS. I still lean on it every day, because it's what lets me take a model from a test to something people can use. At WERN, a development agency, I added LLM and RAG features to client products, and these days I work on its own products.",
+      "I come from full stack and backend work (Python, React, AWS), which is what lets me take a model from a test to something people use. These days I work on the internal products of WERN, a development agency.",
     "about.body.4":
-      "Spanish is my first language, my English is at B2, and I'm learning Japanese.",
+      "I speak Spanish, English at B2, and I'm learning Japanese.",
     "stack.title": "Stack",
     // The closing line, set inside the numeral cell.
     "stack.note": "Not a closed list. I learn whatever the project needs.",
@@ -163,13 +163,13 @@ export const ui = {
     // profile and the earliest job's start date, so the count never goes stale.
     "about.title": "Sobre mí",
     "about.body.1":
-      "Hola, soy Steven. Soy ingeniero de IA en Managua, Nicaragua, y en internet me encuentras como Steven Ampaiz. Empecé a programar a los {codingAge} y llevo {tenure} viviendo de esto.",
+      "Hola, soy Steven, ingeniero de IA en Managua, Nicaragua. En internet me encuentras como Steven Ampaiz. Programo desde los {codingAge} y llevo {tenure} viviendo de esto.",
     "about.body.2":
-      "Lo que hago es construir productos sobre modelos que ya existen. No los entreno, los uso a través de sus APIs. Hasta ahora eso ha sido RAG con pgvector para un tutor de IA, Interview Agent, donde tres agentes planifican, conducen y califican una entrevista, y una plataforma que pone modelos a resolver tareas de computer-use y califica cómo les fue.",
+      "Construyo productos sobre modelos que ya existen, sin entrenarlos: RAG con pgvector para un tutor de IA, Interview Agent, con tres agentes que planifican, conducen y califican una entrevista, y una plataforma que pone modelos a resolver tareas de computer-use.",
     "about.body.3":
-      "Vengo del trabajo full stack y backend: APIs en Python, interfaces en React, AWS. Lo sigo usando todos los días, porque es lo que me permite llevar un modelo de una prueba a algo que la gente puede usar. En WERN, una agencia de desarrollo, añadí funcionalidades con LLMs y RAG a productos de clientes, y hoy trabajo en sus productos internos.",
+      "Vengo del full stack y backend (Python, React, AWS), y eso me permite llevar un modelo de una prueba a algo que la gente usa. Hoy trabajo en los productos internos de WERN, una agencia de desarrollo.",
     "about.body.4":
-      "Mi lengua materna es el español, mi inglés está en B2 y estoy aprendiendo japonés.",
+      "Hablo español, inglés a nivel B2 y estoy aprendiendo japonés.",
     "stack.title": "Stack",
     // One muted line under the rows.
     "stack.note":
