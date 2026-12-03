@@ -41,6 +41,7 @@ const tag = lang === "en" ? "Capture · live site" : "Captura · sitio en vivo"
           widths={[480, 720, 1000, 1400]}
           sizes="(min-width: 64rem) 46rem, 90vw"
           loading={i === 0 ? "eager" : "lazy"}
+          fetchpriority={i === 0 ? "high" : undefined}
         />
       ))}
     </div>
