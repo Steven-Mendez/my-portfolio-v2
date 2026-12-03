@@ -73,11 +73,11 @@ const tag =
 
   .kw-web {
     position: absolute;
-    left: 24cqw;
+    left: 29cqw;
     top: 50%;
-    width: 70cqw;
+    width: 67cqw;
     aspect-ratio: 1512 / 806;
-    transform: translateY(-54%);
+    transform: translateY(-56%);
     border: 1px solid var(--rule);
     border-radius: 0.5cqw;
     overflow: hidden;
@@ -96,22 +96,25 @@ const tag =
     opacity: 1;
   }
 
+  /* The whole phone screen at its real proportion, in a thin dark body. */
   .kw-phone {
     position: absolute;
-    left: 4cqw;
+    left: 5cqw;
     top: 50%;
-    width: 25cqw;
-    aspect-ratio: 800 / 1030;
+    height: 50cqw;
+    width: auto;
+    aspect-ratio: 800 / 1739;
     object-fit: cover;
-    object-position: top;
     transform: translateY(-50%);
-    border-radius: 2cqw;
-    border: 1px solid var(--rule);
+    border: 0.55cqw solid #0b0d14;
+    border-radius: 3.4cqw;
+    outline: 1px solid var(--rule);
+    box-sizing: content-box;
   }
 
   .kw-tag {
     position: absolute;
-    left: 4cqw;
+    right: 4cqw;
     bottom: 2.2cqw;
     display: flex;
     align-items: center;
