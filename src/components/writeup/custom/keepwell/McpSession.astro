@@ -1,12 +1,12 @@
 ---
 /**
- * Fig: a drawing of a Claude Code session using Keepwell's MCP server, not a
- * recording. Tool names, parameters and result fields are the real ones of
- * keepwell-api (`get_monthly_summary`, `create_transaction`; the write tool
- * saves a pending movement the person confirms in an app); the values are
- * invented sample data, and results are trimmed with "…". The lines appear
- * one after another once; with reduced motion, or without CSS animation, all
- * are there.
+ * Fig: a drawing of a conversation in Claude Desktop using Keepwell's MCP
+ * server, not a recording. The tools (`get_financial_context`, `get_trends`)
+ * and the two views drawn inside the conversation are the real ones of
+ * keepwell-api's `mcp-ui` (same labels, same layout, the chart built with
+ * the same arithmetic); every amount is invented sample data. The messages
+ * appear one after another once, when the window comes into view; with
+ * reduced motion, or without JavaScript, all are there.
  */
 interface Props {
   lang: "en" | "es"
@@ -18,153 +18,752 @@ interface Props {
 const { lang } = Astro.props
 const en = lang === "en"
 
-type Kind = "you" | "call" | "out" | "ai" | "sys"
-const lines: { kind: Kind; who: string; text: string }[] = [
-  {
-    kind: "sys",
-    who: "mcp",
-    text: "keepwell · OAuth 2.1 + PKCE · scopes: read, write",
-  },
-  {
-    kind: "you",
-    who: en ? "you" : "tú",
-    text: en ? "How much did I spend this month?" : "¿Cuánto gasté este mes?",
-  },
-  {
-    kind: "call",
-    who: "call",
-    text: 'get_monthly_summary({ month: "2026-12" })',
-  },
-  {
-    kind: "out",
-    who: "→",
-    text: '{ currency: "USD", income: "450.00", expense: "72.70", spending_by_category: [{ category: "Groceries", amount: "54.20" }, …] }',
-  },
-  {
-    kind: "ai",
-    who: "claude",
-    text: en
-      ? "You spent $72.70 in December, $54.20 of it on groceries."
-      : "Gastaste $72.70 en diciembre, $54.20 en supermercado.",
-  },
-  {
-    kind: "you",
-    who: en ? "you" : "tú",
-    text: en
-      ? "Record a $4.50 coffee from my checking account."
-      : "Anota un café de $4.50 desde mi cuenta corriente.",
-  },
-  {
-    kind: "call",
-    who: "call",
-    text: 'create_transaction({ id: "…", kind: "expense", amount: "4.50", currency: "USD", account_id: "…", description: "Coffee", date: "2026-12-02" })',
-  },
-  {
-    kind: "out",
-    who: "→",
-    text: '{ status: "pending_confirmation", amount: { amount: "4.50", currency: "USD" }, description: "Coffee", … }',
-  },
-  {
-    kind: "ai",
-    who: "claude",
-    text: en
-      ? "Saved as pending. It counts once you confirm it in Keepwell."
-      : "Guardado como pendiente. Cuenta cuando lo confirmes en Keepwell.",
-  },
+const usd = (n: number) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
+    n
+  )
+
+// Invented ledger, in USD.
+const month = { income: 1850, expense: 612.4 }
+const netWorth = 4280.15
+const categories = [
+  { name: en ? "Groceries" : "Supermercado", amount: 214.3 },
+  { name: en ? "Restaurants" : "Restaurantes", amount: 142.75 },
+  { name: en ? "Transport" : "Transporte", amount: 96.1 },
+  { name: en ? "Utilities" : "Servicios", amount: 88.45 },
+  { name: en ? "Subscriptions" : "Suscripciones", amount: 31.8 },
 ]
+const top = Math.max(...categories.map((c) => c.amount))
+
+const trend = [
+  { label: en ? "Jul" : "jul", income: 1850, expense: 1420 },
+  { label: en ? "Aug" : "ago", income: 1850, expense: 1610 },
+  { label: en ? "Sep" : "sept", income: 1900, expense: 1385 },
+  { label: en ? "Oct" : "oct", income: 1850, expense: 1540 },
+  { label: en ? "Nov" : "nov", income: 2100, expense: 1795 },
+  { label: en ? "Dec" : "dic", income: month.income, expense: month.expense },
+]
+
+// The same arithmetic as mcp-ui's `columns()`; the labels are HTML below the
+// chart so they keep their shape when the chart is squeezed.
+const W = 600
+const H = 140
+const BASE = H - 2
+const peak = Math.max(...trend.flatMap((m) => [m.income, m.expense]))
+const group = (W - 8) / trend.length
+const BAR = 18
+const bars = trend.flatMap((m, i) => {
+  const left = 4 + i * group + (group - BAR * 2) / 2
+  return [m.income, m.expense].map((value, at) => {
+    const h = (value / peak) * (BASE - 6)
+    return {
+      x: left + at * BAR,
+      y: BASE - h,
+      h,
+      kind: at === 0 ? "income" : "expense",
+    }
+  })
+})
+
+const t = en
+  ? {
+      title: "Balance in Keepwell",
+      ask1: "Give me my balance in Keepwell",
+      say1: "I'll look up your balances in Keepwell.",
+      monthName: "December 2026",
+      seeAll: "See all",
+      income: "Income",
+      spent: "Spent",
+      net: "Net",
+      where: "Where it went",
+      worthA: "Your net worth is ",
+      worthB:
+        "; the breakdown by account is in the panel above. One movement is still waiting for you to confirm it: Internet ($35.00, due today).",
+      ask2: "Give me my income report",
+      trends: "Income and spending",
+      monthCol: "Month",
+      months: (n: number) => `${n} months`,
+      say2: "Your income stayed between $1,850 and $2,100 over the last six months. November was the highest, with $2,100.00.",
+    }
+  : {
+      title: "Saldo en Keepwell",
+      ask1: "Dame mi balance en Keepwell",
+      say1: "Voy a consultar tus saldos en Keepwell.",
+      monthName: "diciembre de 2026",
+      seeAll: "Ver todo",
+      income: "Ingresos",
+      spent: "Gastos",
+      net: "Neto",
+      where: "En qué se fue",
+      worthA: "Tu patrimonio neto es de ",
+      worthB:
+        "; el detalle por cuenta está en el panel de arriba. Tienes un movimiento pendiente de confirmar: Internet ($35.00, vence hoy).",
+      ask2: "Dame mi reporte de ingresos",
+      trends: "Ingresos y gastos",
+      monthCol: "Mes",
+      months: (n: number) => `${n} meses`,
+      say2: "Tus ingresos se mantuvieron entre $1,850 y $2,100 en los últimos seis meses. Noviembre fue el más alto, con $2,100.00.",
+    }
+
 const alt = en
-  ? "Drawing of a Claude Code session, not a recording. The person asks how much they spent this month; Claude calls get_monthly_summary with month 2026-12 and answers that it was $72.70, $54.20 of it on groceries. Then the person asks to record a $4.50 coffee; Claude calls create_transaction, which returns status pending_confirmation, and says it counts once the person confirms it in Keepwell. All values are invented."
-  : "Dibujo de una sesión de Claude Code, no una grabación. La persona pregunta cuánto gastó este mes; Claude llama a get_monthly_summary con month 2026-12 y responde que fueron $72.70, $54.20 en supermercado. Luego pide anotar un café de $4.50; Claude llama a create_transaction, que devuelve status pending_confirmation, y dice que cuenta cuando la persona lo confirme en Keepwell. Todos los valores son inventados."
+  ? `Drawing of a conversation in Claude Desktop, not a recording. The person asks for their balance in Keepwell; Claude calls get_financial_context and Keepwell's own view appears inside the conversation: December 2026, income ${usd(month.income)}, spent ${usd(month.expense)}, net ${usd(month.income - month.expense)}, and a bar for each of the top five spending categories. Claude adds that the net worth is ${usd(netWorth)} and that one movement is waiting to be confirmed. Then the person asks for their income report; Claude calls get_trends, which draws a column chart of income and spending for the last six months. All values are invented.`
+  : `Dibujo de una conversación en Claude Desktop, no una grabación. La persona pide su balance en Keepwell; Claude llama a get_financial_context y la vista propia de Keepwell aparece dentro de la conversación: diciembre de 2026, ingresos ${usd(month.income)}, gastos ${usd(month.expense)}, neto ${usd(month.income - month.expense)}, y una barra por cada una de las cinco categorías con más gasto. Claude agrega que el patrimonio neto es de ${usd(netWorth)} y que hay un movimiento pendiente de confirmar. Luego la persona pide su reporte de ingresos; Claude llama a get_trends, que dibuja un gráfico de columnas con los ingresos y gastos de los últimos seis meses. Todos los valores son inventados.`
 ---
 
-<div class="kw-term tone-ink" role="img" aria-label={alt}>
-  <ol class="kw-lines" aria-hidden="true">
-    {lines.map((l, i) => (
-      <li class={`kw-l kw-${l.kind}`} style={`--i:${i}`}>
-        <span class="meta kw-who">{l.who}</span>
-        <span class="kw-txt">{l.text}</span>
-      </li>
-    ))}
-  </ol>
+<div class="kw-win" role="img" aria-label={alt} data-kw-session>
+  <div class="kw-in" aria-hidden="true">
+    <div class="kw-bar">
+      <span class="kw-lights">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+      <svg class="kw-ico kw-side" viewBox="0 0 16 16">
+        <rect x="1.5" y="3" width="13" height="10" rx="2"></rect>
+        <path d="M5 6v4"></path>
+      </svg>
+      <svg class="kw-ico kw-nav" viewBox="0 0 16 16">
+        <path d="M10 3.5 5.5 8l4.5 4.5"></path>
+      </svg>
+      <svg class="kw-ico kw-nav kw-dim" viewBox="0 0 16 16">
+        <path d="M6 3.5 10.5 8 6 12.5"></path>
+      </svg>
+      <span class="kw-title">{t.title}</span>
+      <svg class="kw-ico kw-caret" viewBox="0 0 16 16">
+        <path d="M4 6.5 8 10.5l4-4"></path>
+      </svg>
+      <span class="kw-share">
+        <svg class="kw-ico" viewBox="0 0 16 16">
+          <path d="M8 10V2.5M5 5l3-3 3 3M3 9.5V13h10V9.5"></path>
+        </svg>
+        Share
+      </span>
+    </div>
+
+    <div class="kw-chat">
+      <p class="kw-step kw-you" style="--i:0">
+        {t.ask1}
+      </p>
+      <p class="kw-step kw-say" style="--i:1">
+        {t.say1}
+      </p>
+      <p class="kw-step kw-note" style="--i:2">
+        Loaded <span>Keepwell</span>
+      </p>
+
+      <div class="kw-step kw-tool" style="--i:3">
+        <div class="kw-tool-head">
+          <span class="kw-k">K</span>
+          <span class="kw-tool-name">Keepwell · get_financial_context</span>
+          <svg class="kw-ico" viewBox="0 0 16 16">
+            <path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"></path>
+          </svg>
+          <svg class="kw-ico" viewBox="0 0 16 16">
+            <path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4M9 3 7 13"></path>
+          </svg>
+        </div>
+        <div class="kw-view">
+          <div class="kw-head">
+            <span class="kw-h1">{t.monthName}</span>
+            <span class="kw-link">{t.seeAll}</span>
+          </div>
+          <div class="kw-stats">
+            <div class="kw-stat">
+              <span class="kw-cap">{t.income}</span>
+              <span class="kw-val kw-income">{usd(month.income)}</span>
+            </div>
+            <div class="kw-stat">
+              <span class="kw-cap">{t.spent}</span>
+              <span class="kw-val kw-expense">{usd(month.expense)}</span>
+            </div>
+            <div class="kw-stat">
+              <span class="kw-cap">{t.net}</span>
+              <span class="kw-val">{usd(month.income - month.expense)}</span>
+            </div>
+          </div>
+          <div>
+            <span class="kw-h2">{t.where}</span>
+            <ul class="kw-list">
+              {categories.map((c) => (
+                <li>
+                  <span>{c.name}</span>
+                  <span class="kw-num">{usd(c.amount)}</span>
+                  <span class="kw-meter">
+                    <i
+                      style={`width:${((c.amount / top) * 100).toFixed(1)}%`}
+                    />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="kw-step kw-say" style="--i:4">
+        {t.worthA}
+        <strong>{usd(netWorth)}</strong>
+        {t.worthB}
+      </p>
+
+      <p class="kw-step kw-you" style="--i:5">
+        {t.ask2}
+      </p>
+
+      <div class="kw-step kw-tool" style="--i:6">
+        <div class="kw-tool-head">
+          <span class="kw-k">K</span>
+          <span class="kw-tool-name">Keepwell · get_trends</span>
+          <svg class="kw-ico" viewBox="0 0 16 16">
+            <path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"></path>
+          </svg>
+          <svg class="kw-ico" viewBox="0 0 16 16">
+            <path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4M9 3 7 13"></path>
+          </svg>
+        </div>
+        <div class="kw-view">
+          <div class="kw-head">
+            <span class="kw-h1">{t.trends}</span>
+            <span class="kw-link">{t.seeAll}</span>
+          </div>
+          <div>
+            <svg
+              class="kw-chart"
+              viewBox={`0 0 ${W} ${H}`}
+              preserveAspectRatio="none"
+            >
+              {bars.map((b) => (
+                <rect
+                  class={`kw-b-${b.kind}`}
+                  x={b.x}
+                  y={b.y}
+                  width={BAR - 2}
+                  height={b.h}
+                  rx="2"
+                />
+              ))}
+              <line x1="0" x2={W} y1={BASE} y2={BASE}></line>
+            </svg>
+            <div class="kw-ticks">
+              {trend.map((m) => (
+                <span>{m.label}</span>
+              ))}
+            </div>
+          </div>
+          <div class="kw-legend">
+            <span class="kw-income">{t.income}</span>
+            <span class="kw-expense">{t.spent}</span>
+          </div>
+          <div class="kw-table">
+            <span>{t.monthCol}</span>
+            <span>{t.income}</span>
+            <span>{t.spent}</span>
+            <span>{t.net}</span>
+            <span class="kw-td">{t.monthName}</span>
+            <span class="kw-td kw-num kw-income">{usd(month.income)}</span>
+            <span class="kw-td kw-num kw-expense">{usd(month.expense)}</span>
+            <span class="kw-td kw-num">
+              {usd(month.income - month.expense)}
+            </span>
+          </div>
+          <div class="kw-seg">
+            {[3, 6, 12].map((n) => (
+              <span class:list={{ "kw-on": n === 6 }}>{t.months(n)}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <p class="kw-step kw-say" style="--i:7">
+        {t.say2}
+      </p>
+    </div>
+
+    <div class="kw-composer">
+      <div class="kw-reply">
+        <span>Reply</span>
+        <svg class="kw-ico" viewBox="0 0 16 16">
+          <path d="M13 3.5V7a2 2 0 0 1-2 2H3.5M6 6 3 9l3 3"></path>
+        </svg>
+      </div>
+      <div class="kw-foot">
+        <svg class="kw-ico" viewBox="0 0 16 16">
+          <path d="M8 3v10M3 8h10"></path>
+        </svg>
+        <span class="kw-disclaimer">Claude is AI and can make mistakes.</span>
+        <span class="kw-model">
+          Fable 5.2 <span>Medium</span>
+        </span>
+      </div>
+    </div>
+  </div>
 </div>
 
+<script>
+  // The messages come in when the window is seen, once. Without this script
+  // nothing is hidden.
+  function arm() {
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches
+    document
+      .querySelectorAll<HTMLElement>("[data-kw-session]:not([data-armed])")
+      .forEach((win) => {
+        if (still || !("IntersectionObserver" in window)) return
+        win.dataset.armed = ""
+        const seen = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return
+            win.dataset.on = ""
+            seen.disconnect()
+          },
+          { threshold: 0.15 }
+        )
+        seen.observe(win)
+      })
+  }
+  arm()
+  document.addEventListener("astro:page-load", arm)
+</script>
+
 <style>
-  .kw-term {
-    border: 1px solid var(--rule);
-    border-radius: 0.5rem;
-    padding: clamp(0.9rem, 4cqw, 1.5rem);
-    font-family: var(--font-mono, ui-monospace, monospace);
-    font-size: 0.75rem;
-    line-height: 1.55;
+  /* Claude Desktop's dark window, and the fallbacks of mcp-ui's base.css. */
+  .kw-win {
+    --w-bg: #1b1b1a;
+    --w-text: #f0efea;
+    --w-muted: #a3a29c;
+    --w-faint: #77766f;
+    --w-border: #353533;
+    --w-surface: #272726;
+    --w-bubble: #2b2b2a;
+    --w-accent: #5b7cfa;
+    --w-fill: #3d6bff;
+    --w-income: #8dc26a;
+    --w-expense: #e58d86;
+
+    container-type: inline-size;
+    overflow: hidden;
+    border: 1px solid #000;
+    border-radius: 0.75rem;
+    background: var(--w-bg);
+    color: var(--w-text);
+    box-shadow: 0 1.25rem 2.5rem -1.25rem rgb(0 0 0 / 0.45);
+    font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    text-align: left;
   }
 
-  .kw-lines {
-    display: grid;
-    gap: 0.55rem;
+  .kw-ico {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  .kw-l {
-    display: grid;
-    grid-template-columns: 3.6rem minmax(0, 1fr);
+  /* Title bar */
+  .kw-bar {
+    display: flex;
+    align-items: center;
     gap: 0.6rem;
-    align-items: baseline;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--w-border);
+    color: var(--w-muted);
   }
 
-  .kw-who {
-    font-size: 0.625rem;
+  .kw-lights {
+    display: flex;
+    gap: 0.4rem;
+    margin-right: 0.3rem;
   }
 
-  .kw-txt {
-    overflow-wrap: anywhere;
-    color: var(--text-muted);
+  .kw-lights i {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: #ec6a5e;
   }
 
-  .kw-you .kw-txt,
-  .kw-ai .kw-txt {
-    color: var(--title-color);
-    font-family: var(--font-sans, inherit);
+  .kw-lights i:nth-child(2) {
+    background: #f4bf4f;
+  }
+
+  .kw-lights i:nth-child(3) {
+    background: #61c554;
+  }
+
+  .kw-dim {
+    opacity: 0.45;
+  }
+
+  .kw-title {
+    overflow: hidden;
+    margin-left: 0.3rem;
+    color: var(--w-text);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kw-caret {
+    margin-left: -0.3rem;
+  }
+
+  .kw-share {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    color: var(--w-text);
+  }
+
+  /* Conversation */
+  .kw-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.25rem clamp(0.9rem, 6cqw, 2.75rem) 1.5rem;
+  }
+
+  .kw-chat p {
+    margin: 0;
+    max-width: none;
+  }
+
+  .kw-you {
+    align-self: flex-end;
+    max-width: 85%;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.8rem;
+    background: var(--w-bubble);
+  }
+
+  .kw-say {
     font-size: 0.875rem;
   }
 
-  .kw-call .kw-txt {
-    color: var(--color-ice);
+  .kw-say strong {
+    font-weight: 600;
   }
 
-  .kw-sys {
-    padding-bottom: 0.55rem;
-    border-bottom: 1px solid var(--rule);
+  .kw-note {
+    color: var(--w-faint);
   }
 
-  .kw-ai .kw-who {
-    color: var(--title-color);
+  .kw-note span {
+    margin-left: 0.3rem;
   }
 
-  @media (max-width: 30rem) {
-    .kw-l {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.1rem;
+  .kw-tool {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .kw-tool-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--w-muted);
+  }
+
+  .kw-tool-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kw-k {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 0.25rem;
+    background: var(--w-surface);
+    font-size: 0.625rem;
+  }
+
+  /* Keepwell's view, as mcp-ui draws it inline */
+  .kw-view {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .kw-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .kw-h1 {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .kw-h2 {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--w-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .kw-link {
+    color: var(--w-accent);
+  }
+
+  .kw-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .kw-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.6rem;
+    background: var(--w-surface);
+  }
+
+  .kw-cap {
+    color: var(--w-muted);
+    font-size: 0.72rem;
+  }
+
+  .kw-val {
+    overflow: hidden;
+    font-size: clamp(0.8rem, 3.6cqw, 1.02rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kw-income {
+    color: var(--w-income);
+  }
+
+  .kw-expense {
+    color: var(--w-expense);
+  }
+
+  .kw-num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .kw-list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kw-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem 0.75rem;
+    align-items: baseline;
+    margin: 0;
+    padding: 0;
+  }
+
+  .kw-meter {
+    grid-column: 1 / -1;
+    overflow: hidden;
+    height: 0.35rem;
+    border-radius: 0.2rem;
+    background: var(--w-border);
+  }
+
+  .kw-meter i {
+    display: block;
+    height: 100%;
+    border-radius: 0.2rem;
+    background: var(--w-fill);
+  }
+
+  .kw-chart {
+    display: block;
+    width: 100%;
+    height: 8.5rem;
+  }
+
+  .kw-chart line {
+    stroke: var(--w-faint);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .kw-b-income {
+    fill: var(--w-income);
+  }
+
+  .kw-b-expense {
+    fill: var(--w-expense);
+  }
+
+  .kw-ticks {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 0.25rem 0.25rem 0;
+    color: var(--w-muted);
+    font-size: 0.7rem;
+    text-align: center;
+  }
+
+  .kw-legend {
+    display: flex;
+    gap: 0.9rem;
+    font-size: 0.75rem;
+  }
+
+  .kw-legend span::before {
+    content: "";
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.4rem;
+    border-radius: 0.125rem;
+    background: currentColor;
+  }
+
+  .kw-table {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+    color: var(--w-muted);
+    text-align: right;
+  }
+
+  .kw-table > span {
+    overflow: hidden;
+    padding: 0.35rem 0 0.35rem 0.9rem;
+    border-bottom: 1px solid var(--w-border);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kw-table > span:nth-child(4n + 1) {
+    padding-left: 0.25rem;
+    text-align: left;
+  }
+
+  .kw-table > .kw-td:not(.kw-income, .kw-expense) {
+    color: var(--w-text);
+  }
+
+  .kw-seg {
+    display: inline-flex;
+    align-self: flex-start;
+    gap: 0.125rem;
+    padding: 0.125rem;
+    border: 1px solid var(--w-border);
+    border-radius: 0.6rem;
+  }
+
+  .kw-seg span {
+    padding: 0.45rem 0.7rem;
+    border-radius: 0.5rem;
+  }
+
+  .kw-seg .kw-on {
+    background: var(--w-surface);
+    font-weight: 600;
+  }
+
+  /* Composer */
+  .kw-composer {
+    padding: 0 clamp(0.7rem, 4.5cqw, 2.25rem) 0.8rem;
+  }
+
+  .kw-reply {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--w-border);
+    border-radius: 0.7rem;
+    background: var(--w-surface);
+    color: var(--w-faint);
+    font-size: 0.875rem;
+  }
+
+  .kw-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.5rem 0;
+    color: var(--w-text);
+  }
+
+  .kw-disclaimer {
+    flex: 1;
+    overflow: hidden;
+    color: var(--w-faint);
+    font-size: 0.72rem;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kw-model {
+    white-space: nowrap;
+  }
+
+  .kw-model span {
+    color: var(--w-muted);
+  }
+
+  @container (max-width: 26rem) {
+    .kw-nav,
+    .kw-caret,
+    .kw-disclaimer {
+      display: none;
+    }
+
+    .kw-model {
+      margin-left: auto;
+    }
+
+    .kw-table {
+      font-size: 0.72rem;
+    }
+
+    .kw-table > span {
+      padding-left: 0.5rem;
+    }
+
+    .kw-seg span {
+      padding-inline: 0.5rem;
     }
   }
 
-  /* Each line wipes in from the left, one after another, once. */
-  @media (prefers-reduced-motion: no-preference) {
-    .kw-l {
-      animation: kw-type 0.9s steps(24, end) both;
-      animation-delay: calc(0.5s + var(--i) * 1.1s);
-    }
+  /* Each message rises in, one after another, once. */
+  .kw-win[data-armed] .kw-step {
+    opacity: 0;
   }
 
-  @keyframes kw-type {
+  .kw-win[data-on] .kw-step {
+    animation: kw-rise 0.5s ease-out both;
+    animation-delay: calc(0.2s + var(--i) * 0.55s);
+  }
+
+  @keyframes kw-rise {
     from {
-      clip-path: inset(0 100% 0 0);
       opacity: 0;
-    }
-    1% {
-      opacity: 1;
+      transform: translateY(0.4rem);
     }
     to {
-      clip-path: inset(0 0 0 0);
       opacity: 1;
+      transform: none;
     }
   }
 </style>
