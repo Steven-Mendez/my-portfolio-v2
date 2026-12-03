@@ -10,8 +10,8 @@ export const bidali: Writeup = {
   mood: { opening: "ink" },
   slug: "bidali",
   lead: {
-    en: "In Nicaragua the postal service falls short, and we saw an opportunity there. Bidali is the home delivery app I built at WERN, the agency where I work, as one of its own products to go after that market. The idea is simple. A business posts an order, a courier who's nearby picks it up and delivers it, and the customer follows it from their phone.",
-    es: "En Nicaragua el servicio de correo es deficiente, y ahí vimos una oportunidad. Bidali es la app de entregas a domicilio que hice en WERN, la agencia donde trabajo, como uno de sus productos propios para entrar a ese mercado. La idea es sencilla. Un negocio publica un pedido, un repartidor que anda cerca lo recoge y lo lleva, y el cliente lo sigue desde su teléfono.",
+    en: "In Nicaragua the postal service falls short, and we saw an opportunity there. Bidali is the home delivery app I built at WERN, a software development agency, as one of its own products to go after that market. The idea is simple. A business posts an order, a courier who's nearby picks it up and delivers it, and the customer follows it from their phone.",
+    es: "En Nicaragua el servicio de correo es deficiente, y ahí vimos una oportunidad. Bidali es la app de entregas a domicilio que hice en WERN, una agencia de desarrollo de software, como uno de sus productos propios para entrar a ese mercado. La idea es sencilla. Un negocio publica un pedido, un repartidor que anda cerca lo recoge y lo lleva, y el cliente lo sigue desde su teléfono.",
   },
   pageTitle: {
     en: "Bidali: a delivery app in Rust and SvelteKit",
