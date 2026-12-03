@@ -4,9 +4,10 @@
  * server, not a recording. The tools (`get_financial_context`, `get_trends`)
  * and the two views drawn inside the conversation are the real ones of
  * keepwell-api's `mcp-ui` (same labels, same layout, the chart built with
- * the same arithmetic); every amount is invented sample data. The messages
- * appear one after another once, when the window comes into view; with
- * reduced motion, or without JavaScript, all are there.
+ * the same arithmetic); every amount is invented sample data. The window keeps
+ * one height and shows one exchange at a time, changing slowly between the
+ * two, each message rising in; with reduced motion, or without CSS animation,
+ * both exchanges are there, one under the other.
  */
 interface Props {
   lang: "en" | "es"
@@ -110,7 +111,7 @@ const alt = en
   : `Dibujo de una conversación en Claude Desktop, no una grabación. La persona pide su balance en Keepwell; Claude llama a get_financial_context y la vista propia de Keepwell aparece dentro de la conversación: diciembre de 2026, ingresos ${usd(month.income)}, gastos ${usd(month.expense)}, neto ${usd(month.income - month.expense)}, y una barra por cada una de las cinco categorías con más gasto. Claude agrega que el patrimonio neto es de ${usd(netWorth)} y que hay un movimiento pendiente de confirmar. Luego la persona pide su reporte de ingresos; Claude llama a get_trends, que dibuja un gráfico de columnas con los ingresos y gastos de los últimos seis meses. Todos los valores son inventados.`
 ---
 
-<div class="kw-win" role="img" aria-label={alt} data-kw-session>
+<div class="kw-win" role="img" aria-label={alt}>
   <div class="kw-in" aria-hidden="true">
     <div class="kw-bar">
       <span class="kw-lights">
@@ -141,142 +142,145 @@ const alt = en
     </div>
 
     <div class="kw-chat">
-      <p class="kw-step kw-you" style="--i:0">
-        {t.ask1}
-      </p>
-      <p class="kw-step kw-say" style="--i:1">
-        {t.say1}
-      </p>
-      <p class="kw-step kw-note" style="--i:2">
-        Loaded <span>Keepwell</span>
-      </p>
+      <div class="kw-scene" style="--base:0s">
+        <p class="kw-step kw-you" style="--i:0">
+          {t.ask1}
+        </p>
+        <p class="kw-step kw-say" style="--i:1">
+          {t.say1}
+        </p>
+        <p class="kw-step kw-note" style="--i:2">
+          Loaded <span>Keepwell</span>
+        </p>
 
-      <div class="kw-step kw-tool" style="--i:3">
-        <div class="kw-tool-head">
-          <span class="kw-k">K</span>
-          <span class="kw-tool-name">Keepwell · get_financial_context</span>
-          <svg class="kw-ico" viewBox="0 0 16 16">
-            <path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"></path>
-          </svg>
-          <svg class="kw-ico" viewBox="0 0 16 16">
-            <path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4M9 3 7 13"></path>
-          </svg>
-        </div>
-        <div class="kw-view">
-          <div class="kw-head">
-            <span class="kw-h1">{t.monthName}</span>
-            <span class="kw-link">{t.seeAll}</span>
-          </div>
-          <div class="kw-stats">
-            <div class="kw-stat">
-              <span class="kw-cap">{t.income}</span>
-              <span class="kw-val kw-income">{usd(month.income)}</span>
-            </div>
-            <div class="kw-stat">
-              <span class="kw-cap">{t.spent}</span>
-              <span class="kw-val kw-expense">{usd(month.expense)}</span>
-            </div>
-            <div class="kw-stat">
-              <span class="kw-cap">{t.net}</span>
-              <span class="kw-val">{usd(month.income - month.expense)}</span>
-            </div>
-          </div>
-          <div>
-            <span class="kw-h2">{t.where}</span>
-            <ul class="kw-list">
-              {categories.map((c) => (
-                <li>
-                  <span>{c.name}</span>
-                  <span class="kw-num">{usd(c.amount)}</span>
-                  <span class="kw-meter">
-                    <i
-                      style={`width:${((c.amount / top) * 100).toFixed(1)}%`}
-                    />
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <p class="kw-step kw-say" style="--i:4">
-        {t.worthA}
-        <strong>{usd(netWorth)}</strong>
-        {t.worthB}
-      </p>
-
-      <p class="kw-step kw-you" style="--i:5">
-        {t.ask2}
-      </p>
-
-      <div class="kw-step kw-tool" style="--i:6">
-        <div class="kw-tool-head">
-          <span class="kw-k">K</span>
-          <span class="kw-tool-name">Keepwell · get_trends</span>
-          <svg class="kw-ico" viewBox="0 0 16 16">
-            <path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"></path>
-          </svg>
-          <svg class="kw-ico" viewBox="0 0 16 16">
-            <path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4M9 3 7 13"></path>
-          </svg>
-        </div>
-        <div class="kw-view">
-          <div class="kw-head">
-            <span class="kw-h1">{t.trends}</span>
-            <span class="kw-link">{t.seeAll}</span>
-          </div>
-          <div>
-            <svg
-              class="kw-chart"
-              viewBox={`0 0 ${W} ${H}`}
-              preserveAspectRatio="none"
-            >
-              {bars.map((b) => (
-                <rect
-                  class={`kw-b-${b.kind}`}
-                  x={b.x}
-                  y={b.y}
-                  width={BAR - 2}
-                  height={b.h}
-                  rx="2"
-                />
-              ))}
-              <line x1="0" x2={W} y1={BASE} y2={BASE}></line>
+        <div class="kw-step kw-tool" style="--i:3">
+          <div class="kw-tool-head">
+            <span class="kw-k">K</span>
+            <span class="kw-tool-name">Keepwell · get_financial_context</span>
+            <svg class="kw-ico" viewBox="0 0 16 16">
+              <path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"></path>
             </svg>
-            <div class="kw-ticks">
-              {trend.map((m) => (
-                <span>{m.label}</span>
+            <svg class="kw-ico" viewBox="0 0 16 16">
+              <path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4M9 3 7 13"></path>
+            </svg>
+          </div>
+          <div class="kw-view">
+            <div class="kw-head">
+              <span class="kw-h1">{t.monthName}</span>
+              <span class="kw-link">{t.seeAll}</span>
+            </div>
+            <div class="kw-stats">
+              <div class="kw-stat">
+                <span class="kw-cap">{t.income}</span>
+                <span class="kw-val kw-income">{usd(month.income)}</span>
+              </div>
+              <div class="kw-stat">
+                <span class="kw-cap">{t.spent}</span>
+                <span class="kw-val kw-expense">{usd(month.expense)}</span>
+              </div>
+              <div class="kw-stat">
+                <span class="kw-cap">{t.net}</span>
+                <span class="kw-val">{usd(month.income - month.expense)}</span>
+              </div>
+            </div>
+            <div>
+              <span class="kw-h2">{t.where}</span>
+              <ul class="kw-list">
+                {categories.map((c) => (
+                  <li>
+                    <span>{c.name}</span>
+                    <span class="kw-num">{usd(c.amount)}</span>
+                    <span class="kw-meter">
+                      <i
+                        style={`width:${((c.amount / top) * 100).toFixed(1)}%`}
+                      />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <p class="kw-step kw-say" style="--i:4">
+          {t.worthA}
+          <strong>{usd(netWorth)}</strong>
+          {t.worthB}
+        </p>
+      </div>
+      <div class="kw-scene kw-scene-b" style="--base:10s">
+        <p class="kw-step kw-you" style="--i:0">
+          {t.ask2}
+        </p>
+
+        <div class="kw-step kw-tool" style="--i:1">
+          <div class="kw-tool-head">
+            <span class="kw-k">K</span>
+            <span class="kw-tool-name">Keepwell · get_trends</span>
+            <svg class="kw-ico" viewBox="0 0 16 16">
+              <path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"></path>
+            </svg>
+            <svg class="kw-ico" viewBox="0 0 16 16">
+              <path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4M9 3 7 13"></path>
+            </svg>
+          </div>
+          <div class="kw-view">
+            <div class="kw-head">
+              <span class="kw-h1">{t.trends}</span>
+              <span class="kw-link">{t.seeAll}</span>
+            </div>
+            <div>
+              <svg
+                class="kw-chart"
+                viewBox={`0 0 ${W} ${H}`}
+                preserveAspectRatio="none"
+              >
+                {bars.map((b) => (
+                  <rect
+                    class={`kw-b-${b.kind}`}
+                    x={b.x}
+                    y={b.y}
+                    width={BAR - 2}
+                    height={b.h}
+                    rx="2"
+                  />
+                ))}
+                <line x1="0" x2={W} y1={BASE} y2={BASE}></line>
+              </svg>
+              <div class="kw-ticks">
+                {trend.map((m) => (
+                  <span>{m.label}</span>
+                ))}
+              </div>
+            </div>
+            <div class="kw-legend">
+              <span class="kw-income">{t.income}</span>
+              <span class="kw-expense">{t.spent}</span>
+            </div>
+            <div class="kw-table">
+              <span>{t.monthCol}</span>
+              <span>{t.income}</span>
+              <span>{t.spent}</span>
+              <span>{t.net}</span>
+              <span class="kw-td">{t.monthName}</span>
+              <span class="kw-td kw-num kw-income">{usd(month.income)}</span>
+              <span class="kw-td kw-num kw-expense">{usd(month.expense)}</span>
+              <span class="kw-td kw-num">
+                {usd(month.income - month.expense)}
+              </span>
+            </div>
+            <div class="kw-seg">
+              {[3, 6, 12].map((n) => (
+                <span class:list={{ "kw-on": n === 6 }}>{t.months(n)}</span>
               ))}
             </div>
           </div>
-          <div class="kw-legend">
-            <span class="kw-income">{t.income}</span>
-            <span class="kw-expense">{t.spent}</span>
-          </div>
-          <div class="kw-table">
-            <span>{t.monthCol}</span>
-            <span>{t.income}</span>
-            <span>{t.spent}</span>
-            <span>{t.net}</span>
-            <span class="kw-td">{t.monthName}</span>
-            <span class="kw-td kw-num kw-income">{usd(month.income)}</span>
-            <span class="kw-td kw-num kw-expense">{usd(month.expense)}</span>
-            <span class="kw-td kw-num">
-              {usd(month.income - month.expense)}
-            </span>
-          </div>
-          <div class="kw-seg">
-            {[3, 6, 12].map((n) => (
-              <span class:list={{ "kw-on": n === 6 }}>{t.months(n)}</span>
-            ))}
-          </div>
         </div>
-      </div>
 
-      <p class="kw-step kw-say" style="--i:7">
-        {t.say2}
-      </p>
+        <p class="kw-step kw-say" style="--i:2">
+          {t.say2}
+        </p>
+      </div>
     </div>
 
     <div class="kw-composer">
@@ -298,31 +302,6 @@ const alt = en
     </div>
   </div>
 </div>
-
-<script>
-  // The messages come in when the window is seen, once. Without this script
-  // nothing is hidden.
-  function arm() {
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches
-    document
-      .querySelectorAll<HTMLElement>("[data-kw-session]:not([data-armed])")
-      .forEach((win) => {
-        if (still || !("IntersectionObserver" in window)) return
-        win.dataset.armed = ""
-        const seen = new IntersectionObserver(
-          (entries) => {
-            if (!entries.some((e) => e.isIntersecting)) return
-            win.dataset.on = ""
-            seen.disconnect()
-          },
-          { threshold: 0.15 }
-        )
-        seen.observe(win)
-      })
-  }
-  arm()
-  document.addEventListener("astro:page-load", arm)
-</script>
 
 <style>
   /* Claude Desktop's dark window, and the fallbacks of mcp-ui's base.css. */
@@ -420,10 +399,16 @@ const alt = en
 
   /* Conversation */
   .kw-chat {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.1rem clamp(0.9rem, 6cqw, 2.75rem) 1.25rem;
+  }
+
+  .kw-scene {
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
-    padding: 1.25rem clamp(0.9rem, 6cqw, 2.75rem) 1.5rem;
+    gap: 0.8rem;
+    min-width: 0;
   }
 
   .kw-chat p {
@@ -595,7 +580,7 @@ const alt = en
   .kw-chart {
     display: block;
     width: 100%;
-    height: 8.5rem;
+    height: 7rem;
   }
 
   .kw-chart line {
@@ -746,23 +731,54 @@ const alt = en
     }
   }
 
-  /* Each message rises in, one after another, once. */
-  .kw-win[data-armed] .kw-step {
-    opacity: 0;
+  /*
+   * One exchange at a time in the same place: each one stays about nine
+   * seconds, its messages rising in one after another, then gives way to the
+   * other.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .kw-scene {
+      grid-area: 1 / 1;
+      animation: kw-scene 20s linear infinite both;
+    }
+
+    .kw-scene-b {
+      animation-delay: -10s;
+    }
+
+    .kw-step {
+      animation: kw-rise 20s ease-out infinite both;
+      animation-delay: calc(var(--base) + 0.3s + var(--i) * 0.5s);
+    }
   }
 
-  .kw-win[data-on] .kw-step {
-    animation: kw-rise 0.5s ease-out both;
-    animation-delay: calc(0.2s + var(--i) * 0.55s);
+  @keyframes kw-scene {
+    0%,
+    45% {
+      opacity: 1;
+    }
+    48%,
+    97% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
   }
 
   @keyframes kw-rise {
-    from {
+    0% {
       opacity: 0;
       transform: translateY(0.4rem);
     }
-    to {
+    2.5%,
+    60% {
       opacity: 1;
+      transform: none;
+    }
+    61%,
+    100% {
+      opacity: 0;
       transform: none;
     }
   }
