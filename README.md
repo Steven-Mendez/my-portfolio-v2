@@ -5,7 +5,7 @@ bilingüe (`/` en inglés, `/es/` en español). Desplegado en Vercel.
 
 ## Requisitos
 
-- Node 22.23+ y pnpm 11 (`corepack enable` instala la versión fijada).
+- Node 24 y pnpm 11 (`corepack enable` instala la versión fijada).
 - Para `cv:build`: Google Chrome y `poppler` (`pdfinfo`, `pdftotext`).
 
 ## Uso
