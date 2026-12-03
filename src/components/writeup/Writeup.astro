@@ -18,7 +18,8 @@
  * A page may own parts of this (see design/README.md): a `Hero.astro` in
  * `./custom/<slug>/` fills the cover slot with the page's own drawing, an `Opening.astro`
  * in `./custom/<slug>/` replaces the cover spread's copy and cover (the
- * spec row stays), `custom` blocks render components from the same folder,
+ * spec row stays), `custom` blocks render components from the same folder
+ * (the page's route file imports that folder and passes it as `custom`),
  * any block may take a `span` and a `tone` (see `Frame.astro`), a chapter a
  * `tone` (a full-width band), and `mood` sets the accent and the grounds.
  *
@@ -53,9 +54,11 @@ import { emphasis, fill, getLocalizedPath, useTranslations } from "@/i18n/utils"
 interface Props {
   lang: Lang
   writeup: Writeup
+  /** The components the page owns, by file name (see `WriteupLayout.astro`). */
+  custom?: Partial<Record<string, AstroComponentFactory>>
 }
 
-const { lang, writeup } = Astro.props
+const { lang, writeup, custom = {} } = Astro.props
 const t = useTranslations(lang)
 
 const position = projects.findIndex((p) => p.slug === writeup.slug)
@@ -65,30 +68,23 @@ const project = projects[position]!
 const index = String(position + 1).padStart(2, "0")
 const two = (n: number) => String(n).padStart(2, "0")
 
-// Components the page owns, found by folder: no registry to edit.
-const owned = import.meta.glob<{ default: AstroComponentFactory }>(
-  "./custom/*/*.astro"
-)
-async function load(name: string) {
-  const key = `./custom/${writeup.slug}/${name}.astro`
-  const module = owned[key]
-  if (!module) throw new Error(`No custom component ${key}`)
-  return (await module()).default
+// Components the page owns come from its route file, never from a glob
+// here: a glob over every page's folder would ship every page's CSS.
+function load(name: string) {
+  const component = custom[name]
+  if (!component)
+    throw new Error(`No custom component ${writeup.slug}/${name}.astro`)
+  return component
 }
-const Opening = owned[`./custom/${writeup.slug}/Opening.astro`]
-  ? await load("Opening")
-  : undefined
+const Opening = custom.Opening
 // A page's own cover: a drawing or animated piece in the standard cover
 // slot, in the same frame on every page (see `.writeup-hero`). The copy on
 // the left stays the shared one, so the seven openings read as one family.
-const Hero =
-  !Opening && owned[`./custom/${writeup.slug}/Hero.astro`]
-    ? await load("Hero")
-    : undefined
+const Hero = Opening ? undefined : custom.Hero
 const customs = new Map<Block, AstroComponentFactory>()
 for (const chapter of writeup.chapters)
   for (const block of chapter.blocks)
-    if (block.type === "custom") customs.set(block, await load(block.component))
+    if (block.type === "custom") customs.set(block, load(block.component))
 
 // The page's mood: the album's red and the grounds, unless it sets its own.
 const mood = writeup.mood ?? {}

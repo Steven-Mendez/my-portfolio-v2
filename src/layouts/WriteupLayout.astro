@@ -1,0 +1,63 @@
+---
+/**
+ * The page of one write-up: head, header, the write-up and the footer.
+ *
+ * Every write-up has its own route file (`src/pages/work/<slug>.astro` and
+ * `src/pages/es/work/<slug>.astro`) instead of one `[slug].astro`, because
+ * Astro ships a route the CSS of everything it imports: with a single route
+ * every page carried the styles of every other page's components. A route
+ * file globs its own folder, `src/components/writeup/custom/<slug>/`, and
+ * hands the result here as `custom`, so no registry is edited.
+ */
+import type { AstroComponentFactory } from "astro/runtime/server/index.js"
+import HeroHeader from "@/components/hero/HeroHeader.astro"
+import Footer from "@/components/nav/Footer.astro"
+import Writeup from "@/components/writeup/Writeup.astro"
+import { profile } from "@/data/profile"
+import { projects } from "@/data/projects"
+import { ogImage, writeupJsonLd } from "@/data/seo"
+import { getWriteup } from "@/data/writeups"
+import type { Lang } from "@/i18n/ui"
+import BaseLayout from "./BaseLayout.astro"
+
+interface Props {
+  lang: Lang
+  slug: string
+  /** The route's eager glob of its folder: file path → component. */
+  custom: Record<string, unknown>
+}
+
+const { lang, slug, custom } = Astro.props
+const writeup = getWriteup(slug)
+if (!writeup) throw new Error(`No write-up for the page: ${slug}`)
+const project = projects.find((p) => p.slug === slug)
+if (!project) throw new Error(`No project for write-up: ${slug}`)
+
+// File name → component, and only from this page's own folder: a route that
+// globs another page's folder would bring that page's CSS with it.
+const own: Record<string, AstroComponentFactory> = {}
+for (const [path, component] of Object.entries(custom)) {
+  if (!path.includes(`/custom/${slug}/`))
+    throw new Error(`${slug}: ${path} is not in custom/${slug}/`)
+  const name = path
+    .split("/")
+    .pop()!
+    .replace(/\.astro$/, "")
+  own[name] = component as AstroComponentFactory
+}
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${writeup.pageTitle[lang]} — ${profile.fullName}`}
+  description={writeup.description[lang]}
+  image={ogImage(writeup.slug, lang)}
+  type="article"
+  jsonLd={writeupJsonLd(Astro.site!, lang, Astro.url, project, writeup)}
+>
+  <HeroHeader lang={lang} />
+  <main id="main">
+    <Writeup lang={lang} writeup={writeup} custom={own} />
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>

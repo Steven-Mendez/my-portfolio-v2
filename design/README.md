@@ -23,8 +23,15 @@ Update `wide` / `tall` in `src/data/writeups/bidali.ts` if a canvas size changes
 
 Each write-up is `src/data/writeups/<slug>.ts` (types in `types.ts`, the list
 and helpers in `index.ts`; import from `@/data/writeups` as always). Page-owned
-components live in `src/components/writeup/custom/<slug>/`; `Writeup.astro`
-finds them with `import.meta.glob`, so no registry is edited.
+components live in `src/components/writeup/custom/<slug>/`.
+
+Each write-up has its own route file per language, `src/pages/work/<slug>.astro`
+and `src/pages/es/work/<slug>.astro`. It globs its own `custom/<slug>/` folder
+and hands it to `WriteupLayout.astro`, so no registry is edited and a page ships
+only its own components' CSS (Astro gives a route the CSS of everything it
+imports; one `[slug].astro` made every page carry every page's styles). A new
+write-up needs both files: copy two existing ones and change the slug. The build
+fails if either is missing.
 
 - **Custom block.** Create `custom/<slug>/<Name>.astro` and add
   `{ type: "custom", component: "<Name>", data: {...}, caption?, text?, span?, tone? }`
@@ -44,7 +51,6 @@ finds them with `import.meta.glob`, so no registry is edited.
   a full-width band. `mood: { accent, opening, body }` on the write-up sets the
   red of the marks, the opening's ground and whether the body is paper or ink.
 - Styles in custom components must be scoped (`<style>`, no element-level
-  `:global`): the CSS of every custom component reaches every write-up page
-  (scripts do not). Use the role colours (`--title-color`, `--text-muted`,
+  `:global`). Use the role colours (`--title-color`, `--text-muted`,
   `--rule`) so a block reads on any tone, and the motion hooks in
   `src/scripts/motion.ts`; honour `prefers-reduced-motion`.

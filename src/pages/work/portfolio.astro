@@ -1,0 +1,15 @@
+---
+// Its own route file, so the page ships only its own components' CSS
+// (see `WriteupLayout.astro`).
+import WriteupLayout from "@/layouts/WriteupLayout.astro"
+
+const custom = import.meta.glob(
+  "/src/components/writeup/custom/portfolio/*.astro",
+  {
+    eager: true,
+    import: "default",
+  }
+)
+---
+
+<WriteupLayout lang="en" slug="portfolio" custom={custom} />

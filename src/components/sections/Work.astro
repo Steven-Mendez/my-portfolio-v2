@@ -21,6 +21,8 @@
  * pager stay hidden and every card shows. One column on phones, two from
  * sm, three from lg.
  */
+import { existsSync } from "node:fs"
+import { join } from "node:path"
 import { Image } from "astro:assets"
 import BracketLink from "@/components/hero/BracketLink.astro"
 import Diamond from "@/components/hero/Diamond.astro"
@@ -51,6 +53,16 @@ const filters = [...uses]
   .filter(([, count]) => count > 1)
   .sort((a, b) => b[1] - a[1])
   .map(([name]) => name)
+
+// Each write-up has its own route file per language (see
+// `WriteupLayout.astro`): a missing one fails the build, not the link.
+for (const { slug } of projects)
+  for (const dir of ["work", "es/work"])
+    if (
+      getWriteup(slug) &&
+      !existsSync(join(process.cwd(), "src/pages", dir, `${slug}.astro`))
+    )
+      throw new Error(`No route file src/pages/${dir}/${slug}.astro`)
 
 const cards = projects.map((project, i) => {
   const writeup = getWriteup(project.slug)

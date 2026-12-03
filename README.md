@@ -34,7 +34,7 @@ Lighthouse en cada push y PR.
 - `src/data/`: todo el contenido (perfil, experiencia, proyectos, educación,
   skills, write-ups) con ambos idiomas lado a lado.
 - `src/i18n/ui.ts`: textos de la interfaz.
-- `src/pages/`: `index.astro` y `work/[slug].astro`, replicados en `es/`.
+- `src/pages/`: `index.astro` y un archivo por proyecto en `work/`, replicados en `es/`.
 - `src/components/`: secciones, barra, hero y layout de write-ups.
 - `src/scripts/motion.ts`: animaciones (GSAP), desactivadas con
   `prefers-reduced-motion`.
