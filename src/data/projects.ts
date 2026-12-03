@@ -167,8 +167,8 @@ export const projects: readonly Project[] = [
     title: "Sushi Matsuri 2026",
     year: "2026",
     summary: {
-      en: "The bilingual landing page for a fictional sushi festival, in Japanese and Spanish. Daiara Flores designed it and I built the front end.",
-      es: "La página de aterrizaje bilingüe de un festival de sushi ficticio, en japonés y español. Daiara Flores la diseñó y yo hice el front end.",
+      en: "A landing page for a fictional sushi festival, in Japanese and Spanish, which began as a poster assignment for my Japanese class. Daiara Flores designed it and I built the front end.",
+      es: "La página de un festival de sushi ficticio, en japonés y español, que nació de una tarea de afiche para mi clase de japonés. Daiara Flores la diseñó y yo hice el front end.",
     },
     built: {
       en: [

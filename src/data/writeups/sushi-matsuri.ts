@@ -5,8 +5,8 @@ import type { Writeup } from "./types"
 export const sushiMatsuri: Writeup = {
   slug: "sushi-matsuri",
   lead: {
-    en: "Sushi Matsuri 2026 is a landing page for a sushi festival that doesn't exist. Daiara Flores designed it, and I built all of its front end, which meant making a phone-sized page sell a party and still look like she drew it.",
-    es: "Sushi Matsuri 2026 es la página de un festival de sushi que no existe. Daiara Flores la diseñó y yo construí todo su front end, que era lograr que una página del tamaño de un teléfono vendiera una fiesta y aun así se viera como ella la dibujó.",
+    en: "Sushi Matsuri 2026 is a landing page for a sushi festival that doesn't exist. It began as a poster assignment for my Japanese class. Daiara Flores designed it, and I built all of its front end, which meant making a phone-sized page sell a party and still look like she drew it.",
+    es: "Sushi Matsuri 2026 es la página de un festival de sushi que no existe. Nació de una tarea de afiche para mi clase de japonés. Daiara Flores la diseñó y yo construí todo su front end, que era lograr que una página del tamaño de un teléfono vendiera una fiesta y aun así se viera como ella la dibujó.",
   },
   pageTitle: {
     en: "Sushi Matsuri 2026: a bilingual landing page, designed by Daiara Flores",
@@ -16,12 +16,12 @@ export const sushiMatsuri: Writeup = {
     en: "How I built the front end of Sushi Matsuri 2026, a landing page in Japanese and Spanish designed by UX/UI designer Daiara Flores: Astro, Tailwind CSS and a sushi train that moves by itself.",
     es: "Cómo construí el front end de Sushi Matsuri 2026, una página en japonés y español diseñada por la diseñadora UX/UI Daiara Flores: Astro, Tailwind CSS y un tren de sushi que avanza solo.",
   },
-  // The home page's tile picture: real captures of the live site (desktop and phone).
+  // The home page's tile picture: a real capture of the live site on a desktop.
   cover: {
     image: cover,
     alt: {
-      en: "Captures of the live site, in Japanese: a phone screen in front of the desktop page, with the title 寿司祭り over a plate of sushi rolls",
-      es: "Capturas del sitio en vivo, en japonés: una pantalla de teléfono delante de la página de escritorio, con el título 寿司祭り sobre una bandeja de rolls de sushi",
+      en: "Capture of the live site, in Japanese: the desktop page, with the title 寿司祭り over a plate of sushi rolls",
+      es: "Captura del sitio en vivo, en japonés: la página de escritorio, con el título 寿司祭り sobre una bandeja de rolls de sushi",
     },
   },
   mood: { opening: "ink" },
@@ -41,8 +41,8 @@ export const sushiMatsuri: Writeup = {
         {
           type: "p",
           text: {
-            en: "The festival is made up, and the repository's README says so. The site is in Japanese at the root and in Spanish under /es/.",
-            es: "El festival es inventado, y el README del repositorio lo dice. El sitio está en japonés en la raíz y en español bajo /es/.",
+            en: "This started as homework for my Japanese class: invent a festival and make a poster for it. We took it further and made the posters and a whole website. So the festival is made up, and the repository's README says so. The site is in Japanese at the root and in Spanish under /es/.",
+            es: "Esto empezó como una tarea de mi clase de japonés: inventar un festival y hacerle un afiche. Lo llevamos más allá e hicimos los afiches y también la web. Por eso el festival es inventado, y el README del repositorio lo dice. El sitio está en japonés en la raíz y en español bajo /es/.",
           },
         },
         {
