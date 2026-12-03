@@ -17,8 +17,8 @@ export const vidlog: Writeup = {
   },
   mood: { opening: "navy" },
   lead: {
-    en: "A model that learns to play a video game needs to watch people play, and to know what they pressed at every moment. For MILRD AI I built Vidlog, the system that collects that: a desktop app that records the game together with the player's inputs, and the cloud behind it.",
-    es: "Un modelo que aprende a jugar un videojuego necesita ver jugar a personas y saber qué presionaron en cada momento. Para MILRD AI construí Vidlog, el sistema que recoge eso: una app de escritorio que graba la partida junto con las entradas del jugador, y la nube que hay detrás.",
+    en: "A model that learns to play a video game has to watch people play, and it has to know what they pressed at every moment. Vidlog is the system I built for MILRD AI to collect exactly that: a desktop app that records the game together with the player's inputs, and the cloud behind it.",
+    es: "Un modelo que aprende a jugar un videojuego tiene que ver jugar a personas y saber qué presionaron en cada momento. Vidlog es el sistema que construí para MILRD AI para recoger justo eso: una app de escritorio que graba la partida junto con las entradas del jugador, y la nube que hay detrás.",
   },
   pageTitle: {
     en: "Vidlog: Electron App and FastAPI on AWS",
@@ -36,45 +36,35 @@ export const vidlog: Writeup = {
   updated: "2026-12",
   chapters: [
     {
-      heading: { en: "The problem", es: "El problema" },
+      heading: {
+        en: "Video is only half the data",
+        es: "El video es solo la mitad",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "A recording is two things in step: the video of the game and every key press and mouse movement. One without the other is no use as training data.",
-            es: "Una grabación son dos cosas sincronizadas: el video del juego y cada tecla y movimiento del mouse. Una sin la otra no sirve como dato de entrenamiento.",
+            en: "A recording here is two things in step: the video of the game, and every key press and mouse movement. If you only have one of them, it's no use as training data.",
+            es: "Una grabación aquí son dos cosas sincronizadas: el video del juego y cada tecla y movimiento del mouse. Si solo tienes una de las dos, no sirve como dato de entrenamiento.",
           },
         },
         {
           type: "p",
           text: {
-            en: "And I have to collect both from the players' own computers: a large file, a connection that can drop and a game I can't disturb.",
-            es: "Y las dos las tengo que recoger desde las computadoras de los propios jugadores: un archivo grande, una conexión que se puede caer y una partida que no debo estorbar.",
+            en: "I also have to collect both from the players' own computers. That means a large file, a connection that can drop and a game I can't disturb.",
+            es: "Además tengo que recoger las dos desde las computadoras de los propios jugadores. Eso significa un archivo grande, una conexión que se puede caer y una partida que no debo estorbar.",
           },
         },
       ],
     },
     {
-      heading: { en: "What I built", es: "Lo que construí" },
+      heading: { en: "An app and a backend", es: "Una app y un backend" },
       blocks: [
         {
           type: "p",
           text: {
-            en: "Client work for MILRD AI, on a direct contract. I built Vidlog, and the code is private:",
-            es: "Trabajo para un cliente, MILRD AI, con un contrato directo. Construí Vidlog, y el código es privado:",
-          },
-        },
-        {
-          type: "list",
-          items: {
-            en: [
-              "**The app.** The player installs it, signs in and records a session. It uploads the recording in the background, even if the connection drops.",
-              "**The backend.** It stores the recording, analyses it and leaves it ready to be used as data.",
-            ],
-            es: [
-              "**La app.** El jugador la instala, inicia sesión y graba una partida. Sube la grabación en segundo plano, aunque se caiga la conexión.",
-              "**El backend.** Guarda la grabación, la analiza y la deja lista para usarse como dato.",
-            ],
+            en: "This is client work for MILRD AI, on a direct contract, and the code is private. I built both halves. The player installs the app, signs in and records a session, and the app uploads the recording in the background, even if the connection drops. The backend stores the recording, analyses it and leaves it ready to use as data.",
+            es: "Este es trabajo para un cliente, MILRD AI, con un contrato directo, y el código es privado. Construí las dos mitades. El jugador instala la app, inicia sesión y graba una partida, y la app sube la grabación en segundo plano, aunque se caiga la conexión. El backend guarda la grabación, la analiza y la deja lista para usarse como dato.",
           },
         },
         {
@@ -95,39 +85,53 @@ export const vidlog: Writeup = {
       ],
     },
     {
-      heading: { en: "The hard part", es: "Lo difícil" },
+      heading: {
+        en: "Rewriting it in Electron",
+        es: "Reescribirla en Electron",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "**Someone else's computer.** The app runs in the middle of a player's game, so it has to stay out of the way and never lose a recording. The first version was written in Python with PySide6. I rewrote it in Electron, React and TypeScript, and now one codebase builds for Windows, macOS and Linux.",
-            es: "**La computadora de otra persona.** La app corre en medio de la partida de un jugador, así que tiene que estorbar poco y no perder nunca una grabación. La primera versión estaba escrita en Python con PySide6. La reescribí en Electron, React y TypeScript, y ahora un solo código compila para Windows, macOS y Linux.",
+            en: "The app runs in the middle of a stranger's game, so it has to stay out of the way and never lose a recording. My first version was written in Python with PySide6. I rewrote it in Electron, React and TypeScript, and now one codebase builds for Windows, macOS and Linux.",
+            es: "La app corre en medio de la partida de un desconocido, así que tiene que estorbar poco y no perder nunca una grabación. Mi primera versión la escribí en Python con PySide6. La reescribí en Electron, React y TypeScript, y ahora un solo código compila para Windows, macOS y Linux.",
           },
         },
         {
           type: "p",
           text: {
-            en: "**Uploads that survive.** A session is a large file, and a player may close the app or lose the connection halfway. So I put a finished recording into a queue saved on disk, and closing the app only pauses it. In the background the queue sends each session in order, retries when the connection drops and shows where each one stands.",
-            es: "**Subidas que sobreviven.** Una partida es un archivo grande, y el jugador puede cerrar la app o quedarse sin conexión a la mitad. Por eso pongo la grabación terminada en una cola guardada en disco, y cerrar la app solo la pausa. En segundo plano la cola envía cada partida en orden, reintenta si se cae la conexión y muestra en qué va cada una.",
-          },
-        },
-        {
-          type: "p",
-          text: {
-            en: "**Updates nobody has to install.** The app asks its own update server for new versions and installs them by itself. It reached version 1.4.18 that way.",
-            es: "**Actualizaciones que nadie tiene que instalar.** La app le pregunta a su propio servidor si hay versiones nuevas y las instala sola. Así llegó a la versión 1.4.18.",
+            en: "It also updates itself. It asks its own update server for new versions and installs them without the player doing anything, and it got to version 1.4.18 that way. A desktop app has to work like this, because otherwise every fix waits for each player to install it.",
+            es: "También se actualiza sola. Le pregunta a su propio servidor si hay versiones nuevas y las instala sin que el jugador haga nada, y así llegó a la versión 1.4.18. Una app de escritorio tiene que funcionar así, porque si no cada corrección espera a que cada jugador la instale.",
           },
         },
       ],
     },
     {
-      heading: { en: "Architecture", es: "Arquitectura" },
+      heading: {
+        en: "A queue that survives closing the app",
+        es: "Una cola que sobrevive al cerrar",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "The video never goes through the API. It travels straight from the app to storage, and the API only answers small requests. Analysing a video takes far longer than a web request should, so the API puts a job on a queue and answers at once. A worker picks it up, reads the video and measures things like how long the player stood idle.",
-            es: "El video nunca pasa por la API. Va directo de la app al almacenamiento, y la API solo atiende peticiones pequeñas. Analizar un video toma mucho más de lo que debe tardar una petición web, así que la API pone un trabajo en una cola y responde de inmediato. Un worker lo toma, lee el video y mide cosas como cuánto tiempo estuvo quieto el jugador.",
+            en: "A session is a big file, and a player can close the app or lose the connection halfway through an upload. I assumed that would happen. When a recording is finished, I put it in a queue saved on disk, so closing the app only pauses it. In the background the queue sends each session in order, retries when the connection drops and shows where each one stands.",
+            es: "Una partida es un archivo grande, y el jugador puede cerrar la app o quedarse sin conexión a la mitad de la subida. Di por hecho que eso iba a pasar. Cuando una grabación termina, la pongo en una cola guardada en disco, así que cerrar la app solo la pausa. En segundo plano la cola envía cada partida en orden, reintenta si se cae la conexión y muestra en qué va cada una.",
+          },
+        },
+      ],
+    },
+    {
+      heading: {
+        en: "Keeping video off the API",
+        es: "El video lejos de la API",
+      },
+      blocks: [
+        {
+          type: "p",
+          text: {
+            en: "The video never goes through the API. It travels straight from the app to storage, and the API only answers small requests, which kept it small and fast. Analysing a video takes far longer than a web request should, so the API puts a job on a queue and answers at once. A worker picks it up, reads the video and measures things like how long the player stood idle.",
+            es: "El video nunca pasa por la API. Va directo de la app al almacenamiento, y la API solo atiende peticiones pequeñas, lo que la dejó pequeña y rápida. Analizar un video toma mucho más de lo que debe tardar una petición web, así que la API pone un trabajo en una cola y responde de inmediato. Un worker lo toma, lee el video y mide cosas como cuánto tiempo estuvo quieto el jugador.",
           },
         },
         {
@@ -147,26 +151,6 @@ export const vidlog: Writeup = {
             es: [
               "Pesado: la grabación. Cola de subida, el video va directo al almacenamiento, grabaciones en S3.",
               "Ligero: todo lo demás. App de escritorio, peticiones pequeñas, API con FastAPI y PostgreSQL, pone un trabajo, trabajos de análisis en SQS, toma el trabajo, worker de análisis que lee el video de S3.",
-            ],
-          },
-        },
-      ],
-    },
-    {
-      heading: { en: "What I learned", es: "Lo que aprendí" },
-      blocks: [
-        {
-          type: "list",
-          items: {
-            en: [
-              "**Assume the upload will be interrupted.** With the queue on disk, closing the app stopped being a lost recording and became a pause.",
-              "**Keep large files away from the API.** Sending the video straight to storage left the API small and fast.",
-              "**A desktop app has to update itself.** Without that, every fix depends on each player installing it.",
-            ],
-            es: [
-              "**Dar por hecho que la subida se va a interrumpir.** Con la cola en disco, cerrar la app dejó de ser una grabación perdida y pasó a ser una pausa.",
-              "**Mantener los archivos grandes lejos de la API.** Enviar el video directo al almacenamiento dejó a la API pequeña y rápida.",
-              "**Una app de escritorio tiene que actualizarse sola.** Sin eso, cada corrección depende de que cada jugador la instale.",
             ],
           },
         },

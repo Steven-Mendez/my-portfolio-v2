@@ -46,13 +46,13 @@ export const ui = {
     // profile and the earliest job's start date, so the count never goes stale.
     "about.title": "About",
     "about.body.1":
-      "Hi, I'm Steven, an AI engineer in Managua, Nicaragua. Online I go by Steven Ampaiz. I started programming when I was {codingAge} and have been doing it professionally for {tenure}.",
+      "Hi, I'm Steven. I'm an AI engineer in Managua, Nicaragua, and online you'll find me as Steven Ampaiz. I started programming at {codingAge}, and I've been doing it for a living for {tenure}.",
     "about.body.2":
-      "An AI engineer builds products on top of models that already exist, through their APIs, instead of training them. I've worked on RAG with pgvector for an AI tutor, built Interview Agent with three agents that plan, interview and grade, and made a platform that runs models through computer-use tasks and scores the results.",
+      "What I do is build products on top of models that already exist. I don't train them, I use them through their APIs. So far that's meant RAG with pgvector for an AI tutor, Interview Agent, where three agents plan, run and grade an interview, and a platform that puts models through computer-use tasks and scores how they did.",
     "about.body.3":
-      "I come from full stack and backend work: Python APIs, React front ends, AWS. That's what lets me take a model from a test to a working product. At WERN, a development agency, I added LLM and RAG features to client products, and now I work on its own products.",
+      "I come from full stack and backend work: Python APIs, React front ends, AWS. I still lean on it every day, because it's what lets me take a model from a test to something people can use. At WERN, a development agency, I added LLM and RAG features to client products, and these days I work on its own products.",
     "about.body.4":
-      "Spanish is my first language, I speak English at B2, and I'm learning Japanese.",
+      "Spanish is my first language, my English is at B2, and I'm learning Japanese.",
     "stack.title": "Stack",
     // The closing line, set inside the numeral cell.
     "stack.note": "Not a closed list. I learn whatever the project needs.",
@@ -163,13 +163,13 @@ export const ui = {
     // profile and the earliest job's start date, so the count never goes stale.
     "about.title": "Sobre mí",
     "about.body.1":
-      "Hola, soy Steven, ingeniero de IA en Managua, Nicaragua. En internet me encuentras como Steven Ampaiz. Empecé a programar a los {codingAge} y llevo {tenure} haciéndolo de forma profesional.",
+      "Hola, soy Steven. Soy ingeniero de IA en Managua, Nicaragua, y en internet me encuentras como Steven Ampaiz. Empecé a programar a los {codingAge} y llevo {tenure} viviendo de esto.",
     "about.body.2":
-      "Un ingeniero de IA construye productos sobre modelos que ya existen, a través de sus APIs, en vez de entrenarlos. He trabajado en RAG con pgvector para un tutor de IA, construí Interview Agent con tres agentes que planifican, entrevistan y califican, y una plataforma que pone modelos a resolver tareas de computer-use y califica los resultados.",
+      "Lo que hago es construir productos sobre modelos que ya existen. No los entreno, los uso a través de sus APIs. Hasta ahora eso ha sido RAG con pgvector para un tutor de IA, Interview Agent, donde tres agentes planifican, conducen y califican una entrevista, y una plataforma que pone modelos a resolver tareas de computer-use y califica cómo les fue.",
     "about.body.3":
-      "Vengo del trabajo full stack y backend: APIs en Python, interfaces en React, AWS. Eso me permite llevar un modelo de una prueba a un producto que funciona. En WERN, una agencia de desarrollo, añadí funcionalidades con LLMs y RAG a productos de clientes y hoy trabajo en sus productos internos.",
+      "Vengo del trabajo full stack y backend: APIs en Python, interfaces en React, AWS. Lo sigo usando todos los días, porque es lo que me permite llevar un modelo de una prueba a algo que la gente puede usar. En WERN, una agencia de desarrollo, añadí funcionalidades con LLMs y RAG a productos de clientes, y hoy trabajo en sus productos internos.",
     "about.body.4":
-      "Mi lengua materna es el español, hablo inglés a nivel B2 y estoy aprendiendo japonés.",
+      "Mi lengua materna es el español, mi inglés está en B2 y estoy aprendiendo japonés.",
     "stack.title": "Stack",
     // One muted line under the rows.
     "stack.note":

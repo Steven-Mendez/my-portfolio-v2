@@ -3,13 +3,13 @@ import type { Writeup } from "./types"
 
 const lessons = {
   en: [
-    "**Design for the worst signal first.** Deciding early that the app works offline shaped the rest of the system.",
-    "**Read a provider's terms before writing code.** Knowing early that Mapbox does not allow its routes to be saved avoided a cache that would have had to go.",
+    "**Think about the worst signal first.** I decided early that the app had to work offline, and the rest of the system grew around that.",
+    "**Read a provider's terms before writing code.** I found out early that Mapbox doesn't allow its routes to be saved, so I never built a cache I'd have had to rip out.",
     "**One codebase for three platforms works if the native part stays small.** Only location and notifications needed native code.",
   ],
   es: [
-    "**Diseñar primero para la peor señal.** Decidir temprano que la app funcione sin internet le dio forma al resto del sistema.",
-    "**Leer los términos de un proveedor antes de programar.** Saber temprano que Mapbox no permite guardar sus rutas evitó un caché que habría tenido que salir.",
+    "**Pensar primero en la peor señal.** Decidí temprano que la app tenía que funcionar sin internet, y el resto del sistema creció alrededor de eso.",
+    "**Leer los términos de un proveedor antes de programar.** Supe temprano que Mapbox no permite guardar sus rutas, así que nunca armé un caché que después habría tenido que quitar.",
     "**Un solo código para tres plataformas funciona si la parte nativa es pequeña.** Solo la ubicación y las notificaciones necesitaron código nativo.",
   ],
 }
@@ -23,8 +23,8 @@ export const bidali: Writeup = {
   mood: { opening: "ink" },
   slug: "bidali",
   lead: {
-    en: "Bidali is an app for home deliveries in Nicaragua, an internal product I built at WERN, the agency where I work. Businesses publish their orders, nearby couriers take and deliver them, and the customer follows the order from their phone.",
-    es: "Bidali es una app de entregas a domicilio para Nicaragua, un producto interno que hice en WERN, la agencia donde trabajo. Los negocios publican sus pedidos, los repartidores cercanos los toman y los entregan, y el cliente sigue su pedido desde el teléfono.",
+    en: "Bidali is an app for home deliveries in Nicaragua, an internal product I built at WERN, the agency where I work. Businesses publish their orders, nearby couriers pick them up and deliver them, and the customer follows along from their phone.",
+    es: "Bidali es una app de entregas a domicilio para Nicaragua, un producto interno que hice en WERN, la agencia donde trabajo. Los negocios publican sus pedidos, los repartidores cercanos los recogen y los entregan, y el cliente los sigue desde su teléfono.",
   },
   pageTitle: {
     en: "Bidali: Rust + SvelteKit Delivery App",
@@ -51,32 +51,35 @@ export const bidali: Writeup = {
   updated: "2026-12",
   chapters: [
     {
-      heading: { en: "The problem", es: "El problema" },
+      heading: {
+        en: "Three people, one order",
+        es: "Tres personas, un pedido",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "A delivery is three people: the business that sells, the courier who carries the order and the customer who waits for it.",
-            es: "Una entrega son tres personas: el negocio que vende, el repartidor que lleva el pedido y el cliente que lo espera.",
+            en: "Every delivery has three people in it: the business that sells, the courier who carries the order, and the customer who waits for it. Bidali puts all three in the same app.",
+            es: "Cada entrega tiene tres personas: el negocio que vende, el repartidor que lleva el pedido y el cliente que lo espera. Bidali pone a los tres en la misma app.",
           },
         },
         {
           type: "p",
           text: {
-            en: "Couriers work on the move, often with a weak signal, so the app had to be designed for that from the start.",
-            es: "Los repartidores trabajan en movimiento y muchas veces con poca señal, así que la app se tuvo que pensar para eso desde el inicio.",
+            en: "Couriers are always moving and often have a weak signal. So from the first day I designed the app around that, instead of fixing it later.",
+            es: "Los repartidores siempre andan en movimiento y muchas veces con poca señal. Por eso desde el primer día diseñé la app pensando en eso, en vez de arreglarlo después.",
           },
         },
       ],
     },
     {
-      heading: { en: "What I built", es: "Lo que construí" },
+      heading: { en: "What I can show", es: "Lo que puedo mostrar" },
       blocks: [
         {
           type: "p",
           text: {
-            en: "Bidali brings the three together. I built it as a full-stack engineer at WERN, where it's an internal product. The code is under NDA, so here I can show the product and how it fits together, but not what runs inside. The video at the top is an early build, and it shows the whole journey of three orders.",
-            es: "Bidali junta a los tres. Lo construí como ingeniero full stack en WERN, donde es un producto interno. El código está bajo NDA, así que aquí puedo mostrar el producto y cómo encaja, pero no lo que corre por dentro. El video de arriba es una versión temprana y muestra el recorrido completo de tres pedidos.",
+            en: "I built Bidali as a full-stack engineer at WERN, where it's an internal product. The code is under NDA, so I can show you the product and how it fits together, but not what runs inside. The video at the top is an early build and follows three orders from start to finish.",
+            es: "Construí Bidali como ingeniero full stack en WERN, donde es un producto interno. El código está bajo NDA, así que te puedo mostrar el producto y cómo encaja, pero no lo que corre por dentro. El video de arriba es una versión temprana y sigue tres pedidos de principio a fin.",
           },
         },
         {
@@ -109,39 +112,37 @@ export const bidali: Writeup = {
       ],
     },
     {
-      heading: { en: "The hard part", es: "Lo difícil" },
+      heading: { en: "When the signal drops", es: "Cuando se va la señal" },
       blocks: [
         {
           type: "p",
           text: {
-            en: "**Without signal.** Picking up, delivering and reporting a problem work without internet. The app saves the action on the phone and sends it on its own when the signal returns. The maps of Managua travel inside the app, so the screen is never blank.",
-            es: "**Sin señal.** Recoger, entregar y reportar un problema funcionan sin internet. La app guarda la acción en el teléfono y la envía sola cuando vuelve la señal. Los mapas de Managua viajan dentro de la app, así que la pantalla nunca queda en blanco.",
-          },
-        },
-        {
-          type: "p",
-          text: {
-            en: "**With signal.** The route comes from Mapbox and opens in Waze or Google Maps with one tap. Mapbox does not allow its routes to be saved, so I didn't build a cache for them.",
-            es: "**Con señal.** La ruta sale de Mapbox y se abre en Waze o Google Maps con un toque. Mapbox no permite guardar sus rutas, así que no construí un caché para ellas.",
-          },
-        },
-        {
-          type: "p",
-          text: {
-            en: "**Why Rust and one shared app.** I made the API a single Rust service split by business area, which keeps it simple to deploy and to test. The front end is written once, with small native plugins only for location and notifications.",
-            es: "**Por qué Rust y una sola app.** Hice la API como un solo servicio en Rust, dividido por áreas del negocio, simple de desplegar y de probar. El front end se escribe una vez, con plugins nativos pequeños solo para la ubicación y las notificaciones.",
+            en: "Picking up, delivering and reporting a problem all work without internet. The app saves the action on the phone and sends it by itself when the signal comes back. I also put the maps of Managua inside the app, so the screen is never blank.",
+            es: "Recoger, entregar y reportar un problema funcionan sin internet. La app guarda la acción en el teléfono y la envía sola cuando vuelve la señal. También metí los mapas de Managua dentro de la app, para que la pantalla nunca quede en blanco.",
           },
         },
       ],
     },
     {
-      heading: { en: "Architecture", es: "Arquitectura" },
+      heading: { en: "Routes I don't store", es: "Rutas que no guardo" },
       blocks: [
         {
           type: "p",
           text: {
-            en: "One API and one front end for three platforms. The same SvelteKit app runs in the browser and, through Tauri, on iOS and Android. Everything that runs on a server lives in Google Cloud, declared in Terraform.",
-            es: "Una API y un front end para tres plataformas. La misma app en SvelteKit corre en el navegador y, a través de Tauri, en iOS y Android. Todo lo que corre en un servidor vive en Google Cloud, declarado en Terraform.",
+            en: "When there is signal, the route comes from Mapbox and opens in Waze or Google Maps with one tap. Mapbox doesn't allow its routes to be saved, so I didn't build a cache for them.",
+            es: "Cuando hay señal, la ruta sale de Mapbox y se abre en Waze o Google Maps con un toque. Mapbox no permite guardar sus rutas, así que no les armé un caché.",
+          },
+        },
+      ],
+    },
+    {
+      heading: { en: "One API, one app", es: "Una API, una sola app" },
+      blocks: [
+        {
+          type: "p",
+          text: {
+            en: "I made the API a single Rust service, split by business area, which keeps it simple to deploy and to test. The front end is written once: the same SvelteKit app runs in the browser and, through Tauri, on iOS and Android, with small native plugins only for location and notifications. Everything that runs on a server lives in Google Cloud, declared in Terraform.",
+            es: "Hice la API como un solo servicio en Rust, dividido por áreas del negocio, simple de desplegar y de probar. El front end se escribe una vez: la misma app en SvelteKit corre en el navegador y, a través de Tauri, en iOS y Android, con plugins nativos pequeños solo para la ubicación y las notificaciones. Todo lo que corre en un servidor vive en Google Cloud, declarado en Terraform.",
           },
         },
         {
@@ -161,7 +162,7 @@ export const bidali: Writeup = {
       ],
     },
     {
-      heading: { en: "What I learned", es: "Lo que aprendí" },
+      heading: { en: "Three things I'd keep", es: "Tres cosas que me quedo" },
       blocks: [{ type: "list", items: lessons }],
     },
     {

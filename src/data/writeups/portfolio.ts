@@ -4,8 +4,8 @@ import type { Writeup } from "./types"
 export const portfolio: Writeup = {
   slug: "portfolio",
   lead: {
-    en: "I wanted a portfolio that felt like opening a record's booklet, and Bocanada, Gustavo Cerati's 1999 album, was the one. This site borrows its colours, red rhombuses and dots, and turns them into a few rules.",
-    es: "Quería un portfolio que se sintiera como abrir el libreto de un disco, y Bocanada, el disco de Gustavo Cerati de 1999, era el indicado. Este sitio toma prestados sus colores, sus rombos rojos y sus puntos, y los convierte en unas pocas reglas.",
+    en: "This is the site you're reading, and I designed and built all of it. I wanted it to feel like opening a record's booklet, so I took the colours, red rhombuses and dots of Gustavo Cerati's 1999 album Bocanada and turned them into a few rules.",
+    es: "Este es el sitio que estás leyendo, y lo diseñé y construí yo por completo. Quería que se sintiera como abrir el libreto de un disco, así que tomé los colores, los rombos rojos y los puntos de Bocanada, el disco de Gustavo Cerati de 1999, y los convertí en unas pocas reglas.",
   },
   pageTitle: {
     en: "Astro Portfolio Build, Bocanada-Inspired",
@@ -32,56 +32,59 @@ export const portfolio: Writeup = {
   mood: { opening: "cobalt" },
   chapters: [
     {
-      heading: { en: "The problem", es: "El problema" },
+      heading: { en: "Why Bocanada", es: "Por qué Bocanada" },
       blocks: [
         {
           type: "p",
           text: {
-            en: "I wanted a portfolio that felt like opening a record's booklet. Bocanada is Gustavo Cerati's first album after Soda Stereo and my favourite of his: slower, stranger and more personal than anything before. It felt right for a site made by one person.",
-            es: "Quería un portfolio que se sintiera como abrir el libreto de un disco. Bocanada es el primer disco de Cerati después de Soda Stereo y mi favorito de los suyos: más lento, más raro y más personal que todo lo anterior. Me pareció ideal para un sitio hecho por una sola persona.",
+            en: "I wanted my portfolio to feel like opening a record's booklet, and the record I picked was Bocanada. It's Gustavo Cerati's first album after Soda Stereo and my favourite of his: slower, stranger and more personal than anything before it. That seemed right for a site made by one person.",
+            es: "Quería que mi portfolio se sintiera como abrir el libreto de un disco, y el disco que elegí fue Bocanada. Es el primero de Cerati después de Soda Stereo y mi favorito de los suyos: más lento, más raro y más personal que todo lo anterior. Me pareció lo indicado para un sitio hecho por una sola persona.",
           },
         },
         {
           type: "p",
           text: {
-            en: "The catch is that a reference only helps once it turns into clear rules. The site doesn't copy the album; I borrowed a few colours and marks, and nothing else.",
-            es: "El detalle es que una referencia solo sirve si se convierte en reglas claras. El sitio no copia el disco: le tomé prestados algunos colores y marcas, y nada más.",
+            en: "I also knew a reference only helps once it turns into clear rules. So the site doesn't copy the album. I borrowed a few colours and marks, and nothing else.",
+            es: "También sabía que una referencia solo sirve cuando se convierte en reglas claras. Por eso el sitio no copia el disco: le tomé prestados unos cuantos colores y marcas, y nada más.",
           },
         },
       ],
     },
     {
-      heading: { en: "What I built", es: "Lo que construí" },
+      heading: {
+        en: "What I took from the record",
+        es: "Lo que tomé del disco",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "I designed and built this site. From the record it borrows:",
-            es: "Diseñé y construí este sitio. Del disco toma prestado:",
+            en: "I designed and built the site myself. These are the pieces that come from the record.",
+            es: "El sitio lo diseñé y lo construí yo. Estas son las piezas que vienen del disco.",
           },
         },
         {
           type: "list",
           items: {
             en: [
-              "**The colours.** Cobalt blue, smoke and dark ink from the cover, and paper for the light sections.",
-              "**The red dots.** They come from the inner sleeve and float slowly behind some sections.",
-              "**The red rhombus and the thin red line.** The only two accents on the site.",
-              "**The home page** recalls the cover: my name split around a portrait in blue and smoke.",
+              "**The colours.** Cobalt blue, smoke and dark ink from the cover, plus paper for the light sections.",
+              "**The red dots.** They come from the inner sleeve, and they float slowly behind some sections.",
+              "**The red rhombus and the thin red line.** They're the only two accents on the site.",
+              "**The home page.** It recalls the cover: my name split around a portrait in blue and smoke.",
             ],
             es: [
-              "**Los colores.** Azul cobalto, humo y tinta oscura de la portada, y papel para las secciones claras.",
+              "**Los colores.** Azul cobalto, humo y tinta oscura de la portada, más papel para las secciones claras.",
               "**Los puntos rojos.** Vienen del interior de la funda y flotan despacio detrás de algunas secciones.",
-              "**El rombo rojo y la línea roja fina.** Los únicos dos acentos del sitio.",
-              "**La página de inicio** recuerda la portada: mi nombre partido alrededor de un retrato en azul y humo.",
+              "**El rombo rojo y la línea roja fina.** Son los únicos dos acentos del sitio.",
+              "**La página de inicio.** Recuerda la portada: mi nombre partido alrededor de un retrato en azul y humo.",
             ],
           },
         },
         {
           type: "p",
           text: {
-            en: "Side A is the home page and Work, a grid of tiles that are each the cover of a project's write-up; side B is Experience and Stack.",
-            es: "El lado A es la página de inicio y Proyectos, una cuadrícula de tarjetas que son cada una la portada de la página de un proyecto; el lado B es Experiencia y Stack.",
+            en: "The structure follows the record too. Side A is the home page and Work, a grid of tiles that are each the cover of a project's write-up. Side B is Experience and Stack.",
+            es: "La estructura también sigue al disco. El lado A es la página de inicio y Proyectos, una cuadrícula de tarjetas que son cada una la portada de la página de un proyecto. El lado B es Experiencia y Stack.",
           },
         },
         {
@@ -96,13 +99,16 @@ export const portfolio: Writeup = {
       ],
     },
     {
-      heading: { en: "The hard part", es: "Lo difícil" },
+      heading: {
+        en: "Four rules for one look",
+        es: "Cuatro reglas, un solo aspecto",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "These are the rules I set so every section can have its own layout and still look like the same site:",
-            es: "Estas son las reglas que puse para que cada sección tenga su propio diseño y aun así se vea como el mismo sitio:",
+            en: "I wanted every section to have its own layout and still look like the same site, so I set four rules and kept to them.",
+            es: "Quería que cada sección tuviera su propio diseño y aun así se viera como el mismo sitio, así que puse cuatro reglas y me ceñí a ellas.",
           },
         },
         {
@@ -110,7 +116,7 @@ export const portfolio: Writeup = {
           items: {
             en: [
               "**Two tones.** Dark and light, like a record sleeve and its booklet. Everything reads well on both.",
-              "**Red marks, it never writes.** I only use red for lines and rhombuses, never for text.",
+              "**Red marks; it never writes.** I only use red for lines and rhombuses, never for text.",
               "**One type scale.** The same kind of title is always the same size.",
               "**Nothing moves forever.** Only the dots keep moving. Everything else moves once, when it appears.",
             ],
@@ -125,13 +131,16 @@ export const portfolio: Writeup = {
       ],
     },
     {
-      heading: { en: "Architecture", es: "Arquitectura" },
+      heading: {
+        en: "Defined once, in the stylesheet",
+        es: "Definido una vez, en la hoja de estilos",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "I define colours, sizes and spacing once, in the stylesheet, and reuse them everywhere. This page reads them from there instead of having them copied by hand.",
-            es: "Defino los colores, tamaños y espacios una sola vez, en la hoja de estilos, y los reutilizo en todo el sitio. Esta página los lee de ahí en vez de tenerlos copiados a mano.",
+            en: "I define colours, sizes and spacing once, in the stylesheet, and reuse them everywhere. The colophon below reads them from there instead of having them copied by hand, so the page that documents them can't drift from the site.",
+            es: "Defino los colores, tamaños y espacios una sola vez, en la hoja de estilos, y los reutilizo en todo el sitio. El colofón de abajo los lee de ahí en vez de tenerlos copiados a mano, así que la página que los documenta no se puede separar del sitio.",
           },
         },
         {
@@ -147,24 +156,11 @@ export const portfolio: Writeup = {
             es: "Tokens ink navy cobalt ice paper red Geist Geist Mono",
           },
         },
-      ],
-    },
-    {
-      heading: { en: "What I learned", es: "Lo que aprendí" },
-      blocks: [
         {
-          type: "list",
-          items: {
-            en: [
-              "**A reference becomes useful as rules.**",
-              "**Define a value once.** Colours and sizes live in one place, so the page that documents them can't drift from the site.",
-              "**Keep the stack small.** Each tool removes work instead of adding it.",
-            ],
-            es: [
-              "**Una referencia sirve cuando se vuelve reglas.**",
-              "**Definir cada valor una sola vez.** Los colores y tamaños viven en un solo lugar, así la página que los documenta no se separa del sitio.",
-              "**Mantener el stack pequeño.** Cada herramienta quita trabajo en vez de añadirlo.",
-            ],
+          type: "p",
+          text: {
+            en: "I also kept the stack small, so that each tool removes work instead of adding it.",
+            es: "También mantuve el stack pequeño, para que cada herramienta quite trabajo en vez de añadirlo.",
           },
         },
       ],

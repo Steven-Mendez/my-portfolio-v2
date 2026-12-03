@@ -74,8 +74,8 @@ export const lessonGraph: Writeup = {
     },
   },
   lead: {
-    en: "MILRD AI teaches medicine with flowcharts, which used to be drawn outside the product. I built the editor where you now draw them, or generate them with AI, inside their training platform. The same flowcharts reach students through Telegram bots.",
-    es: "MILRD AI enseña medicina con diagramas de flujo, que antes se dibujaban fuera del producto. Construí el editor donde ahora se dibujan, o se generan con IA, dentro de su plataforma de entrenamiento. Los mismos diagramas llegan a los estudiantes por bots de Telegram.",
+    en: "MILRD AI teaches medicine with flowcharts, and they used to be drawn outside the product. I built the editor inside their training platform where you draw them now, or have AI generate them. The same flowcharts reach students through Telegram bots.",
+    es: "MILRD AI enseña medicina con diagramas de flujo, y antes se dibujaban fuera del producto. Construí el editor dentro de su plataforma de entrenamiento, donde ahora se dibujan o se le pide a la IA que los genere. Los mismos diagramas llegan a los estudiantes por bots de Telegram.",
   },
   pageTitle: {
     en: "Lesson Graph: React Flow Editor with AI Generation",
@@ -94,13 +94,16 @@ export const lessonGraph: Writeup = {
   mood: { opening: "cobalt" },
   chapters: [
     {
-      heading: { en: "The problem", es: "El problema" },
+      heading: {
+        en: "Flowcharts drawn elsewhere",
+        es: "Diagramas dibujados afuera",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "At MILRD AI a medical topic is a chain of steps. Each one leads to the next, and a student learns it by walking the chain. Those flowcharts used to be made outside the product, and my job was to bring them inside.",
-            es: "En MILRD AI un tema de medicina es una cadena de pasos. Cada uno lleva al siguiente, y el estudiante lo aprende recorriendo la cadena. Esos diagramas se hacían fuera del producto, y mi trabajo fue traerlos adentro.",
+            en: "At MILRD AI a medical topic is a chain of steps. Each one leads to the next, and a student learns the topic by walking the chain. Those flowcharts were being made outside the product, and my job was to bring them inside.",
+            es: "En MILRD AI un tema de medicina es una cadena de pasos. Cada uno lleva al siguiente, y el estudiante aprende el tema recorriendo la cadena. Esos diagramas se hacían fuera del producto, y mi trabajo era traerlos adentro.",
           },
         },
         {
@@ -126,35 +129,23 @@ export const lessonGraph: Writeup = {
       ],
     },
     {
-      heading: { en: "What I built", es: "Lo que construí" },
+      heading: {
+        en: "My part of the platform",
+        es: "Mi parte de la plataforma",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "The product has three pieces:",
-            es: "El producto tiene tres piezas:",
-          },
-        },
-        {
-          type: "list",
-          items: {
-            en: [
-              "**The builder.** Mine, from start to finish. It's where a flowchart is drawn by hand or generated with AI.",
-              "**The virtual training platform.** The company's main product, built by a larger team. The builder lives inside it.",
-              "**The Telegram bots.** They carry the same flowcharts and study content to the student's phone.",
-            ],
-            es: [
-              "**El constructor.** Mío, de principio a fin. Es donde un diagrama se dibuja a mano o se genera con IA.",
-              "**La plataforma de entrenamiento virtual.** El producto principal de la empresa, hecho por un equipo más grande. El constructor vive dentro de ella.",
-              "**Los bots de Telegram.** Llevan los mismos diagramas y el contenido de estudio al teléfono del estudiante.",
-            ],
+            en: "I was one person inside a bigger product, so it helps to say where my work starts and stops. The virtual training platform is the company's main product, and a larger team built it. The Telegram bots carry the same flowcharts and study content to the student's phone. The builder lives inside the platform, and that one is mine from start to finish: it's where a flowchart gets drawn by hand or generated with AI.",
+            es: "Fui una persona dentro de un producto más grande, así que conviene decir dónde empieza y dónde termina mi trabajo. La plataforma de entrenamiento virtual es el producto principal de la empresa, y la hizo un equipo más grande. Los bots de Telegram llevan los mismos diagramas y el contenido de estudio al teléfono del estudiante. El constructor vive dentro de la plataforma, y ese sí es mío de principio a fin: es donde un diagrama se dibuja a mano o se genera con IA.",
           },
         },
         {
           type: "p",
           text: {
-            en: "What I built or wrote: the builder, the flowchart's JSON specification and the AI tutor's backend. The rest of the platform is the team's. The builder is a React app on React Flow, and each number in the drawing is something it does.",
-            es: "Lo que construí o escribí: el constructor, la especificación JSON del diagrama y el backend del tutor de IA. El resto de la plataforma es del equipo. El constructor es una app en React sobre React Flow, y cada número del dibujo es algo que hace.",
+            en: "Besides the builder, I wrote the flowchart's JSON specification and the AI tutor's backend. The rest of the platform is the team's. The builder is a React app on React Flow, and each number in the drawing is something it does.",
+            es: "Además del constructor, escribí la especificación JSON del diagrama y el backend del tutor de IA. El resto de la plataforma es del equipo. El constructor es una app en React sobre React Flow, y cada número del dibujo es algo que hace.",
           },
         },
         {
@@ -174,39 +165,53 @@ export const lessonGraph: Writeup = {
       ],
     },
     {
-      heading: { en: "The hard part", es: "Lo difícil" },
+      heading: {
+        en: "Layouts the author can swap",
+        es: "Distribuciones que el autor cambia",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "**No layout suits every graph.** So I didn't pick one for the author. Dagre, a grid and one column per subgraph sit behind the same interface, and the author switches between them.",
-            es: "**Ninguna distribución le sirve a todos los grafos.** Así que no elegí una por el autor. Dagre, una cuadrícula y una columna por subgrafo están detrás de la misma interfaz, y el autor cambia entre ellas.",
-          },
-        },
-        {
-          type: "p",
-          text: {
-            en: "**A generated flowchart has to open like a hand-made one.** The author writes a prompt or attaches files, and a FastAPI service asks OpenAI for the flowchart with structured outputs, so the answer always arrives in the shape the editor expects.",
-            es: "**Un diagrama generado tiene que abrirse como uno hecho a mano.** El autor escribe una instrucción o adjunta archivos, y un servicio en FastAPI le pide el diagrama a OpenAI con salidas estructuradas, así que la respuesta siempre llega con la forma que el editor espera.",
-          },
-        },
-        {
-          type: "p",
-          text: {
-            en: "**The AI tutor.** In the platform, a tutor takes the student through a flowchart one step at a time. It marks each answer correct, partly correct or incorrect and says what was missing. The prompts are chained in small modules.",
-            es: "**El tutor de IA.** En la plataforma, un tutor lleva al estudiante por un diagrama paso a paso. Marca cada respuesta como correcta, parcialmente correcta o incorrecta y dice qué faltó. Los prompts están encadenados en módulos pequeños.",
+            en: "No layout suits every graph, so I didn't pick one for the author. Dagre, a grid and one column per subgraph all sit behind the same interface, and the author switches between them. Swappable layouts cost me less than hunting for the one that would fit every graph.",
+            es: "Ninguna distribución le sirve a todos los grafos, así que no elegí una por el autor. Dagre, una cuadrícula y una columna por subgrafo están detrás de la misma interfaz, y el autor cambia entre ellas. Tener distribuciones intercambiables me costó menos que buscar la que sirviera a todos los grafos.",
           },
         },
       ],
     },
     {
-      heading: { en: "Architecture", es: "Arquitectura" },
+      heading: {
+        en: "Asking a model for a shape",
+        es: "Pedirle una forma al modelo",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "The flowchart is the contract. It is a directed acyclic graph in JSON, and I wrote its specification. The builder produces it; the training platform and the bots read it. The bots run on FastAPI and handle study content for exams such as the MCAT and the USMLE.",
-            es: "El diagrama es el contrato. Es un grafo dirigido acíclico en JSON, y yo escribí su especificación. El constructor lo produce; la plataforma de entrenamiento y los bots lo leen. Los bots corren sobre FastAPI y manejan contenido de estudio para exámenes como el MCAT y el USMLE.",
+            en: "A generated flowchart has to open in the editor like a hand-made one. The author writes a prompt or attaches files, and a FastAPI service asks OpenAI for the flowchart with structured outputs. I ask the model for a shape, not for prose, so the answer always arrives the way the editor expects it.",
+            es: "Un diagrama generado tiene que abrirse en el editor como uno hecho a mano. El autor escribe una instrucción o adjunta archivos, y un servicio en FastAPI le pide el diagrama a OpenAI con salidas estructuradas. Le pido al modelo una forma, no un texto, y así la respuesta siempre llega como el editor la espera.",
+          },
+        },
+        {
+          type: "p",
+          text: {
+            en: "The AI tutor works from the same flowcharts. In the platform, it takes the student through one step at a time. It marks each answer correct, partly correct or incorrect and says what was missing. I chained its prompts in small modules.",
+            es: "El tutor de IA trabaja con esos mismos diagramas. En la plataforma, lleva al estudiante paso a paso. Marca cada respuesta como correcta, parcialmente correcta o incorrecta y dice qué faltó. Encadené sus prompts en módulos pequeños.",
+          },
+        },
+      ],
+    },
+    {
+      heading: {
+        en: "The flowchart is the contract",
+        es: "El diagrama es el contrato",
+      },
+      blocks: [
+        {
+          type: "p",
+          text: {
+            en: "I agreed on the data before the screens. The flowchart is a directed acyclic graph in JSON, and I wrote its specification down. The builder produces it; the training platform and the bots read it. With it in writing, each piece could be built against the same thing. The bots run on FastAPI and handle study content for exams such as the MCAT and the USMLE.",
+            es: "Acordé los datos antes que las pantallas. El diagrama es un grafo dirigido acíclico en JSON, y dejé su especificación por escrito. El constructor lo produce; la plataforma de entrenamiento y los bots lo leen. Con eso escrito, cada pieza se pudo construir contra lo mismo. Los bots corren sobre FastAPI y manejan contenido de estudio para exámenes como el MCAT y el USMLE.",
           },
         },
         {
@@ -221,26 +226,6 @@ export const lessonGraph: Writeup = {
           caption: {
             en: "How the pieces connect.",
             es: "Cómo se conectan las piezas.",
-          },
-        },
-      ],
-    },
-    {
-      heading: { en: "What I learned", es: "Lo que aprendí" },
-      blocks: [
-        {
-          type: "list",
-          items: {
-            en: [
-              "**Agree on the data before the screens.** With the flowchart specified in writing, the editor, the platform and the bots were built against the same thing.",
-              "**Ask the model for a shape, not for prose.** With structured outputs, a generated flowchart opens in the editor just like one made by hand.",
-              "**Don't choose the layout for the author.** Swappable layouts cost less than one that suits every graph.",
-            ],
-            es: [
-              "**Acordar los datos antes que las pantallas.** Con el diagrama especificado por escrito, el editor, la plataforma y los bots se pudieron construir cada uno contra lo mismo.",
-              "**Pedirle al modelo una forma, no un texto.** Con salidas estructuradas, un diagrama generado se abre en el editor igual que uno hecho a mano.",
-              "**No elegir la distribución por el autor.** Distribuciones intercambiables costaron menos que una que sirva a todos los grafos.",
-            ],
           },
         },
       ],

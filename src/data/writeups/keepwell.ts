@@ -33,32 +33,35 @@ export const keepwell: Writeup = {
   updated: "2026-12",
   chapters: [
     {
-      heading: { en: "The problem", es: "El problema" },
+      heading: {
+        en: "Two currencies, one ledger",
+        es: "Dos monedas, un libro",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "Keepwell is the ledger I built for my own money, which I keep in two currencies. I gave it strict rules: every amount is an exact decimal with its ISO 4217 code, and it never adds up amounts in different currencies.",
-            es: "Keepwell es el libro de cuentas que hice para mi propio dinero, que tengo en dos monedas. Le puse reglas estrictas: cada monto es un decimal exacto con su código ISO 4217, y nunca suma montos de monedas distintas.",
+            en: "I keep my money in two currencies, so I built the ledger I wanted for it. The rules are strict: every amount is an exact decimal with its ISO 4217 code, and Keepwell never adds up amounts in different currencies.",
+            es: "Tengo mi dinero en dos monedas, así que hice el libro de cuentas que quería para él. Las reglas son estrictas: cada monto es un decimal exacto con su código ISO 4217, y Keepwell nunca suma montos de monedas distintas.",
           },
         },
         {
           type: "p",
           text: {
-            en: "I wanted the data to live on the device, work offline and still match when the same person opens the iPhone app and the web app.",
-            es: "Quería que los datos vivieran en el dispositivo, funcionaran sin conexión y aun así coincidieran cuando la misma persona abre la app de iPhone y la web.",
+            en: "I also wanted the data to live on the device and work offline, and still match when the same person opens the iPhone app and the web app.",
+            es: "También quería que los datos vivieran en el dispositivo y funcionaran sin conexión, y que aun así coincidieran cuando la misma persona abre la app de iPhone y la web.",
           },
         },
       ],
     },
     {
-      heading: { en: "What I built", es: "Lo que construí" },
+      heading: { en: "Three repositories", es: "Tres repositorios" },
       blocks: [
         {
           type: "p",
           text: {
-            en: "It's three public repositories. **keepwell-ios** is the iPhone app, in Swift and SwiftUI, with SwiftData on the device and widgets. **keepwell-web** is the same app for the browser, installable as a PWA, with its data in IndexedDB. **keepwell-api** syncs the two.",
-            es: "Son tres repositorios públicos. **keepwell-ios** es la app de iPhone, en Swift y SwiftUI, con SwiftData en el dispositivo y widgets. **keepwell-web** es la misma app para el navegador, instalable como PWA, con sus datos en IndexedDB. **keepwell-api** sincroniza las dos.",
+            en: "It ended up as three public repos. **keepwell-ios** is the iPhone app, in Swift and SwiftUI, with SwiftData on the device and widgets. **keepwell-web** is the same app for the browser, installable as a PWA, with its data in IndexedDB. **keepwell-api** is what syncs the two.",
+            es: "Terminó siendo tres repositorios públicos. **keepwell-ios** es la app de iPhone, en Swift y SwiftUI, con SwiftData en el dispositivo y widgets. **keepwell-web** es la misma app para el navegador, instalable como PWA, con sus datos en IndexedDB. **keepwell-api** es lo que sincroniza las dos.",
           },
         },
         { type: "custom", component: "RepoLinks" },
@@ -77,8 +80,20 @@ export const keepwell: Writeup = {
         {
           type: "p",
           text: {
-            en: "Without an account, everything stays on the device. An optional, invite-only account turns sync on. The same API also runs an MCP server, so Claude can work over the ledger, with the permission the person grants.",
-            es: "Sin cuenta, todo se queda en el dispositivo. Una cuenta opcional, solo por invitación, activa la sincronización. La misma API también corre un servidor MCP, para que Claude trabaje sobre el libro con el permiso que la persona dé.",
+            en: "You don't need an account to use it, and without one everything stays on the device. Sync is switched on by an optional account, which is invite-only.",
+            es: "No necesitas una cuenta para usarla, y sin ella todo se queda en el dispositivo. La sincronización se activa con una cuenta opcional, que es solo por invitación.",
+          },
+        },
+      ],
+    },
+    {
+      heading: { en: "Letting Claude in", es: "Dejar entrar a Claude" },
+      blocks: [
+        {
+          type: "p",
+          text: {
+            en: "The same API also runs an MCP server, so Claude can work over the ledger, with the permission the person grants.",
+            es: "La misma API también corre un servidor MCP, para que Claude trabaje sobre el libro con el permiso que la persona dé.",
           },
         },
         {
@@ -92,77 +107,52 @@ export const keepwell: Writeup = {
       ],
     },
     {
-      heading: { en: "The hard part", es: "Lo difícil" },
+      heading: {
+        en: "Making two copies agree",
+        es: "Que dos copias coincidan",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "Both apps keep the whole ledger, and getting them to converge without losing a payment showed me gaps in my own domain:",
-            es: "Las dos apps guardan el libro completo, y lograr que converjan sin perder un pago me mostró huecos en mi propio dominio:",
-          },
-        },
-        {
-          type: "list",
-          items: {
-            en: [
-              "**A loan's payments lived in an array on the loan.** A payment made on the other device could be overwritten, so I made each payment its own row.",
-              "**Recurring payments got random ids.** Two offline devices would create the same rent twice. Now the id comes from the rule and the occurrence, so it's the same row everywhere.",
-              "**A deletion is final.** A later save can't bring a deleted row back.",
-              "**A clock that runs ahead can't win.** The server bounds each change's time by its own clock.",
-            ],
-            es: [
-              "**Los pagos de un préstamo vivían en una lista dentro del préstamo.** Un pago hecho en el otro dispositivo podía sobrescribirse, así que hice de cada pago su propia fila.",
-              "**Los pagos recurrentes tenían ids al azar.** Dos dispositivos sin conexión creaban el mismo alquiler dos veces. Ahora el id sale de la regla y de la ocurrencia, así que es la misma fila en todos lados.",
-              "**Un borrado es definitivo.** Un guardado posterior no puede revivir una fila borrada.",
-              "**Un reloj adelantado no gana.** El servidor acota la hora de cada cambio con su propio reloj.",
-            ],
-          },
-        },
-      ],
-    },
-    {
-      heading: { en: "Architecture", es: "Arquitectura" },
-      blocks: [
-        {
-          type: "list",
-          items: {
-            en: [
-              "**iPhone:** Clean Architecture by feature. Each feature is three Swift packages (Domain, Data, Presentation), so the compiler enforces the boundaries.",
-              "**Web:** the iPhone domain ported to TypeScript, over IndexedDB with a sync outbox.",
-              "**API:** Hono on a single AWS Lambda, Drizzle over Aurora DSQL, Terraform for the infrastructure. A lint rule fails a forbidden import between layers.",
-            ],
-            es: [
-              "**iPhone:** Clean Architecture por funcionalidad. Cada una son tres paquetes de Swift (Domain, Data, Presentation), así que el compilador hace cumplir las fronteras.",
-              "**Web:** el dominio del iPhone portado a TypeScript, sobre IndexedDB con una cola de envío para la sincronización.",
-              "**API:** Hono en una sola AWS Lambda, Drizzle sobre Aurora DSQL, Terraform para la infraestructura. Una regla de lint rompe la compilación ante un import prohibido entre capas.",
-            ],
+            en: "Both apps keep the whole ledger, so the real work was getting them to converge without losing a payment. Doing it showed me gaps in my own domain.",
+            es: "Las dos apps guardan el libro completo, así que el trabajo de verdad fue lograr que converjan sin perder un pago. Al hacerlo vi huecos en mi propio dominio.",
           },
         },
         {
           type: "p",
           text: {
-            en: "The domain exists three times, and I never edit the API's copy of the web one. Shared test fixtures run in all three suites, so a copy that drifts fails a test.",
-            es: "El dominio existe tres veces, y nunca edito la copia que tiene la API del de la web. Los mismos datos de prueba corren en las tres suites, así que una copia que se desvía rompe una prueba.",
+            en: "A loan's payments lived in an array on the loan, so a payment made on the other device could be overwritten. I made each payment its own row. Recurring payments had random ids, which meant two offline devices would each create the same rent. Now the id comes from the rule and the occurrence, so it's the same row everywhere. The rule I took from that: the same event has to be the same row.",
+            es: "Los pagos de un préstamo vivían en una lista dentro del préstamo, así que un pago hecho en el otro dispositivo podía sobrescribirse. Hice de cada pago su propia fila. Los pagos recurrentes tenían ids al azar, y por eso dos dispositivos sin conexión creaban cada uno el mismo alquiler. Ahora el id sale de la regla y de la ocurrencia, así que es la misma fila en todos lados. De ahí saqué la regla: el mismo evento tiene que ser la misma fila.",
+          },
+        },
+        {
+          type: "p",
+          text: {
+            en: "Two more rules close the gaps. A deletion is final, so a later save can't bring a deleted row back. And a clock that runs ahead can't win, because the server bounds each change's time by its own clock.",
+            es: "Otras dos reglas cierran los huecos. Un borrado es definitivo, así que un guardado posterior no puede revivir una fila borrada. Y un reloj adelantado no gana, porque el servidor acota la hora de cada cambio con su propio reloj.",
           },
         },
       ],
     },
     {
-      heading: { en: "What I learned", es: "Lo que aprendí" },
+      heading: {
+        en: "One domain, three copies",
+        es: "Un dominio, tres copias",
+      },
       blocks: [
         {
-          type: "list",
-          items: {
-            en: [
-              "**Put the rule where a tool enforces it.** Package boundaries and a lint rule hold the layers; my memory does not.",
-              "**The same event must be the same row.** Ids derived from the rule and the occurrence let two offline devices agree.",
-              "**Test copies against each other.** Shared fixtures turn a silent drift into a failing test.",
-            ],
-            es: [
-              "**Pon la regla donde una herramienta la haga cumplir.** Las fronteras de los paquetes y una regla de lint sostienen las capas; mi memoria no.",
-              "**El mismo evento debe ser la misma fila.** Los ids derivados de la regla y la ocurrencia dejan que dos dispositivos sin conexión coincidan.",
-              "**Prueba las copias entre sí.** Los datos de prueba compartidos convierten una desviación silenciosa en una prueba que falla.",
-            ],
+          type: "p",
+          text: {
+            en: "The iPhone app uses Clean Architecture by feature. Each feature is three Swift packages (Domain, Data, Presentation), so the compiler enforces the boundaries. The web app is the iPhone domain ported to TypeScript, over IndexedDB with a sync outbox. The API is Hono on a single AWS Lambda, with Drizzle over Aurora DSQL and Terraform for the infrastructure, and a lint rule fails a forbidden import between layers.",
+            es: "La app de iPhone usa Clean Architecture por funcionalidad. Cada una son tres paquetes de Swift (Domain, Data, Presentation), así que el compilador hace cumplir las fronteras. La app web es el dominio del iPhone portado a TypeScript, sobre IndexedDB con una cola de envío para la sincronización. La API es Hono en una sola AWS Lambda, con Drizzle sobre Aurora DSQL y Terraform para la infraestructura, y una regla de lint rompe la compilación ante un import prohibido entre capas.",
+          },
+        },
+        {
+          type: "p",
+          text: {
+            en: "That means the domain exists three times, and I never edit the API's copy of the web one. Shared test fixtures run in all three suites, so a copy that drifts fails a test. I'd rather put a rule where a tool enforces it than trust my memory.",
+            es: "Eso significa que el dominio existe tres veces, y nunca edito la copia que tiene la API del de la web. Los mismos datos de prueba corren en las tres suites, así que una copia que se desvía rompe una prueba. Prefiero poner una regla donde una herramienta la haga cumplir que fiarme de mi memoria.",
           },
         },
       ],

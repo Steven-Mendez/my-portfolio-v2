@@ -73,8 +73,8 @@ export const projects: readonly Project[] = [
     title: "Bidali",
     year: "2026",
     summary: {
-      en: "Home deliveries for Nicaragua: businesses publish orders, couriers deliver them and customers follow on a map.",
-      es: "Entregas a domicilio para Nicaragua: los negocios publican pedidos, los repartidores los entregan y el cliente los sigue en un mapa.",
+      en: "A home delivery app for Nicaragua that I built at WERN: businesses publish orders, couriers deliver them and customers follow on a map.",
+      es: "Una app de entregas a domicilio para Nicaragua que hice en WERN: los negocios publican pedidos, los repartidores los entregan y el cliente los sigue en un mapa.",
     },
     built: {
       en: [
@@ -110,8 +110,8 @@ export const projects: readonly Project[] = [
     title: { en: "Dupely Backend", es: "Backend de Dupely" },
     year: "2026",
     summary: {
-      en: "The backend of a shopping assistant that finds the same product for less.",
-      es: "El backend de un asistente de compras que encuentra el mismo producto a menor precio.",
+      en: "I worked on the backend of a shopping assistant that finds the same product for less.",
+      es: "Trabajé en el backend de un asistente de compras que encuentra el mismo producto a menor precio.",
     },
     built: {
       en: [
@@ -140,18 +140,18 @@ export const projects: readonly Project[] = [
     title: "Interview Agent",
     year: "2026",
     summary: {
-      en: "Practise job interviews by voice, with feedback on every answer.",
-      es: "Practica entrevistas de trabajo por voz, con comentarios sobre cada respuesta.",
+      en: "I built it to practise job interviews by voice and get feedback on every answer.",
+      es: "Lo hice para practicar entrevistas de trabajo por voz y recibir comentarios sobre cada respuesta.",
     },
     built: {
       en: [
         "Three AI agents share the work: one plans, one interviews you by voice and one grades.",
-        "React web app and FastAPI API, with the data in PostgreSQL.",
+        "A React web app and a FastAPI API, with the data in PostgreSQL.",
         "An unfinished interview still gets feedback per topic, but no overall score.",
       ],
       es: [
         "Tres agentes de IA se reparten el trabajo: uno planifica, otro te entrevista por voz y otro califica.",
-        "App web en React y API en FastAPI, con los datos en PostgreSQL.",
+        "Una app web en React y una API en FastAPI, con los datos en PostgreSQL.",
         "Una entrevista incompleta igual recibe comentarios por tema, pero sin nota global.",
       ],
     },
@@ -196,19 +196,19 @@ export const projects: readonly Project[] = [
     title: { en: "Benchmark Studio", es: "Estudio de Benchmarks" },
     year: "2026",
     summary: {
-      en: "A web app to test AI agents on real desktops on AWS and to write new tests by describing them.",
-      es: "Una app web para probar agentes de IA en escritorios reales en AWS y escribir pruebas nuevas con solo describirlas.",
+      en: "A web app I built to test AI agents on real desktops on AWS, and to write new tests just by describing them.",
+      es: "Una app web que hice para probar agentes de IA en escritorios reales en AWS y escribir pruebas nuevas con solo describirlas.",
     },
     built: {
       en: [
         "A new task needs no programmer: the author uploads the files, a model writes the task and a real agent attempts it on a fresh desktop before it is published.",
         "The code a model writes runs isolated, and every job has a budget for its model calls.",
-        "React web app and FastAPI API on AWS, declared in Terraform and deployed from GitHub Actions.",
+        "A React web app and a FastAPI API on AWS, all declared in Terraform and deployed from GitHub Actions.",
       ],
       es: [
         "Una tarea nueva no necesita programador: el autor sube los archivos, un modelo escribe la tarea y un agente real la intenta en un escritorio nuevo antes de publicarse.",
         "El código que escribe un modelo corre aislado, y cada trabajo tiene un presupuesto para sus llamadas al modelo.",
-        "App web en React y API en FastAPI sobre AWS, declarado en Terraform y desplegado desde GitHub Actions.",
+        "Una app web en React y una API en FastAPI sobre AWS, todo declarado en Terraform y desplegado desde GitHub Actions.",
       ],
     },
     stack: [
@@ -230,19 +230,19 @@ export const projects: readonly Project[] = [
     title: "Portfolio",
     year: "2026",
     summary: {
-      en: "This site: a bilingual portfolio designed like an album booklet.",
-      es: "Este sitio: un portfolio bilingüe diseñado como el libreto de un disco.",
+      en: "This site. I designed my portfolio like an album booklet, in two languages.",
+      es: "Este sitio. Diseñé mi portfolio como el libreto de un disco, en dos idiomas.",
     },
     built: {
       en: [
         "I built it with Astro, in English and Spanish.",
-        "Every section uses the same type sizes and spacing.",
-        "GSAP animations that switch off without JavaScript or with reduced motion.",
+        "I use the same type sizes and spacing in every section.",
+        "The GSAP animations switch off without JavaScript or with reduced motion.",
       ],
       es: [
         "Lo hice con Astro, en inglés y español.",
-        "Todas las secciones usan los mismos tamaños de letra y espacios.",
-        "Animaciones con GSAP que se apagan sin JavaScript o con movimiento reducido.",
+        "Uso los mismos tamaños de letra y espacios en todas las secciones.",
+        "Las animaciones con GSAP se apagan sin JavaScript o con movimiento reducido.",
       ],
     },
     stack: ["Astro", "TypeScript", "Tailwind CSS", "GSAP"],
@@ -289,17 +289,17 @@ export const projects: readonly Project[] = [
     title: { en: "Lesson Graph", es: "Grafo de Lecciones" },
     year: "2025",
     summary: {
-      en: "An editor where study flowcharts are drawn by hand or generated with AI.",
-      es: "Un editor donde los diagramas de estudio se dibujan a mano o se generan con IA.",
+      en: "An editor I built where study flowcharts are drawn by hand or generated with AI.",
+      es: "Un editor que hice donde los diagramas de estudio se dibujan a mano o se generan con IA.",
     },
     built: {
       en: [
-        "Editor in React and React Flow, with three layouts the author can switch between.",
+        "The editor is in React and React Flow, with three layouts the author can switch between.",
         "A FastAPI service generates a flowchart from a prompt or attached files, always in the shape the editor expects.",
         "The same flowcharts feed an AI tutor, whose backend I worked on, and study bots on Telegram.",
       ],
       es: [
-        "Editor en React y React Flow, con tres distribuciones entre las que el autor puede cambiar.",
+        "El editor está hecho en React y React Flow, con tres distribuciones entre las que el autor puede cambiar.",
         "Un servicio en FastAPI genera un diagrama desde una instrucción o archivos adjuntos, siempre con la forma que el editor espera.",
         "Los mismos diagramas alimentan un tutor de IA, en cuyo backend trabajé, y bots de estudio en Telegram.",
       ],

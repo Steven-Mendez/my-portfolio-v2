@@ -34,32 +34,35 @@ export const dupely: Writeup = {
   mood: { opening: "ink" },
   chapters: [
     {
-      heading: { en: "The problem", es: "El problema" },
+      heading: {
+        en: "Same product, lower price",
+        es: "Mismo producto, menor precio",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "The same product is often sold under several names at very different prices, and a shopper only sees the listing they landed on. Dupely finds the other listings of the same item and gives each one a score, the DupeScore, to tell a real match from a lookalike.",
-            es: "El mismo producto muchas veces se vende con varios nombres a precios muy distintos, y quien compra solo ve la publicación a la que llegó. Dupely encuentra las otras publicaciones del mismo artículo y le da a cada una un puntaje, el DupeScore, para distinguir una coincidencia real de un parecido.",
+            en: "Dupely starts from something most of us have run into: the same product is often sold under several names at very different prices, and you only see the listing you landed on. Dupely finds the other listings of the same item and gives each one a score, the DupeScore, so you can tell a real match from a lookalike.",
+            es: "Dupely parte de algo con lo que casi todos nos hemos topado: el mismo producto muchas veces se vende con varios nombres a precios muy distintos, y tú solo ves la publicación a la que llegaste. Dupely encuentra las otras publicaciones del mismo artículo y le da a cada una un puntaje, el DupeScore, para que distingas una coincidencia real de un parecido.",
           },
         },
       ],
     },
     {
-      heading: { en: "What I built", es: "Lo que construí" },
+      heading: { en: "Where I came in", es: "Dónde entré yo" },
       blocks: [
         {
           type: "p",
           text: {
-            en: "Dupely is a browser extension and a mobile app with a backend behind them. It belongs to its owners, as do its name, its logo and the screens here, which are crops of its public App Store listing. I worked on the backend as a contractor in a team of five and own no part of it. Its code is private.",
-            es: "Dupely es una extensión de navegador y una app móvil con un backend detrás. Pertenece a sus dueños, igual que su nombre, su logo y las pantallas de aquí, que son recortes de su ficha pública en la App Store. Trabajé en el backend como contratista en un equipo de cinco y no soy dueño de ninguna parte. Su código es privado.",
+            en: "Dupely is a browser extension and a mobile app with a backend behind them. It belongs to its owners, and so do its name, its logo and the screens on this page, which are crops of its public App Store listing. I was a contractor in a team of five, working on the backend, and I own no part of it. The code is private.",
+            es: "Dupely es una extensión de navegador y una app móvil con un backend detrás. Es de sus dueños, igual que su nombre, su logo y las pantallas de esta página, que son recortes de su ficha pública en la App Store. Yo era contratista en un equipo de cinco, en el backend, y no soy dueño de ninguna parte. El código es privado.",
           },
         },
         {
           type: "p",
           text: {
-            en: "The scoring was already there, designed by others. My job was what it depends on: the product data, the routes the apps call, the database and the cache. Four months, 105 commits, the second most on the team.",
-            es: "El puntaje ya existía, diseñado por otros. Mi trabajo fue aquello de lo que depende: los datos de producto, las rutas que llaman las apps, la base de datos y la caché. Cuatro meses, 105 commits, la segunda cifra más alta del equipo.",
+            en: "The scoring was already there, designed by others. What I took was everything it depends on: the product data, the routes the apps call, the database and the cache. It was four months and 105 commits, the second most on the team.",
+            es: "El puntaje ya existía, diseñado por otros. Yo me quedé con todo aquello de lo que depende: los datos de producto, las rutas que llaman las apps, la base de datos y la caché. Fueron cuatro meses y 105 commits, la segunda cifra más alta del equipo.",
           },
         },
         {
@@ -97,13 +100,16 @@ export const dupely: Writeup = {
       ],
     },
     {
-      heading: { en: "The hard part", es: "Lo difícil" },
+      heading: {
+        en: "Every source can go down",
+        es: "Toda fuente se puede caer",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "**Any source can go down.** Each marketplace is read through more than one source, official APIs first and scraping providers after. When one fails, the next takes over and the rest of the backend never knows which answered.",
-            es: "**Cualquier fuente se puede caer.** Cada marketplace se lee por más de una fuente, primero las APIs oficiales y después los proveedores de scraping. Cuando una falla, sigue la siguiente y el resto del backend nunca sabe cuál respondió.",
+            en: "Each marketplace is read through more than one source: official APIs first, scraping providers after. When one fails, the next takes over, and the rest of the backend never finds out which one answered.",
+            es: "Cada marketplace se lee por más de una fuente: primero las APIs oficiales y después los proveedores de scraping. Cuando una falla, sigue la siguiente, y el resto del backend nunca se entera de cuál respondió.",
           },
         },
         {
@@ -127,27 +133,42 @@ export const dupely: Writeup = {
         {
           type: "p",
           text: {
-            en: "**Twelve seconds is too long to wait in silence.** A full evaluation takes 12 to 15 seconds, so matches are sent in batches over Socket.IO as they are found, with a progress figure that rises.",
-            es: "**Doce segundos es mucho para esperar en silencio.** Una evaluación completa tarda de 12 a 15 segundos, así que las coincidencias se envían por lotes por Socket.IO a medida que aparecen, con una cifra de avance que sube.",
-          },
-        },
-        {
-          type: "p",
-          text: {
-            en: "**Many servers, one conversation.** The backend keeps no state in memory, so it runs on many servers. I fixed live events that arrived twice and added a Redis-backed manager so events reach a user on whichever server they are connected to.",
-            es: "**Muchos servidores, una conversación.** El backend no guarda estado en memoria, así corre en muchos servidores. Corregí eventos en vivo que llegaban dos veces y agregué un manager respaldado en Redis para que los eventos lleguen a la persona en el servidor al que esté conectada.",
+            en: "With a fallback at each level, a broken scraper became a line in a log instead of an outage. That's the habit I'd carry to any project that depends on someone else's data.",
+            es: "Con un respaldo en cada nivel, un scraper roto pasó a ser una línea en un registro y no una caída. Es el hábito que me llevaría a cualquier proyecto que dependa de datos de otros.",
           },
         },
       ],
     },
     {
-      heading: { en: "Architecture", es: "Arquitectura" },
+      heading: {
+        en: "Showing matches as they arrive",
+        es: "Coincidencias a medida que llegan",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "One API serves both apps: quick questions go over HTTP, live results over Socket.IO. Products are stored with a lifetime that depends on their category, and Redis locks stop two servers from repeating the same expensive lookup.",
-            es: "Una sola API atiende a las dos apps: las preguntas rápidas van por HTTP, los resultados en vivo por Socket.IO. Los productos se guardan con una vigencia según su categoría, y los locks en Redis evitan que dos servidores repitan la misma consulta cara.",
+            en: "A full evaluation takes 12 to 15 seconds, and that's too long to wait in silence. So matches are sent in batches over Socket.IO as they're found, with a progress figure that rises. They're easier to wait for that way than a blank screen.",
+            es: "Una evaluación completa tarda de 12 a 15 segundos, y eso es mucho para esperar en silencio. Por eso las coincidencias se envían por lotes por Socket.IO a medida que aparecen, con una cifra de avance que sube. Así se esperan mejor que una pantalla en blanco.",
+          },
+        },
+        {
+          type: "p",
+          text: {
+            en: "The backend keeps no state in memory, so it runs on many servers, and that made the live part trickier. I fixed live events that arrived twice, and I added a Redis-backed manager so events reach a user on whichever server they're connected to.",
+            es: "El backend no guarda estado en memoria, así que corre en muchos servidores, y eso complicó la parte en vivo. Corregí eventos que llegaban dos veces y agregué un manager respaldado en Redis para que los eventos lleguen a la persona en el servidor al que esté conectada.",
+          },
+        },
+      ],
+    },
+    {
+      heading: { en: "One API for both apps", es: "Una API para las dos apps" },
+      blocks: [
+        {
+          type: "p",
+          text: {
+            en: "One API serves both apps: quick questions go over HTTP, live results over Socket.IO. Products are stored with a lifetime that depends on their category, and Redis locks stop two servers from repeating the same expensive lookup. I'd say cache first whatever costs money.",
+            es: "Una sola API atiende a las dos apps: las preguntas rápidas van por HTTP y los resultados en vivo por Socket.IO. Los productos se guardan con una vigencia según su categoría, y los locks en Redis evitan que dos servidores repitan la misma consulta cara. Yo guardaría primero en caché lo que cuesta dinero.",
           },
         },
         {
@@ -162,26 +183,6 @@ export const dupely: Writeup = {
           caption: {
             en: "How the pieces connect.",
             es: "Cómo se conectan las piezas.",
-          },
-        },
-      ],
-    },
-    {
-      heading: { en: "What I learned", es: "Lo que aprendí" },
-      blocks: [
-        {
-          type: "list",
-          items: {
-            en: [
-              "**Assume every source will fail.** With a fallback at each level, a broken scraper became a line in a log, not an outage.",
-              "**Cache first what costs money.**",
-              "**A slow answer should show its progress.** Matches that arrive as found are easier to wait for than a blank screen.",
-            ],
-            es: [
-              "**Dar por hecho que toda fuente va a fallar.** Con un respaldo en cada nivel, un scraper roto pasó a ser una línea en un registro y no una caída.",
-              "**Guardar primero lo que cuesta dinero.**",
-              "**Una respuesta lenta debe mostrar su avance.** Las coincidencias que llegan a medida que aparecen se esperan mejor que una pantalla en blanco.",
-            ],
           },
         },
       ],
