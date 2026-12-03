@@ -51,13 +51,13 @@ const resume: Localized<Resume> = {
     href: "/steven-mendez-cv-en.pdf",
     hreflang: "en",
     fileName: "Steven-Mendez-CV-EN.pdf",
-    updated: "2026-10",
+    updated: "2026-12",
   },
   es: {
     href: "/steven-mendez-cv-es.pdf",
     hreflang: "es",
     fileName: "Steven-Mendez-CV-ES.pdf",
-    updated: "2026-10",
+    updated: "2026-12",
   },
 }
 
