@@ -74,8 +74,8 @@ export const lessonGraph: Writeup = {
     },
   },
   lead: {
-    en: "MILRD AI teaches medicine with flowcharts, and those were drawn outside the product. I built the editor where they are drawn, or generated with AI, inside their training platform; the same flowcharts reach students through Telegram bots.",
-    es: "MILRD AI enseña medicina con diagramas de flujo, y esos se dibujaban fuera del producto. Construí el editor donde se dibujan, o se generan con IA, dentro de su plataforma de entrenamiento; los mismos diagramas llegan a los estudiantes por bots de Telegram.",
+    en: "MILRD AI teaches medicine with flowcharts, which used to be drawn outside the product. I built the editor where you now draw them, or generate them with AI, inside their training platform. The same flowcharts reach students through Telegram bots.",
+    es: "MILRD AI enseña medicina con diagramas de flujo, que antes se dibujaban fuera del producto. Construí el editor donde ahora se dibujan, o se generan con IA, dentro de su plataforma de entrenamiento. Los mismos diagramas llegan a los estudiantes por bots de Telegram.",
   },
   pageTitle: {
     en: "Lesson Graph: React Flow Editor with AI Generation",
@@ -99,15 +99,15 @@ export const lessonGraph: Writeup = {
         {
           type: "p",
           text: {
-            en: "Here a medical topic is a chain of steps. Each one leads to the next, and a student learns it by walking the chain. Those flowcharts used to be made outside the product, and my job was to bring them inside.",
-            es: "Aquí un tema de medicina es una cadena de pasos. Cada uno lleva al siguiente, y el estudiante lo aprende recorriendo la cadena. Esos diagramas se hacían fuera del producto, y mi trabajo fue traerlos adentro.",
+            en: "At MILRD AI a medical topic is a chain of steps. Each one leads to the next, and a student learns it by walking the chain. Those flowcharts used to be made outside the product, and my job was to bring them inside.",
+            es: "En MILRD AI un tema de medicina es una cadena de pasos. Cada uno lleva al siguiente, y el estudiante lo aprende recorriendo la cadena. Esos diagramas se hacían fuera del producto, y mi trabajo fue traerlos adentro.",
           },
         },
         {
           type: "p",
           text: {
-            en: "Here is that walk on a made-up flowchart about tea. Use the buttons or the arrow keys.",
-            es: "Aquí está ese recorrido en un diagrama inventado sobre preparar té. Usa los botones o las flechas del teclado.",
+            en: "Here's that walk on a made-up flowchart about tea. Use the buttons or the arrow keys.",
+            es: "Este es ese recorrido en un diagrama inventado sobre preparar té. Usa los botones o las flechas del teclado.",
           },
         },
         {
@@ -139,12 +139,12 @@ export const lessonGraph: Writeup = {
           type: "list",
           items: {
             en: [
-              "**The builder.** Mine, from start to finish. Where a flowchart is drawn by hand or generated with AI.",
+              "**The builder.** Mine, from start to finish. It's where a flowchart is drawn by hand or generated with AI.",
               "**The virtual training platform.** The company's main product, built by a larger team. The builder lives inside it.",
               "**The Telegram bots.** They carry the same flowcharts and study content to the student's phone.",
             ],
             es: [
-              "**El constructor.** Mío, de principio a fin. Donde un diagrama se dibuja a mano o se genera con IA.",
+              "**El constructor.** Mío, de principio a fin. Es donde un diagrama se dibuja a mano o se genera con IA.",
               "**La plataforma de entrenamiento virtual.** El producto principal de la empresa, hecho por un equipo más grande. El constructor vive dentro de ella.",
               "**Los bots de Telegram.** Llevan los mismos diagramas y el contenido de estudio al teléfono del estudiante.",
             ],
@@ -153,7 +153,7 @@ export const lessonGraph: Writeup = {
         {
           type: "p",
           text: {
-            en: "What I built or wrote: the builder, the flowchart's JSON specification and the AI tutor's backend. The rest of the platform belongs to the team. The builder is a React app on React Flow, and each number in the drawing is something it does.",
+            en: "What I built or wrote: the builder, the flowchart's JSON specification and the AI tutor's backend. The rest of the platform is the team's. The builder is a React app on React Flow, and each number in the drawing is something it does.",
             es: "Lo que construí o escribí: el constructor, la especificación JSON del diagrama y el backend del tutor de IA. El resto de la plataforma es del equipo. El constructor es una app en React sobre React Flow, y cada número del dibujo es algo que hace.",
           },
         },
@@ -179,7 +179,7 @@ export const lessonGraph: Writeup = {
         {
           type: "p",
           text: {
-            en: "**No layout suits every graph.** So I did not pick one for the author. Dagre, a grid and one column per subgraph sit behind the same interface, and the author switches between them.",
+            en: "**No layout suits every graph.** So I didn't pick one for the author. Dagre, a grid and one column per subgraph sit behind the same interface, and the author switches between them.",
             es: "**Ninguna distribución le sirve a todos los grafos.** Así que no elegí una por el autor. Dagre, una cuadrícula y una columna por subgrafo están detrás de la misma interfaz, y el autor cambia entre ellas.",
           },
         },

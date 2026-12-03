@@ -48,8 +48,8 @@ export const vidlog: Writeup = {
         {
           type: "p",
           text: {
-            en: "And both have to be collected from the players' own computers: a large file, a connection that can drop and a game that must not be disturbed.",
-            es: "Y las dos hay que recogerlas desde las computadoras de los propios jugadores: un archivo grande, una conexión que se puede caer y una partida que no se debe estorbar.",
+            en: "And I have to collect both from the players' own computers: a large file, a connection that can drop and a game I can't disturb.",
+            es: "Y las dos las tengo que recoger desde las computadoras de los propios jugadores: un archivo grande, una conexión que se puede caer y una partida que no debo estorbar.",
           },
         },
       ],
@@ -107,8 +107,8 @@ export const vidlog: Writeup = {
         {
           type: "p",
           text: {
-            en: "**Uploads that survive.** A session is a large file, and a player may close the app or lose the connection halfway. So a finished recording goes into a queue saved on disk, and closing the app only pauses it. In the background the queue sends each session in order, retries when the connection drops and shows where each one stands.",
-            es: "**Subidas que sobreviven.** Una partida es un archivo grande, y el jugador puede cerrar la app o quedarse sin conexión a la mitad. Por eso una grabación terminada entra en una cola guardada en disco, y cerrar la app solo la pausa. En segundo plano la cola envía cada partida en orden, reintenta si se cae la conexión y muestra en qué va cada una.",
+            en: "**Uploads that survive.** A session is a large file, and a player may close the app or lose the connection halfway. So I put a finished recording into a queue saved on disk, and closing the app only pauses it. In the background the queue sends each session in order, retries when the connection drops and shows where each one stands.",
+            es: "**Subidas que sobreviven.** Una partida es un archivo grande, y el jugador puede cerrar la app o quedarse sin conexión a la mitad. Por eso pongo la grabación terminada en una cola guardada en disco, y cerrar la app solo la pausa. En segundo plano la cola envía cada partida en orden, reintenta si se cae la conexión y muestra en qué va cada una.",
           },
         },
         {

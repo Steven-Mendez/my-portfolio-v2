@@ -38,14 +38,14 @@ export const sushiMatsuri: Writeup = {
         {
           type: "p",
           text: {
-            en: "Sushi Matsuri 2026 is a landing page for a sushi festival that does not exist. The repository says so in its README. The site is in Japanese at the root and in Spanish under /es/.",
-            es: "Sushi Matsuri 2026 es la página de un festival de sushi que no existe. Lo dice el README del repositorio. El sitio está en japonés en la raíz y en español bajo /es/.",
+            en: "Sushi Matsuri 2026 is a landing page for a sushi festival that doesn't exist; the repository's README says so. The site is in Japanese at the root and in Spanish under /es/.",
+            es: "Sushi Matsuri 2026 es la página de un festival de sushi que no existe; lo dice el README del repositorio. El sitio está en japonés en la raíz y en español bajo /es/.",
           },
         },
         {
           type: "p",
           text: {
-            en: "It is my own project, made with **Daiara Flores**, a UX/UI designer. She did the design: the layout, the look and the mockups. I did the front end. My job was to turn her mockups into a real site without changing what she drew.",
+            en: "It's my own project, made with **Daiara Flores**, a UX/UI designer. She did the design: the layout, the look and the mockups. I did the front end. My job was to turn her mockups into a real site without changing what she drew.",
             es: "Es un proyecto propio, hecho con **Daiara Flores**, diseñadora UX/UI. Ella hizo el diseño: la composición, el aspecto y las maquetas. Yo hice el front end. Mi trabajo fue convertir sus maquetas en un sitio real sin cambiar lo que dibujó.",
           },
         },
@@ -57,8 +57,8 @@ export const sushiMatsuri: Writeup = {
         {
           type: "p",
           text: {
-            en: "A single long page: a hero, the festival's story, a menu, a gallery and a reservation section. A few pieces move:",
-            es: "Una sola página larga: una portada, la historia del festival, un menú, una galería y una sección de reservas. Algunas piezas se mueven:",
+            en: "It's a single long page: a hero, the festival's story, a menu, a gallery and a reservation section. A few pieces move:",
+            es: "Es una sola página larga: una portada, la historia del festival, un menú, una galería y una sección de reservas. Algunas piezas se mueven:",
           },
         },
         {
@@ -105,8 +105,8 @@ export const sushiMatsuri: Writeup = {
         {
           type: "p",
           text: {
-            en: "So the whole site is measured in one unit: **1u is 1px of the mockup**, and it scales with the screen. Every Tailwind number, like `w-10` or `mt-24`, means design pixels. A value read off the design file goes straight into the code.",
-            es: "Así que todo el sitio se mide con una sola unidad: **1u es 1px de la maqueta**, y escala con la pantalla. Cada número de Tailwind, como `w-10` o `mt-24`, son píxeles del diseño. Un valor leído del archivo de diseño pasa directo al código.",
+            en: "So I measure the whole site in one unit: **1u is 1px of the mockup**, and it scales with the screen. Every Tailwind number, like `w-10` or `mt-24`, means design pixels. A value read off the design file goes straight into the code.",
+            es: "Así que mido todo el sitio con una sola unidad: **1u es 1px de la maqueta**, y escala con la pantalla. Cada número de Tailwind, como `w-10` o `mt-24`, son píxeles del diseño. Un valor leído del archivo de diseño pasa directo al código.",
           },
         },
         {

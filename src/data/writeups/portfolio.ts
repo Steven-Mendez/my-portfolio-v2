@@ -44,8 +44,8 @@ export const portfolio: Writeup = {
         {
           type: "p",
           text: {
-            en: "The catch is that a reference only helps if it becomes clear rules. The site does not copy the album; it borrows a few colours and marks, and that is all.",
-            es: "El detalle es que una referencia solo sirve si se convierte en reglas claras. El sitio no copia el disco; toma prestados algunos colores y marcas, y nada más.",
+            en: "The catch is that a reference only helps once it turns into clear rules. The site doesn't copy the album; I borrowed a few colours and marks, and nothing else.",
+            es: "El detalle es que una referencia solo sirve si se convierte en reglas claras. El sitio no copia el disco: le tomé prestados algunos colores y marcas, y nada más.",
           },
         },
       ],
@@ -101,8 +101,8 @@ export const portfolio: Writeup = {
         {
           type: "p",
           text: {
-            en: "These are the rules, so every section can have its own layout and still look like the same site:",
-            es: "Estas son las reglas, para que cada sección tenga su propio diseño y aun así se vea como el mismo sitio:",
+            en: "These are the rules I set so every section can have its own layout and still look like the same site:",
+            es: "Estas son las reglas que puse para que cada sección tenga su propio diseño y aun así se vea como el mismo sitio:",
           },
         },
         {
@@ -110,13 +110,13 @@ export const portfolio: Writeup = {
           items: {
             en: [
               "**Two tones.** Dark and light, like a record sleeve and its booklet. Everything reads well on both.",
-              "**Red marks, it never writes.** Red is only used for lines and rhombuses, never for text.",
+              "**Red marks, it never writes.** I only use red for lines and rhombuses, never for text.",
               "**One type scale.** The same kind of title is always the same size.",
               "**Nothing moves forever.** Only the dots keep moving. Everything else moves once, when it appears.",
             ],
             es: [
               "**Dos tonos.** Oscuro y claro, como la funda de un disco y su libreto. Todo se lee bien en los dos.",
-              "**El rojo marca, nunca escribe.** El rojo solo se usa en líneas y rombos, nunca en texto.",
+              "**El rojo marca, nunca escribe.** El rojo solo lo uso en líneas y rombos, nunca en texto.",
               "**Una sola escala tipográfica.** El mismo tipo de título siempre mide lo mismo.",
               "**Nada se mueve para siempre.** Solo los puntos siguen en movimiento. Todo lo demás se mueve una vez, al aparecer.",
             ],
@@ -130,8 +130,8 @@ export const portfolio: Writeup = {
         {
           type: "p",
           text: {
-            en: "Colours, sizes and spacing are defined once, in the stylesheet, and reused everywhere. This page reads them from there, not copied by hand.",
-            es: "Colores, tamaños y espacios se definen una vez, en la hoja de estilos, y se reutilizan en todo el sitio. Esta página los lee de ahí, no copiados a mano.",
+            en: "I define colours, sizes and spacing once, in the stylesheet, and reuse them everywhere. This page reads them from there instead of having them copied by hand.",
+            es: "Defino los colores, tamaños y espacios una sola vez, en la hoja de estilos, y los reutilizo en todo el sitio. Esta página los lee de ahí en vez de tenerlos copiados a mano.",
           },
         },
         {
@@ -157,7 +157,7 @@ export const portfolio: Writeup = {
           items: {
             en: [
               "**A reference becomes useful as rules.**",
-              "**Define a value once.** Colours and sizes live in one place, so the page that documents them cannot drift from the site.",
+              "**Define a value once.** Colours and sizes live in one place, so the page that documents them can't drift from the site.",
               "**Keep the stack small.** Each tool removes work instead of adding it.",
             ],
             es: [

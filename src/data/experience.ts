@@ -42,8 +42,8 @@ export const experience: readonly ExperienceEntry[] = [
     terms: { en: "Contract · Remote", es: "Contrato · Remoto" },
     start: "2025-01",
     summary: {
-      en: "Development agency; client projects end to end, among them Dupely (below); now on WERN's internal products.",
-      es: "Agencia de desarrollo; proyectos de clientes de punta a punta, entre ellos Dupely (abajo); hoy en sus productos internos.",
+      en: "A development agency. I've done client projects end to end, Dupely among them (below), and now I work on WERN's internal products.",
+      es: "Agencia de desarrollo. He hecho proyectos de clientes de punta a punta, entre ellos Dupely (abajo), y hoy trabajo en los productos internos de WERN.",
     },
     bullets: {
       en: [
@@ -83,8 +83,8 @@ export const experience: readonly ExperienceEntry[] = [
     start: "2025-12",
     end: "2026-04",
     summary: {
-      en: "Shopping-assistant startup (browser extension and mobile app) that flags price inflation and better-value alternatives.",
-      es: "Startup de asistente de compras (extensión y app móvil) que detecta inflación de precios y mejores alternativas.",
+      en: "A startup with a shopping assistant (browser extension and mobile app) that flags inflated prices and better-value alternatives.",
+      es: "Una startup con un asistente de compras (extensión y app móvil) que detecta precios inflados y mejores alternativas.",
     },
     bullets: {
       en: [
@@ -114,8 +114,8 @@ export const experience: readonly ExperienceEntry[] = [
     start: "2025-03",
     end: "2025-12",
     summary: {
-      en: "US company that builds AI copilots for teaching. A direct contract, held alongside WERN with their authorization.",
-      es: "Empresa de EE. UU. que construye copilotos de IA para la enseñanza. Contrato directo, en paralelo a WERN y con su autorización.",
+      en: "A US company that builds AI copilots for teaching. I worked with them on a direct contract, alongside WERN and with their authorization.",
+      es: "Empresa de EE. UU. que construye copilotos de IA para la enseñanza. Trabajé con ellos con un contrato directo, en paralelo a WERN y con su autorización.",
     },
     bullets: {
       en: [
@@ -155,8 +155,8 @@ export const experience: readonly ExperienceEntry[] = [
     start: "2023-02",
     end: "2024-12",
     summary: {
-      en: "Responsible for the university's budget and fixed-asset systems; also built its warehouse and helpdesk systems.",
-      es: "Responsable de los sistemas de presupuesto y activo fijo; construí los de bodega y helpdesk.",
+      en: "I was responsible for the university's budget and fixed-asset systems, and I also built its warehouse and helpdesk systems.",
+      es: "Fui responsable de los sistemas de presupuesto y activo fijo de la universidad, y también construí los de bodega y helpdesk.",
     },
     bullets: {
       en: [

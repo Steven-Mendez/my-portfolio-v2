@@ -23,8 +23,8 @@ export const bidali: Writeup = {
   mood: { opening: "ink" },
   slug: "bidali",
   lead: {
-    en: "An app for home deliveries in Nicaragua, built as an internal product at WERN, the agency where I work. Businesses publish their orders, nearby couriers take and deliver them, and the customer follows the order from their phone.",
-    es: "Una app de entregas a domicilio para Nicaragua, hecha como producto interno de WERN, la agencia donde trabajo. Los negocios publican sus pedidos, los repartidores cercanos los toman y los entregan, y el cliente sigue su pedido desde el teléfono.",
+    en: "Bidali is an app for home deliveries in Nicaragua, an internal product I built at WERN, the agency where I work. Businesses publish their orders, nearby couriers take and deliver them, and the customer follows the order from their phone.",
+    es: "Bidali es una app de entregas a domicilio para Nicaragua, un producto interno que hice en WERN, la agencia donde trabajo. Los negocios publican sus pedidos, los repartidores cercanos los toman y los entregan, y el cliente sigue su pedido desde el teléfono.",
   },
   pageTitle: {
     en: "Bidali: Rust + SvelteKit Delivery App",
@@ -75,8 +75,8 @@ export const bidali: Writeup = {
         {
           type: "p",
           text: {
-            en: "Bidali brings the three together. I built it as a full-stack engineer at WERN, where it is an internal product. The code is under NDA, so this page shows the product and how it fits together, not what runs inside. The video at the top is an early build that shows the whole journey of three orders.",
-            es: "Bidali junta a los tres. Lo construí como ingeniero full stack en WERN, donde es un producto interno. El código está bajo NDA, así que esta página muestra el producto y cómo encaja, no lo que corre por dentro. El video de arriba es una versión temprana que muestra el recorrido completo de tres pedidos.",
+            en: "Bidali brings the three together. I built it as a full-stack engineer at WERN, where it's an internal product. The code is under NDA, so here I can show the product and how it fits together, but not what runs inside. The video at the top is an early build, and it shows the whole journey of three orders.",
+            es: "Bidali junta a los tres. Lo construí como ingeniero full stack en WERN, donde es un producto interno. El código está bajo NDA, así que aquí puedo mostrar el producto y cómo encaja, pero no lo que corre por dentro. El video de arriba es una versión temprana y muestra el recorrido completo de tres pedidos.",
           },
         },
         {
@@ -121,15 +121,15 @@ export const bidali: Writeup = {
         {
           type: "p",
           text: {
-            en: "**With signal.** The route comes from Mapbox and opens in Waze or Google Maps with one tap. Mapbox does not allow its routes to be saved, so I did not build a cache for them.",
+            en: "**With signal.** The route comes from Mapbox and opens in Waze or Google Maps with one tap. Mapbox does not allow its routes to be saved, so I didn't build a cache for them.",
             es: "**Con señal.** La ruta sale de Mapbox y se abre en Waze o Google Maps con un toque. Mapbox no permite guardar sus rutas, así que no construí un caché para ellas.",
           },
         },
         {
           type: "p",
           text: {
-            en: "**Why Rust and one shared app.** The API is a single Rust service split by business area, simple to deploy and to test. The front end is written once, with small native plugins only for location and notifications.",
-            es: "**Por qué Rust y una sola app.** La API es un solo servicio en Rust dividido por áreas del negocio, simple de desplegar y de probar. El front end se escribe una vez, con plugins nativos pequeños solo para la ubicación y las notificaciones.",
+            en: "**Why Rust and one shared app.** I made the API a single Rust service split by business area, which keeps it simple to deploy and to test. The front end is written once, with small native plugins only for location and notifications.",
+            es: "**Por qué Rust y una sola app.** Hice la API como un solo servicio en Rust, dividido por áreas del negocio, simple de desplegar y de probar. El front end se escribe una vez, con plugins nativos pequeños solo para la ubicación y las notificaciones.",
           },
         },
       ],

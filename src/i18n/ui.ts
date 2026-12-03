@@ -48,9 +48,9 @@ export const ui = {
     "about.body.1":
       "Hi, I'm Steven, an AI engineer in Managua, Nicaragua. Online I go by Steven Ampaiz. I started programming when I was {codingAge} and have been doing it professionally for {tenure}.",
     "about.body.2":
-      "An AI engineer builds products on top of models that already exist, through their APIs, instead of training them. I have worked on RAG with pgvector for an AI tutor, built Interview Agent with three agents that plan, interview and grade, and made a platform that runs models through computer-use tasks and scores the results.",
+      "An AI engineer builds products on top of models that already exist, through their APIs, instead of training them. I've worked on RAG with pgvector for an AI tutor, built Interview Agent with three agents that plan, interview and grade, and made a platform that runs models through computer-use tasks and scores the results.",
     "about.body.3":
-      "I come from full stack and backend work: Python APIs, React front ends, AWS. That is what lets me take a model from a test to a working product. At WERN, a development agency, I added LLM and RAG features to client products, and now I work on its own products.",
+      "I come from full stack and backend work: Python APIs, React front ends, AWS. That's what lets me take a model from a test to a working product. At WERN, a development agency, I added LLM and RAG features to client products, and now I work on its own products.",
     "about.body.4":
       "Spanish is my first language, I speak English at B2, and I'm learning Japanese.",
     "stack.title": "Stack",

@@ -51,8 +51,8 @@ export const benchmarkStudio: Writeup = {
         {
           type: "p",
           text: {
-            en: "I built the web platform, on a direct contract for MILRD AI. The benchmark itself did not change; I put it behind a web page, and it does two things:",
-            es: "Construí la plataforma web, con un contrato directo con MILRD AI. El benchmark en sí no cambió; lo puse detrás de una página web, y hace dos cosas:",
+            en: "I built the web platform for MILRD AI, on a direct contract. The benchmark itself didn't change: I put it behind a web page, and the page does two things:",
+            es: "Construí la plataforma web para MILRD AI, con un contrato directo. El benchmark en sí no cambió: lo puse detrás de una página web, y la página hace dos cosas:",
           },
         },
         {
@@ -91,7 +91,7 @@ export const benchmarkStudio: Writeup = {
         {
           type: "p",
           text: {
-            en: "**A task without a programmer.** I turned writing a task into a path a new task walks on its own: four stages, with a real agent trying it before it is published.",
+            en: "**A task without a programmer.** I turned writing a task into a path that a new task walks on its own: four stages, and a real agent tries it before it's published.",
             es: "**Una tarea sin programador.** Convertí escribir una tarea en un camino que una tarea nueva recorre sola: cuatro etapas, con un agente real que la intenta antes de publicarla.",
           },
         },
@@ -128,8 +128,8 @@ export const benchmarkStudio: Writeup = {
         {
           type: "p",
           text: {
-            en: "**Code nobody has read, and a loop that spends money.** The task a model writes has not been reviewed by any person yet, so it runs isolated from the rest of the system. And an agent in a loop can spend a lot without anyone noticing, so workers never call the model directly: a broker keeps each job inside its budget.",
-            es: "**Código que nadie ha leído, y un ciclo que gasta dinero.** La tarea que escribe un modelo no la ha revisado ninguna persona todavía, así que corre aislada del resto del sistema. Y un agente en un ciclo puede gastar mucho sin que nadie lo note, así que los workers nunca llaman al modelo directamente: un broker mantiene cada trabajo dentro de su presupuesto.",
+            en: "**Code nobody has read, and a loop that spends money.** No person has reviewed the task a model writes yet, so I run it isolated from the rest of the system. And an agent in a loop can spend a lot without anyone noticing, so workers never call the model directly: a broker keeps each job inside its budget.",
+            es: "**Código que nadie ha leído, y un ciclo que gasta dinero.** Ninguna persona ha revisado todavía la tarea que escribe un modelo, así que la corro aislada del resto del sistema. Y un agente en un ciclo puede gastar mucho sin que nadie lo note, así que los workers nunca llaman al modelo directamente: un broker mantiene cada trabajo dentro de su presupuesto.",
           },
         },
       ],
@@ -140,8 +140,8 @@ export const benchmarkStudio: Writeup = {
         {
           type: "p",
           text: {
-            en: "One API sits in the middle and everything slow or risky happens somewhere else. The web app only talks to the API, which keeps its state in a small database and hands out two kinds of work: validating a new task and running the benchmark. Everything on AWS is declared in Terraform.",
-            es: "Una API en el centro, y todo lo lento o riesgoso ocurre en otro lado. La app web solo habla con la API, que guarda su estado en una base de datos pequeña y reparte dos tipos de trabajo: validar una tarea nueva y correr el benchmark. Todo lo de AWS está declarado en Terraform.",
+            en: "I put one API in the middle, and everything slow or risky happens somewhere else. The web app only talks to the API, which keeps its state in a small database and hands out two kinds of work: validating a new task and running the benchmark. Everything on AWS is declared in Terraform.",
+            es: "Puse una API en el centro, y todo lo lento o riesgoso ocurre en otro lado. La app web solo habla con la API, que guarda su estado en una base de datos pequeña y reparte dos tipos de trabajo: validar una tarea nueva y correr el benchmark. Todo lo de AWS está declarado en Terraform.",
           },
         },
         {
@@ -169,7 +169,7 @@ export const benchmarkStudio: Writeup = {
             en: [
               "**Test the grader before trusting the score.** A benchmark number says nothing if the check behind it lets wrong answers through.",
               "**Treat generated code as a stranger's code.** It runs apart and on a budget until it has passed the checks.",
-              "**The interface decides who can use a tool.** The benchmark did not change. Putting it behind a web page is what opened it to the rest of the team.",
+              "**The interface decides who can use a tool.** The benchmark didn't change. Putting it behind a web page is what opened it to the rest of the team.",
             ],
             es: [
               "**Probar al evaluador antes de confiar en la nota.** El número de un benchmark no dice nada si el control que hay detrás deja pasar respuestas malas.",

@@ -38,18 +38,18 @@ export const projects: readonly Project[] = [
     title: "Keepwell",
     year: "2026",
     summary: {
-      en: "A personal finance ledger for two currencies, on iPhone and the web, with an MCP server so Claude can read it.",
-      es: "Un libro de cuentas personal para dos monedas, en iPhone y en la web, con un servidor MCP para que Claude pueda leerlo.",
+      en: "The finance ledger I built for my own money in two currencies, on iPhone and the web, with an MCP server so Claude can read it.",
+      es: "El libro de cuentas que hice para mi propio dinero en dos monedas, en iPhone y en la web, con un servidor MCP para que Claude pueda leerlo.",
     },
     built: {
       en: [
-        "A SwiftUI iPhone app with its data on the device, and a Next.js web app that works offline as a PWA.",
-        "A Hono API on AWS Lambda over Aurora DSQL that syncs both, without losing a payment or a deletion.",
+        "A SwiftUI iPhone app that keeps its data on the device, and a Next.js web app that works offline as a PWA.",
+        "A Hono API on AWS Lambda over Aurora DSQL that syncs the two without losing a payment or a deletion.",
         "An MCP server on the same API, behind OAuth, so an assistant can read the ledger with the person's permission.",
       ],
       es: [
-        "Una app de iPhone en SwiftUI con sus datos en el dispositivo y una app web en Next.js que funciona sin conexión como PWA.",
-        "Una API en Hono sobre AWS Lambda y Aurora DSQL que sincroniza ambas, sin perder un pago ni un borrado.",
+        "Una app de iPhone en SwiftUI que guarda sus datos en el dispositivo y una app web en Next.js que funciona sin conexión como PWA.",
+        "Una API en Hono sobre AWS Lambda y Aurora DSQL que sincroniza las dos sin perder un pago ni un borrado.",
         "Un servidor MCP en la misma API, detrás de OAuth, para que un asistente lea el libro con permiso de la persona.",
       ],
     },
@@ -78,14 +78,14 @@ export const projects: readonly Project[] = [
     },
     built: {
       en: [
-        "Rust and Axum API over PostgreSQL with PostGIS, designed to keep working when the courier loses signal.",
+        "A Rust and Axum API over PostgreSQL with PostGIS, built to keep working when the courier loses signal.",
         "One SvelteKit app for the web and, through Tauri, for iOS and Android.",
-        "Google Cloud declared in Terraform, with Firebase for sign-in, Mapbox for maps and Bunny for photos.",
+        "I declared Google Cloud in Terraform, with Firebase for sign-in, Mapbox for maps and Bunny for photos.",
       ],
       es: [
-        "API en Rust y Axum sobre PostgreSQL con PostGIS, pensada para seguir funcionando cuando el repartidor pierde la señal.",
+        "Una API en Rust y Axum sobre PostgreSQL con PostGIS, hecha para seguir funcionando cuando el repartidor pierde la señal.",
         "Una sola app en SvelteKit para la web y, a través de Tauri, para iOS y Android.",
-        "Google Cloud declarado en Terraform, con Firebase para el acceso, Mapbox para los mapas y Bunny para las fotos.",
+        "Declaré Google Cloud en Terraform, con Firebase para el acceso, Mapbox para los mapas y Bunny para las fotos.",
       ],
     },
     stack: [
@@ -167,19 +167,19 @@ export const projects: readonly Project[] = [
     title: "Sushi Matsuri 2026",
     year: "2026",
     summary: {
-      en: "The bilingual landing page of a fictional sushi festival, in Japanese and Spanish, designed by Daiara Flores.",
-      es: "La página de aterrizaje bilingüe de un festival de sushi ficticio, en japonés y español, diseñada por Daiara Flores.",
+      en: "The bilingual landing page for a fictional sushi festival, in Japanese and Spanish. Daiara Flores designed it and I built the front end.",
+      es: "La página de aterrizaje bilingüe de un festival de sushi ficticio, en japonés y español. Daiara Flores la diseñó y yo hice el front end.",
     },
     built: {
       en: [
-        "All the front end, built from Daiara Flores's UX/UI design: Astro and Tailwind CSS, fluid from a phone to a wide desktop.",
+        "I built all the front end from Daiara Flores's UX/UI design: Astro and Tailwind CSS, fluid from a phone to a wide desktop.",
         "A sushi train that moves by itself, slows when you hover and can be dragged, plus a gallery, a poster carousel and a simulated reservation form.",
-        "Deployed on Vercel, with fonts cut down to the characters the site uses.",
+        "I deployed it on Vercel and cut the fonts down to the characters the site uses.",
       ],
       es: [
-        "Todo el front end, construido a partir del diseño UX/UI de Daiara Flores: Astro y Tailwind CSS, fluido desde un teléfono hasta un escritorio ancho.",
+        "Hice todo el front end a partir del diseño UX/UI de Daiara Flores: Astro y Tailwind CSS, fluido desde un teléfono hasta un escritorio ancho.",
         "Un tren de sushi que avanza solo, se frena al pasar el cursor y se puede arrastrar, más una galería, un carrusel de afiches y un formulario de reserva simulado.",
-        "Desplegado en Vercel, con las fuentes recortadas a los caracteres que usa el sitio.",
+        "Lo desplegué en Vercel y recorté las fuentes a los caracteres que usa el sitio.",
       ],
     },
     stack: ["Astro", "TypeScript", "Tailwind CSS", "Vercel"],
@@ -235,12 +235,12 @@ export const projects: readonly Project[] = [
     },
     built: {
       en: [
-        "Built with Astro, in English and Spanish.",
+        "I built it with Astro, in English and Spanish.",
         "Every section uses the same type sizes and spacing.",
         "GSAP animations that switch off without JavaScript or with reduced motion.",
       ],
       es: [
-        "Hecho con Astro, en inglés y español.",
+        "Lo hice con Astro, en inglés y español.",
         "Todas las secciones usan los mismos tamaños de letra y espacios.",
         "Animaciones con GSAP que se apagan sin JavaScript o con movimiento reducido.",
       ],
@@ -260,7 +260,7 @@ export const projects: readonly Project[] = [
     },
     built: {
       en: [
-        "Desktop app in Electron and React for Windows, macOS and Linux that updates itself.",
+        "An Electron and React desktop app for Windows, macOS and Linux that updates itself.",
         "Uploads survive a closed app or a lost connection: each recording waits in a queue saved on disk.",
         "FastAPI API over PostgreSQL, with the video analysed later by a worker fed from a queue.",
       ],

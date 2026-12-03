@@ -130,8 +130,8 @@ export const interviewAgent: Writeup = {
         {
           type: "p",
           text: {
-            en: "Most of the time went into the parts a screenshot does not show.",
-            es: "La mayor parte del tiempo se fue en lo que no sale en una captura.",
+            en: "Most of my time went into the parts a screenshot doesn't show.",
+            es: "Casi todo mi tiempo se fue en lo que no se ve en una captura.",
           },
         },
         {
@@ -157,8 +157,8 @@ export const interviewAgent: Writeup = {
         {
           type: "p",
           text: {
-            en: "A React web app, a FastAPI API and a voice worker, around one PostgreSQL database. Three agents share the work, all on the same OpenAI model, but the interviewer thinks the least, because it has to answer fast:",
-            es: "Una app web en React, una API en FastAPI y un worker de voz, alrededor de una sola base de datos PostgreSQL. Tres agentes se reparten el trabajo, todos con el mismo modelo de OpenAI, pero el entrevistador es el que menos piensa, porque tiene que responder rápido:",
+            en: "It's a React web app, a FastAPI API and a voice worker, all around one PostgreSQL database. Three agents share the work, all on the same OpenAI model, but the interviewer thinks the least, because it has to answer fast:",
+            es: "Es una app web en React, una API en FastAPI y un worker de voz, todo alrededor de una sola base de datos PostgreSQL. Tres agentes se reparten el trabajo, todos con el mismo modelo de OpenAI, pero el entrevistador es el que menos piensa, porque tiene que responder rápido:",
           },
         },
         {
@@ -179,8 +179,8 @@ export const interviewAgent: Writeup = {
         {
           type: "p",
           text: {
-            en: "There is no vector database: a CV is short enough to give to each agent whole.",
-            es: "No hay base de datos vectorial. Un CV es lo bastante corto para dárselo entero a cada agente.",
+            en: "I didn't use a vector database: a CV is short enough to give to each agent whole.",
+            es: "No usé una base de datos vectorial. Un CV es lo bastante corto para dárselo entero a cada agente.",
           },
         },
       ],

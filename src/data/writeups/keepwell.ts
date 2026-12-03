@@ -38,15 +38,15 @@ export const keepwell: Writeup = {
         {
           type: "p",
           text: {
-            en: "Keepwell is my own personal finance ledger, for money kept in two currencies. Its rules are strict: an amount is an exact decimal with its ISO 4217 code, and amounts in different currencies are never added together.",
-            es: "Keepwell es mi propio libro de cuentas personal, para dinero guardado en dos monedas. Sus reglas son estrictas: un monto es un decimal exacto con su código ISO 4217, y los montos de monedas distintas nunca se suman.",
+            en: "Keepwell is the ledger I built for my own money, which I keep in two currencies. I gave it strict rules: every amount is an exact decimal with its ISO 4217 code, and it never adds up amounts in different currencies.",
+            es: "Keepwell es el libro de cuentas que hice para mi propio dinero, que tengo en dos monedas. Le puse reglas estrictas: cada monto es un decimal exacto con su código ISO 4217, y nunca suma montos de monedas distintas.",
           },
         },
         {
           type: "p",
           text: {
-            en: "The data has to live on the device, work offline and still match when the same person opens the iPhone app and the web app.",
-            es: "Los datos tienen que vivir en el dispositivo, funcionar sin conexión y aun así coincidir cuando la misma persona abre la app de iPhone y la web.",
+            en: "I wanted the data to live on the device, work offline and still match when the same person opens the iPhone app and the web app.",
+            es: "Quería que los datos vivieran en el dispositivo, funcionaran sin conexión y aun así coincidieran cuando la misma persona abre la app de iPhone y la web.",
           },
         },
       ],
@@ -57,8 +57,8 @@ export const keepwell: Writeup = {
         {
           type: "p",
           text: {
-            en: "Three public repositories. **keepwell-ios** is the iPhone app, in Swift and SwiftUI, with SwiftData on the device and widgets. **keepwell-web** is the same app for the browser, installable as a PWA, with its data in IndexedDB. **keepwell-api** syncs them.",
-            es: "Tres repositorios públicos. **keepwell-ios** es la app de iPhone, en Swift y SwiftUI, con SwiftData en el dispositivo y widgets. **keepwell-web** es la misma app para el navegador, instalable como PWA, con sus datos en IndexedDB. **keepwell-api** las sincroniza.",
+            en: "It's three public repositories. **keepwell-ios** is the iPhone app, in Swift and SwiftUI, with SwiftData on the device and widgets. **keepwell-web** is the same app for the browser, installable as a PWA, with its data in IndexedDB. **keepwell-api** syncs the two.",
+            es: "Son tres repositorios públicos. **keepwell-ios** es la app de iPhone, en Swift y SwiftUI, con SwiftData en el dispositivo y widgets. **keepwell-web** es la misma app para el navegador, instalable como PWA, con sus datos en IndexedDB. **keepwell-api** sincroniza las dos.",
           },
         },
         { type: "custom", component: "RepoLinks" },
@@ -85,8 +85,8 @@ export const keepwell: Writeup = {
           type: "custom",
           component: "McpSession",
           caption: {
-            en: "A drawing of a session in Claude Code, not a recording. The tools and fields are the real ones; the amounts are invented.",
-            es: "Un dibujo de una sesión en Claude Code, no una grabación. Las herramientas y los campos son los reales; los montos son inventados.",
+            en: "A drawing of a conversation in Claude Desktop, not a recording. The tools and the views they draw inside the chat are the real ones; the amounts are invented.",
+            es: "Un dibujo de una conversación en Claude Desktop, no una grabación. Las herramientas y las vistas que dibujan dentro del chat son las reales; los montos son inventados.",
           },
         },
       ],
@@ -97,21 +97,21 @@ export const keepwell: Writeup = {
         {
           type: "p",
           text: {
-            en: "Both apps keep the whole ledger. Making them converge without losing a payment showed gaps in my own domain:",
-            es: "Las dos apps guardan el libro completo. Hacer que converjan sin perder un pago mostró huecos en mi propio dominio:",
+            en: "Both apps keep the whole ledger, and getting them to converge without losing a payment showed me gaps in my own domain:",
+            es: "Las dos apps guardan el libro completo, y lograr que converjan sin perder un pago me mostró huecos en mi propio dominio:",
           },
         },
         {
           type: "list",
           items: {
             en: [
-              "**A loan's payments lived in an array on the loan.** A payment made on the other device could be overwritten, so each payment became its own row.",
-              "**Recurring payments got random ids.** Two offline devices would create the same rent twice. Now the id comes from the rule and the occurrence, so it is the same row everywhere.",
-              "**A deletion is final.** A later save cannot bring a deleted row back.",
-              "**A clock ahead cannot win.** The server bounds each change's time by its own clock.",
+              "**A loan's payments lived in an array on the loan.** A payment made on the other device could be overwritten, so I made each payment its own row.",
+              "**Recurring payments got random ids.** Two offline devices would create the same rent twice. Now the id comes from the rule and the occurrence, so it's the same row everywhere.",
+              "**A deletion is final.** A later save can't bring a deleted row back.",
+              "**A clock that runs ahead can't win.** The server bounds each change's time by its own clock.",
             ],
             es: [
-              "**Los pagos de un préstamo vivían en una lista dentro del préstamo.** Un pago hecho en el otro dispositivo podía sobrescribirse, así que cada pago pasó a ser su propia fila.",
+              "**Los pagos de un préstamo vivían en una lista dentro del préstamo.** Un pago hecho en el otro dispositivo podía sobrescribirse, así que hice de cada pago su propia fila.",
               "**Los pagos recurrentes tenían ids al azar.** Dos dispositivos sin conexión creaban el mismo alquiler dos veces. Ahora el id sale de la regla y de la ocurrencia, así que es la misma fila en todos lados.",
               "**Un borrado es definitivo.** Un guardado posterior no puede revivir una fila borrada.",
               "**Un reloj adelantado no gana.** El servidor acota la hora de cada cambio con su propio reloj.",
@@ -141,8 +141,8 @@ export const keepwell: Writeup = {
         {
           type: "p",
           text: {
-            en: "The domain exists three times, and the API's copy of the web's is never edited. Shared test fixtures run in all three suites, so a copy that drifts fails a test.",
-            es: "El dominio existe tres veces, y la copia que tiene la API del de la web nunca se edita. Los mismos datos de prueba corren en las tres suites, así que una copia que se desvía rompe una prueba.",
+            en: "The domain exists three times, and I never edit the API's copy of the web one. Shared test fixtures run in all three suites, so a copy that drifts fails a test.",
+            es: "El dominio existe tres veces, y nunca edito la copia que tiene la API del de la web. Los mismos datos de prueba corren en las tres suites, así que una copia que se desvía rompe una prueba.",
           },
         },
       ],
