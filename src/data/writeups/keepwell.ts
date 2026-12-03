@@ -5,16 +5,16 @@ import type { Writeup } from "./types"
 export const keepwell: Writeup = {
   slug: "keepwell",
   lead: {
-    en: "Keepwell is where I keep track of my own money, which sits in two currencies. It's an iPhone app, a web app and the API that syncs them, and it works with no signal and no account.",
-    es: "Keepwell es la app donde llevo mis cuentas, que están en dos monedas. Tiene app de iPhone, app web y una API que las sincroniza, y funciona sin señal y sin cuenta.",
+    en: "I keep my money in two currencies, and I wanted one place to keep track of all of it, on my phone and on my computer, that I could trust even with no signal. So I built Keepwell for myself, and I use it every day. It's an iPhone app, a web app and an API that keeps the two in sync, and it works with no signal and without an account.",
+    es: "Mi dinero está en dos monedas, y quería un solo lugar para llevar todas mis cuentas, en el teléfono y en la compu, en el que pudiera confiar aunque no tuviera señal. Así que hice Keepwell para mí, y la uso todos los días. Tiene una app de iPhone, una app web y una API que las mantiene sincronizadas, y funciona sin señal y sin necesidad de cuenta.",
   },
   pageTitle: {
     en: "Keepwell: a personal finance ledger on iPhone and the web",
     es: "Keepwell: un libro de cuentas personal en iPhone y la web",
   },
   description: {
-    en: "How I built Keepwell, a personal finance ledger for two currencies: a SwiftUI iPhone app, a Next.js web app and a Hono API on AWS that syncs them, with an MCP server.",
-    es: "Cómo construí Keepwell, un libro de cuentas personal para dos monedas: una app de iPhone en SwiftUI, una app web en Next.js y una API en Hono sobre AWS que las sincroniza, con un servidor MCP.",
+    en: "How I built Keepwell, my personal finance ledger for two currencies, with a SwiftUI iPhone app, a Next.js web app, a Hono API on AWS that syncs them and an MCP server.",
+    es: "Cómo hice Keepwell, mi libro de cuentas personal en dos monedas, con una app de iPhone en SwiftUI, una app web en Next.js, una API en Hono sobre AWS que las sincroniza y un servidor MCP.",
   },
   // The home page's tile picture: real captures (the iPhone app and the web app, sample data).
   cover: {
@@ -34,34 +34,37 @@ export const keepwell: Writeup = {
   chapters: [
     {
       heading: {
-        en: "Two currencies, one ledger",
-        es: "Dos monedas, un libro",
+        en: "Why I built it",
+        es: "Por qué la hice",
       },
       blocks: [
         {
           type: "p",
           text: {
-            en: "Keepwell never adds up amounts in different currencies: every amount is an exact decimal with its ISO 4217 code.",
-            es: "Keepwell nunca suma montos de monedas distintas: cada monto es un decimal exacto con su código ISO 4217.",
+            en: "In a money app, the numbers have to be right or nothing else matters. So the first rule I set was that Keepwell never adds up amounts in different currencies, because that would be like adding apples and oranges. Every amount is stored as an exact decimal, next to its currency code from ISO 4217, the standard three-letter codes like USD.",
+            es: "En una app de dinero, si los números no cuadran, lo demás no importa. Por eso la primera regla que me puse fue que Keepwell nunca sumara montos de monedas distintas, porque sería como sumar peras con manzanas. Cada monto se guarda como un decimal exacto, junto con el código de su moneda según ISO 4217, los códigos estándar de tres letras como USD.",
           },
         },
         {
           type: "p",
           text: {
-            en: "The data lives on the device and the app works offline. Even so, the iPhone and the web have to show the same thing.",
-            es: "Los datos viven en el dispositivo y la app funciona sin conexión. Aun así, el iPhone y la web tienen que mostrar lo mismo.",
+            en: "I also wanted it to work offline, because a ledger is only useful if you can use it wherever you are. So the data lives on your device, and the app opens and works even without signal. The catch is that the iPhone and the web each keep their own copy, and they still have to show the same numbers. That ended up being the hardest part of the whole project, and I'll get to it further down.",
+            es: "También quería que funcionara sin conexión, porque un libro de cuentas solo sirve si lo puedes usar donde estés. Por eso los datos viven en tu dispositivo, y la app abre y funciona aunque no tengas señal. El detalle es que el iPhone y la web guardan cada uno su propia copia, y aun así tienen que mostrar los mismos números. Eso terminó siendo lo más difícil de todo el proyecto, y te lo cuento más abajo.",
           },
         },
       ],
     },
     {
-      heading: { en: "Three repositories", es: "Tres repositorios" },
+      heading: {
+        en: "Three apps, three repos",
+        es: "Tres apps, tres repositorios",
+      },
       blocks: [
         {
           type: "p",
           text: {
-            en: "It's three public repos. **keepwell-ios** is the iPhone app, in Swift and SwiftUI, with SwiftData and widgets. **keepwell-web** is the same app in the browser, installable as a PWA, with its data in IndexedDB. **keepwell-api** is what syncs them.",
-            es: "Son tres repositorios públicos. **keepwell-ios** es la app de iPhone, en Swift y SwiftUI, con SwiftData y widgets. **keepwell-web** es la misma app en el navegador, instalable como PWA, con sus datos en IndexedDB. **keepwell-api** es la que las sincroniza.",
+            en: "I split it into three public repos. **keepwell-ios** is the iPhone app, written in Swift and SwiftUI, with SwiftData for storage and widgets. **keepwell-web** is the same app in the browser. You can install it as a PWA, which is a website that installs and behaves like an app, and it keeps its data in IndexedDB, the browser's own database. **keepwell-api** is the server that keeps the two in sync.",
+            es: "Lo dividí en tres repositorios públicos. **keepwell-ios** es la app de iPhone, hecha en Swift y SwiftUI, con SwiftData para guardar los datos y con widgets. **keepwell-web** es la misma app en el navegador. Se puede instalar como PWA, que es una página web que se instala y se comporta como una app, y guarda sus datos en IndexedDB, la base de datos del propio navegador. **keepwell-api** es el servidor que mantiene las dos sincronizadas.",
           },
         },
         { type: "custom", component: "RepoLinks" },
@@ -80,8 +83,8 @@ export const keepwell: Writeup = {
         {
           type: "p",
           text: {
-            en: "You don't need an account: without one, everything stays on your device. The account is optional and invite-only, and it's what turns sync on.",
-            es: "No necesitas cuenta: sin ella, todo se queda en tu dispositivo. La cuenta es opcional, solo por invitación, y es la que activa la sincronización.",
+            en: "I decided you shouldn't need an account to use it. Without one, everything simply stays on your device, and nobody else holds your data. The account is optional and invite-only, and its only job is to turn on sync between your devices.",
+            es: "Decidí que no hiciera falta una cuenta para usarla. Sin cuenta, todo se queda en tu dispositivo y nadie más tiene tus datos. La cuenta es opcional, solo por invitación, y lo único que hace es activar la sincronización entre tus dispositivos.",
           },
         },
       ],
@@ -92,67 +95,74 @@ export const keepwell: Writeup = {
         {
           type: "p",
           text: {
-            en: "The same API runs an MCP server. With your permission, Claude can work directly on your ledger.",
-            es: "La misma API corre un servidor MCP. Con tu permiso, Claude puede trabajar directamente sobre tus cuentas.",
+            en: 'The same API also runs an MCP server. MCP is a standard way to connect an AI assistant to an app\'s tools, a bit like a plug that any assistant can use. It sits behind OAuth, the same kind of permission screen you see with "Sign in with Google", so with your permission Claude can read and work directly on your ledger. This is actually how I use Keepwell most of the time. I send Claude my invoices, paid receipts and bank statements, and it enters them for me. Entering things by hand is comfortable too, but this is much faster.',
+            es: 'La misma API también corre un servidor MCP. MCP es una forma estándar de conectar un asistente de IA con las herramientas de una app, algo así como un enchufe que cualquier asistente puede usar. Está detrás de OAuth, el mismo tipo de pantalla de permiso que ves con "Iniciar sesión con Google", así que, con tu permiso, Claude puede leer y trabajar directamente sobre tus cuentas. De hecho, así es como más uso Keepwell. Le mando a Claude mis facturas, los comprobantes de lo que pagué y los estados de cuenta del banco, y él los registra por mí. Anotarlos a mano también es cómodo, pero así es mucho más rápido.',
           },
         },
         {
           type: "custom",
           component: "McpSession",
           caption: {
-            en: "A drawing of a conversation in Claude Desktop, not a recording. The tools and the views are the real ones; the amounts are made up.",
-            es: "Un dibujo de una conversación en Claude Desktop, no una grabación. Las herramientas y las vistas son las reales; los montos, inventados.",
+            en: "This is a drawing of a conversation in Claude Desktop, not a recording. The tools and the views are the real ones, but the amounts are made up.",
+            es: "Es un dibujo de una conversación en Claude Desktop, no una grabación. Las herramientas y las vistas son las reales, pero los montos son inventados.",
           },
         },
       ],
     },
     {
       heading: {
-        en: "Making two copies agree",
+        en: "Getting two copies to agree",
         es: "Que dos copias coincidan",
       },
       blocks: [
         {
           type: "p",
           text: {
-            en: "Both apps keep the whole ledger. The hard part was getting the two copies to agree without losing a payment, and that's where the gaps in my own model showed up.",
-            es: "Las dos apps guardan el libro completo. Lo difícil fue que las dos copias coincidieran sin perder un pago, y ahí aparecieron los huecos de mi propio modelo.",
+            en: "Both apps keep the whole ledger. Syncing them is like two people keeping the same notebook and comparing pages every so often: if they each wrote something different on the same line, someone has to decide what stays. Losing a payment was the one thing the app could never do, and getting the two copies to agree without that happening is what cost me the most, and that's where I found the gaps in my own data model.",
+            es: "Las dos apps guardan el libro completo. Sincronizarlas es como si dos personas llevaran el mismo cuaderno y cada cierto tiempo compararan las páginas: si cada una escribió algo distinto en la misma línea, alguien tiene que decidir qué se queda. Perder un pago era lo único que la app no podía hacer nunca, y lograr que las dos copias coincidieran sin que eso pasara fue lo que más me costó, y ahí me encontré con los huecos de mi propio modelo de datos.",
           },
         },
         {
           type: "p",
           text: {
-            en: "A loan's payments lived in an array on the loan, and a payment made on the other device could overwrite it. Now each payment is its own row. Recurring payments had random ids, so two offline devices would each create this month's rent. Now the id comes from the rule and the occurrence, and the same event is the same row everywhere.",
-            es: "Los pagos de un préstamo vivían en una lista dentro del préstamo, y un pago hecho en el otro dispositivo podía pisarla. Ahora cada pago es su propia fila. Los pagos recurrentes tenían ids al azar: dos dispositivos sin conexión creaban cada uno el alquiler del mes. Ahora el id sale de la regla y de la ocurrencia, y el mismo evento es la misma fila en todos lados.",
+            en: "At first, a loan's payments lived in a list inside the loan, so a payment made on the other device could overwrite the whole list. I changed it so each payment is its own row. Recurring payments also had random ids, so two devices that were offline would each create this month's rent. Now the id is built from the rule and which repetition of it this is, so the same payment is the same row everywhere.",
+            es: "Al principio, los pagos de un préstamo vivían en una lista dentro del préstamo, así que un pago hecho en el otro dispositivo podía pisar la lista entera. Lo cambié para que cada pago sea su propia fila. Los pagos recurrentes también tenían ids al azar, y dos dispositivos sin conexión creaban cada uno el alquiler del mes. Ahora el id se arma con la regla y con cuál de sus repeticiones es, así que el mismo pago es la misma fila en todos lados.",
           },
         },
         {
           type: "p",
           text: {
-            en: "Two more rules. A deletion is final: a later save can't bring the row back. And a clock that runs ahead can't win, because the server bounds each change's time with its own.",
-            es: "Dos reglas más. Un borrado es definitivo: un guardado posterior no revive la fila. Y un reloj adelantado no gana, porque el servidor acota la hora de cada cambio con la suya.",
+            en: "I added two more rules. A deletion is final, so a later save from another device can't bring the row back. And a device whose clock runs ahead can't win every argument, because the server checks the time of each change against its own clock.",
+            es: "También agregué dos reglas más. Un borrado es definitivo, así que un guardado posterior desde otro dispositivo no puede revivir la fila. Y un dispositivo con el reloj adelantado no puede ganar siempre, porque el servidor compara la hora de cada cambio con la suya.",
           },
         },
       ],
     },
     {
       heading: {
-        en: "One domain, three copies",
-        es: "Un dominio, tres copias",
+        en: "The same rules, three times",
+        es: "Las mismas reglas, tres veces",
       },
       blocks: [
         {
           type: "p",
           text: {
-            en: "The iPhone app uses Clean Architecture by feature: each one is three Swift packages (Domain, Data, Presentation), and the compiler enforces the boundaries. The web app is that same domain ported to TypeScript, over IndexedDB with a sync outbox. The API is Hono on a single Lambda, with Drizzle over Aurora DSQL and Terraform; there, a lint rule fails the build when a layer imports what it shouldn't.",
-            es: "La app de iPhone usa Clean Architecture por funcionalidad: cada una son tres paquetes de Swift (Domain, Data, Presentation), y el compilador hace respetar las fronteras. La app web es ese mismo dominio portado a TypeScript, sobre IndexedDB y con una cola de envío para sincronizar. La API es Hono en una sola Lambda, con Drizzle sobre Aurora DSQL y Terraform; ahí, una regla de lint rompe el build si una capa importa lo que no debe.",
+            en: "For the iPhone app I used Clean Architecture by feature. In plain words, each feature is split into layers so the money rules don't depend on screens or databases: three Swift packages called Domain, Data and Presentation, and the compiler won't let one cross into another where it shouldn't. The web app is that same domain ported to TypeScript, on top of IndexedDB, with an outbox, a queue of changes waiting to be sent. The API is Hono running on a single AWS Lambda, with Drizzle over Aurora DSQL and the infrastructure in Terraform. There, a lint rule fails the build if a layer imports something it shouldn't.",
+            es: "En la app de iPhone usé Clean Architecture por funcionalidad. Dicho fácil, cada funcionalidad se separa en capas para que las reglas del dinero no dependan de las pantallas ni de la base de datos: son tres paquetes de Swift llamados Domain, Data y Presentation, y el compilador no deja que uno se meta donde no debe. La app web es ese mismo dominio portado a TypeScript, sobre IndexedDB, con una cola de envío, una fila de cambios esperando a salir. La API es Hono corriendo en una sola Lambda de AWS, con Drizzle sobre Aurora DSQL y la infraestructura en Terraform. Ahí, una regla de lint rompe el build si una capa importa algo que no debe.",
           },
         },
         {
           type: "p",
           text: {
-            en: "So the domain exists three times, and I never hand-edit the API's copy of the web one. To keep them from drifting, the same test fixtures run in all three suites: if one copy changes, a test fails.",
-            es: "El dominio existe entonces tres veces, y la copia que la API tiene del de la web nunca la edito a mano. Para que no se desvíen, los mismos datos de prueba corren en las tres suites: si una copia cambia, falla una prueba.",
+            en: "That was a trade-off I chose on purpose. It means the domain, the core rules of the app, exists three times, and I never hand-edit the API's copy of the web one. To keep them from drifting apart, the same test data runs in all three test suites, so if one copy changes behaviour, a test fails right away. The biggest thing I took from this project is that sync is mostly a question of how you model the data, not of the network.",
+            es: "Fue un costo que acepté a propósito. Significa que el dominio, las reglas de fondo de la app, existe tres veces, y la copia que la API tiene del de la web nunca la edito a mano. Para que no se vayan separando, los mismos datos de prueba corren en las tres suites de pruebas, así que si una copia cambia su comportamiento, una prueba falla enseguida. Lo que más me llevo de este proyecto es que sincronizar es sobre todo una cuestión de cómo modelas los datos, no de la red.",
+          },
+        },
+        {
+          type: "p",
+          text: {
+            en: "Keepwell isn't on the App Store yet, but it has already changed how I handle my money. Now I know where I spend the most and on which days, and how to make my money go further. My personal finances are better for it, and I'm very happy with how it turned out. A few friends are trying it in the TestFlight beta and they're happy with it too, especially with how it helps them manage their subscriptions.",
+            es: "Keepwell todavía no está en la App Store, pero ya cambió cómo manejo mi dinero. Ahora sé en qué gasto más y qué días gasto más, y cómo sacarle más provecho a mi plata. Mis finanzas personales mejoraron, y estoy muy contento con cómo quedó. Algunos amigos la están probando en la beta de TestFlight y también están contentos, sobre todo con la gestión de suscripciones.",
           },
         },
       ],
@@ -180,8 +190,8 @@ export const keepwell: Writeup = {
             {
               name: "Hono",
               why: {
-                en: "The API: one app that runs on Lambda and locally.",
-                es: "La API: una sola app que corre en Lambda y en local.",
+                en: "The API, a single app that runs on Lambda and locally.",
+                es: "La API, una sola app que corre en Lambda y en local.",
               },
             },
             {

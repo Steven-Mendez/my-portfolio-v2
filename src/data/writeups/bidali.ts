@@ -10,16 +10,16 @@ export const bidali: Writeup = {
   mood: { opening: "ink" },
   slug: "bidali",
   lead: {
-    en: "Bidali is a home delivery app for Nicaragua. I built it at WERN, the agency where I work, as one of its own products. A business posts an order, a courier nearby delivers it, and the customer follows it from their phone.",
-    es: "Bidali es una app de entregas a domicilio para Nicaragua. La hice en WERN, la agencia donde trabajo, como un producto propio de la agencia. Un negocio publica un pedido, un repartidor que anda cerca lo lleva y el cliente lo sigue desde su teléfono.",
+    en: "In Nicaragua the postal service falls short, and we saw an opportunity there. Bidali is the home delivery app I built at WERN, the agency where I work, as one of its own products to go after that market. The idea is simple. A business posts an order, a courier who's nearby picks it up and delivers it, and the customer follows it from their phone.",
+    es: "En Nicaragua el servicio de correo es deficiente, y ahí vimos una oportunidad. Bidali es la app de entregas a domicilio que hice en WERN, la agencia donde trabajo, como uno de sus productos propios para entrar a ese mercado. La idea es sencilla. Un negocio publica un pedido, un repartidor que anda cerca lo recoge y lo lleva, y el cliente lo sigue desde su teléfono.",
   },
   pageTitle: {
-    en: "Bidali: Rust + SvelteKit Delivery App",
+    en: "Bidali: a delivery app in Rust and SvelteKit",
     es: "Bidali: app de entregas en Rust y SvelteKit",
   },
   description: {
-    en: "How I built Bidali, WERN's internal delivery platform: a Rust API, one SvelteKit codebase for the web, iOS and Android, and Google Cloud. Architecture and lessons.",
-    es: "Cómo construí Bidali, la plataforma de entregas interna de WERN: una API en Rust, una sola base SvelteKit para la web, iOS y Android, y Google Cloud. Arquitectura y lecciones.",
+    en: "How I built Bidali, WERN's internal delivery platform, with a Rust API, one SvelteKit codebase for the web, iOS and Android, and Google Cloud. The architecture and what I learned.",
+    es: "Cómo hice Bidali, la plataforma de entregas interna de WERN, con una API en Rust, una sola base en SvelteKit para la web, iOS y Android, y Google Cloud. La arquitectura y lo que aprendí.",
   },
   role: {
     en: "Full-stack engineer at WERN",
@@ -46,15 +46,15 @@ export const bidali: Writeup = {
         {
           type: "p",
           text: {
-            en: "The business, the courier and the customer all use the same app.",
-            es: "El negocio, el repartidor y el cliente usan la misma app.",
+            en: "We planned it so it could be sold to businesses (B2B) or offered straight to customers (B2C). Either way, it opens a new way to earn money, both for the people who deliver as couriers and for WERN as the one offering the service, and that helps the country's economy too. Three different people take part in every order, the business, the courier and the customer, and all three use the same app. Each one just sees the screens that matter to them. I wanted the customer to have as little friction as possible, so they don't need an account at all. They follow the order from the browser with the order code and their phone number.",
+            es: "Lo planeamos para venderlo a negocios (B2B) o directamente a los clientes (B2C). De cualquier forma, abre una nueva manera de ganar dinero, tanto para las personas que hacen entregas como repartidores como para WERN, que ofrece el servicio, y eso también ayuda a la economía del país. En cada pedido participan tres personas distintas, el negocio, el repartidor y el cliente, y las tres usan la misma app. Cada una solo ve las pantallas que le tocan. Quería que al cliente le costara lo menos posible, así que no necesita cuenta. Sigue el pedido desde el navegador con el código del pedido y su número de teléfono.",
           },
         },
         {
           type: "p",
           text: {
-            en: "Couriers are out on the street, often with a weak signal. I designed the app around that from day one.",
-            es: "El repartidor anda en la calle, muchas veces con mala señal. Diseñé la app pensando en eso desde el primer día.",
+            en: "The courier is the one I thought about most. They spend their time out on the street, often with a weak signal, and the app can't just freeze when the connection drops. So I designed it around that from day one.",
+            es: "En quien más pensé fue en el repartidor. Anda en la calle, muchas veces con mala señal, y la app no se puede quedar pegada cuando se cae la conexión. Por eso la diseñé pensando en eso desde el primer día.",
           },
         },
       ],
@@ -65,8 +65,8 @@ export const bidali: Writeup = {
         {
           type: "p",
           text: {
-            en: "The code is under NDA: I can show the product and how it's put together, but not what runs inside. The video at the top is an early build that follows three orders from start to finish.",
-            es: "El código está bajo NDA: puedo mostrar el producto y cómo está armado, pero no lo que corre por dentro. El video de arriba es una versión temprana y sigue tres pedidos de principio a fin.",
+            en: "The code is under NDA, a confidentiality agreement, so I can show you the product and how it's put together, but not the code itself. The video at the top is an early build that follows three orders from start to finish, and the drawing below walks through one of them step by step.",
+            es: "El código está bajo NDA, un acuerdo de confidencialidad, así que puedo enseñarte el producto y cómo está armado, pero no el código en sí. El video de arriba es una versión temprana que sigue tres pedidos de principio a fin, y el dibujo de abajo recorre uno de ellos paso a paso.",
           },
         },
         {
@@ -74,8 +74,8 @@ export const bidali: Writeup = {
           component: "OrderFlow",
           span: "wide",
           caption: {
-            en: "One order, from publication to delivery. A drawing made from the app's interface, not a capture; names, addresses and amounts are sample data.",
-            es: "Un pedido, de la publicación a la entrega. Es un dibujo hecho a partir de la interfaz, no una captura; los nombres, direcciones y montos son datos de ejemplo.",
+            en: "One order, from the moment it's published until it's delivered. It's a drawing based on the app's interface, not a capture, and the names, addresses and amounts are sample data.",
+            es: "Un pedido, desde que se publica hasta que se entrega. Es un dibujo hecho a partir de la interfaz de la app, no una captura, y los nombres, direcciones y montos son datos de ejemplo.",
           },
           text: {
             en: [
@@ -104,15 +104,15 @@ export const bidali: Writeup = {
         {
           type: "p",
           text: {
-            en: "Picking up, delivering and reporting a problem all work without internet: the app saves the action on the phone and sends it on its own when the signal comes back. The maps of Managua ship inside the app, so the screen is never blank.",
-            es: "Recoger, entregar y reportar un problema funcionan sin internet: la app guarda la acción en el teléfono y la manda sola cuando vuelve la señal. Los mapas de Managua van dentro de la app, y la pantalla nunca queda en blanco.",
+            en: "Picking up an order, delivering it and reporting a problem all work without internet. It works like a message you write with no signal. The app saves the action on the phone and sends it by itself as soon as the signal comes back, and the courier doesn't have to do anything. The maps of Managua also come inside the app, so the map is never a blank screen.",
+            es: "Recoger un pedido, entregarlo y reportar un problema funcionan sin internet. Funciona como un mensaje que escribes sin señal. La app guarda la acción en el teléfono y la manda sola en cuanto vuelve la señal, sin que el repartidor tenga que hacer nada. Los mapas de Managua también vienen dentro de la app, así que el mapa nunca se queda en blanco.",
           },
         },
         {
           type: "p",
           text: {
-            en: "With signal, the route comes from Mapbox and opens in Waze or Google Maps with one tap. Mapbox doesn't allow its routes to be stored. I read that in its terms before writing any code, which saved me a cache I'd have had to rip out.",
-            es: "Con señal, la ruta viene de Mapbox y se abre en Waze o Google Maps con un toque. Mapbox no permite guardar sus rutas. Lo leí en sus términos antes de programar, y me ahorré un caché que después habría tenido que quitar.",
+            en: "When there's signal, the route comes from Mapbox and opens in Waze or Google Maps with one tap. Here I learned that Mapbox doesn't allow its routes to be stored. I read that in its terms before writing any code, and it saved me from building a cache, a saved copy of the routes, that I'd have had to rip out later.",
+            es: "Cuando hay señal, la ruta viene de Mapbox y se abre en Waze o Google Maps con un toque. Aquí aprendí que Mapbox no permite guardar sus rutas. Lo leí en sus términos antes de ponerme a programar, y eso me ahorró hacer un caché, una copia guardada de las rutas, que después habría tenido que quitar.",
           },
         },
       ],
@@ -123,8 +123,8 @@ export const bidali: Writeup = {
         {
           type: "p",
           text: {
-            en: "The API is a single Rust service, split by business area: simple to deploy and to test. The front end is written once: the same SvelteKit app runs in the browser and, through Tauri, on iOS and Android. Only location and notifications needed native code. Everything server-side runs on Google Cloud, declared in Terraform.",
-            es: "La API es un solo servicio en Rust, dividido por áreas del negocio: fácil de desplegar y de probar. El front end se escribe una vez: la misma app en SvelteKit corre en el navegador y, con Tauri, en iOS y Android. Solo la ubicación y las notificaciones necesitaron código nativo. Todo lo que corre en un servidor está en Google Cloud, declarado en Terraform.",
+            en: "Behind the app there's an API, the server the app talks to. I wrote it as a single Rust service, organized by business area, which keeps it simple to deploy and to test. For the part people see, I decided to write the app only once instead of building and maintaining three separate apps. The same SvelteKit app runs in the browser and, wrapped with Tauri, as an app on iOS and Android, and only location and notifications needed code specific to each phone. Everything on the server side runs on Google Cloud, and I declared it in Terraform, which means the servers are described in code, like a recipe I can use to rebuild them.",
+            es: "Detrás de la app hay una API, el servidor con el que habla la app. La hice como un solo servicio en Rust, ordenado por áreas del negocio, y así es fácil de desplegar y de probar. La parte que ve la gente decidí escribirla una sola vez, en lugar de hacer y mantener tres apps por separado. La misma app en SvelteKit corre en el navegador y, envuelta con Tauri, como app en iOS y Android, y solo la ubicación y las notificaciones necesitaron código propio de cada teléfono. Todo lo del lado del servidor corre en Google Cloud, y lo declaré en Terraform, o sea que los servidores están descritos en código, como una receta con la que los puedo volver a armar.",
           },
         },
         {
@@ -152,15 +152,15 @@ export const bidali: Writeup = {
             {
               name: "Rust · Axum",
               why: {
-                en: "The API: one service, split by business area.",
-                es: "La API: un solo servicio, dividido por áreas del negocio.",
+                en: "The API, a single service split by business area.",
+                es: "La API, un solo servicio dividido por áreas del negocio.",
               },
             },
             {
               name: "PostgreSQL · PostGIS",
               why: {
-                en: "The data, with PostGIS to find what's nearby.",
-                es: "Los datos, con PostGIS para saber qué queda cerca.",
+                en: "The data, with PostGIS to find what's nearby on the map.",
+                es: "Los datos, con PostGIS para saber qué queda cerca en el mapa.",
               },
             },
             {

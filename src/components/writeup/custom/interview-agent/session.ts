@@ -80,8 +80,8 @@ export const session: { meta: Loc; rows: Row[] } = {
         },
       ],
       note: {
-        en: "The planner decides the topics. Before the call it read the offer and the CV and chose these seven, in this order.",
-        es: "El planificador decide los temas. Antes de la llamada leyó la oferta y el CV y eligió estos siete, en este orden.",
+        en: "The planner picks the topics. Before the call it read the offer and my CV and chose these seven, in this order.",
+        es: "El planificador elige los temas. Antes de la llamada leyó la oferta y mi CV y escogió estos siete, en este orden.",
       },
     },
     {
@@ -106,8 +106,8 @@ export const session: { meta: Loc; rows: Row[] } = {
         en: "Speeding up queries can mean very different things: the customer doesn't know which part they need, the advisor takes long to find it in the catalogue, there is no stock and nobody knows how or when it arrives, or the quote is held up by approvals. […] So I would spend the first 2 weeks at the counter and in the contact centre, watching a real query from start to finish.",
       },
       note: {
-        en: "Nothing is graded yet. The answer is saved as the voice pipeline confirms it, and only confirmed text counts as evidence.",
-        es: "Todavía no se califica nada. La respuesta se guarda cuando el reconocimiento de voz la confirma, y solo el texto confirmado cuenta como evidencia.",
+        en: "Nothing gets graded yet. My answer is saved once the voice pipeline confirms it, and only confirmed text counts as evidence.",
+        es: "Todavía no se califica nada. Mi respuesta se guarda cuando el reconocimiento de voz la confirma, y solo el texto confirmado cuenta como evidencia.",
       },
     },
     {
@@ -119,8 +119,8 @@ export const session: { meta: Loc; rows: Row[] } = {
         en: "You mentioned the time spent looking for parts and the returns caused by mistakes: if your observation confirmed that catalogue search is the main bottleneck, which concrete opportunity would you prioritise, and how would you estimate and verify its benefit over the rest of the month?",
       },
       note: {
-        en: "The interviewer decides to ask again. It builds on what was just said (searching for parts, returns). At mid-level it follows up once per topic, no more.",
-        es: "El entrevistador decide repreguntar. Se apoya en lo que acabas de decir (búsqueda de piezas, devoluciones). En nivel medio repregunta una vez por tema, no más.",
+        en: "The interviewer decides to ask again, building on what I'd just said about searching for parts and returns. At mid-level it follows up once per topic and no more.",
+        es: "El entrevistador decide repreguntar, y se apoya en lo que yo acababa de decir sobre la búsqueda de piezas y las devoluciones. En nivel medio repregunta una vez por tema y nada más.",
       },
     },
     {
@@ -132,8 +132,8 @@ export const session: { meta: Loc; rows: Row[] } = {
         en: "I would prioritise a part-search assistant for the advisors. They type the query the way the customer says it, or the model and year of the vehicle. […] In the last 2 weeks I run a pilot with 2 or 3 advisors using the real catalogue and compare their times and errors against the rest of the team.",
       },
       note: {
-        en: "The interviewer does not speak until the turn detector decides the answer is over. This is the part the bot in my story got wrong.",
-        es: "El entrevistador no habla hasta que el detector de turnos decide que la respuesta terminó. Esto es lo que el bot de mi historia hacía mal.",
+        en: "The interviewer doesn't speak until the turn detector decides I've finished. This is exactly what the bot in my story got wrong.",
+        es: "El entrevistador no habla hasta que el detector de turnos decide que terminé. Esto es justo lo que el bot de mi historia hacía mal.",
       },
     },
     {
@@ -145,7 +145,7 @@ export const session: { meta: Loc; rows: Row[] } = {
         en: "That pilot would let you compare speed and errors. Moving on to Interview Agent, can you tell me about a feature you took yourself from the need to a usable version, highlighting a decision of yours, why you made it and how you checked it worked?",
       },
       note: {
-        en: "The interviewer decides to move on. Topic 1 is covered, so it goes to topic 2.",
+        en: "The interviewer decides to move on. Topic 1 is covered, so it goes on to topic 2.",
         es: "El entrevistador decide avanzar. El tema 1 está cubierto, así que pasa al tema 2.",
       },
     },
@@ -158,8 +158,8 @@ export const session: { meta: Loc; rows: Row[] } = {
         en: "I didn't like how it took turns either, I mean the time between when I stop talking and when it speaks. Also, I didn't like the questions it asked me, or its clarifications. So I decided to make my own.",
       },
       note: {
-        en: "This is the story at the top of this page, told to the interviewer I built.",
-        es: "Esta es la historia del principio de esta página, contada al entrevistador que construí.",
+        en: "This is the story from the top of this page, told to the interviewer I built.",
+        es: "Es la misma historia del principio de esta página, contada al entrevistador que hice.",
       },
     },
     {
@@ -170,8 +170,8 @@ export const session: { meta: Loc; rows: Row[] } = {
         es: "El entrevistador terminó la despedida. Esto confirma que el agente la emitió, no que se reprodujera completa en tu navegador.",
       },
       note: {
-        en: "Closing: the farewell goes through the same audio, recognition is drained and the transcript is sealed. Results only exist after that.",
-        es: "Cierre: la despedida sale por el mismo audio, se vacía el reconocimiento y se sella la transcripción. Los resultados solo existen después.",
+        en: "To close, the farewell goes out through the same audio, the speech recognition finishes and the transcript is sealed. Only after that are there any results.",
+        es: "Para cerrar, la despedida sale por el mismo audio, el reconocimiento de voz termina y se sella la transcripción. Solo después de eso hay resultados.",
       },
     },
     {
@@ -193,8 +193,8 @@ export const session: { meta: Loc; rows: Row[] } = {
         },
       },
       note: {
-        en: "The evaluator decides per topic, and every judgment quotes what was said. Here it quotes the candidate and says what to practise.",
-        es: "El evaluador decide por tema, y cada juicio cita lo que se dijo. Aquí cita al candidato y dice qué practicar.",
+        en: "The evaluator judges each topic separately, and every judgment quotes what was said. Here it quotes me and tells me what to practise.",
+        es: "El evaluador juzga cada tema por separado, y cada juicio cita lo que se dijo. Aquí me cita y me dice qué practicar.",
       },
     },
     {
@@ -205,8 +205,8 @@ export const session: { meta: Loc; rows: Row[] } = {
         es: "Cobertura limitada del puesto. Algunos requisitos esenciales del puesto quedaron fuera de esta sesión. No hay nota global ni veredicto de contratación.",
       },
       note: {
-        en: "The evaluator decides: no overall score. A global score needs every essential requirement observed, and here some were missing.",
-        es: "El evaluador decide: no hay nota global. Una nota global exige haber observado todos los requisitos esenciales, y aquí faltaron algunos.",
+        en: "The evaluator decides there's no overall score. It only gives one when every essential requirement has come up, and here some were missing.",
+        es: "El evaluador decide que no hay nota global. Solo la da cuando salieron todos los requisitos esenciales, y aquí faltaron algunos.",
       },
     },
   ],
@@ -214,6 +214,6 @@ export const session: { meta: Loc; rows: Row[] } = {
 
 /** Notes under the transcripts: what is original and what is translated. */
 export const originNote: Loc = {
-  en: "A real practice session of mine, held in Spanish. The Spanish is verbatim; the English under it is my translation. The margin notes are mine.",
-  es: "Una práctica real mía. Las líneas son textuales. Las etiquetas de la app, que están en inglés, las traduje. Las notas del margen son mías.",
+  en: "A real practice session of mine, held in Spanish. The Spanish is word for word, and the English under it is my translation. The margin notes are mine too.",
+  es: "Es una práctica real mía. Las líneas son textuales. Las etiquetas de la app, que están en inglés, las traduje yo. Las notas del margen también son mías.",
 }

@@ -12,7 +12,7 @@ export const ui = {
   en: {
     "meta.title": "Steven Mendez (Ampaiz) — AI Engineer, Nicaragua",
     "meta.description":
-      "Steven Mendez, aka Steven Ampaiz: AI engineer in Managua, Nicaragua. I build products on top of LLMs: RAG, agents and evals, on Python and FastAPI backends, with a full stack background.",
+      "Hi, I'm Steven Mendez (Steven Ampaiz), an AI engineer in Managua, Nicaragua. I build products with LLMs, RAG, agents and evals, on Python and FastAPI backends.",
     "nav.language": "Language",
     "nav.sections": "Sections",
     // Section titles (`*.title`) equal their nav label (`nav.*`) on purpose:
@@ -42,20 +42,21 @@ export const ui = {
     "hero.image.alt":
       "Steven Mendez in profile against a cobalt blue backdrop, blue smoke rising, in the style of Cerati's Bocanada cover",
     // Bio: facts from LinkedIn (2026-10-24). body.1 is the lead, body.2 to
-    // body.4 the continuation (what an AI engineer is, the background, languages). `{codingAge}` and `{tenure}` are filled by About from the
+    // body.4 the continuation (stack, AI work, life outside code). `{codingAge}` and `{tenure}` are filled by About from the
     // profile and the earliest job's start date, so the count never goes stale.
     "about.title": "About",
     "about.body.1":
-      "Hi, I'm Steven, an AI engineer in Managua, Nicaragua. Online you'll find me as Steven Ampaiz. I've been programming since I was {codingAge} and doing it for a living for {tenure}.",
+      "Hi, I'm Steven, an AI engineer living in Managua, Nicaragua. I've been programming since I was {codingAge}, and for {tenure} I've been doing it professionally.",
     "about.body.2":
-      "I don't train models. I build products on the ones that already exist: an AI tutor with RAG, a voice interviewer run by three agents, and a platform that tests agents that use a computer.",
+      "I love Python, TypeScript, Rust and C#, and I do a bit of everything: backend, mobile, web and desktop.",
     "about.body.3":
-      "My background is backend and full stack (Python, React, AWS), so what I build with AI makes it to production. These days I work on the in-house products at WERN, a development agency.",
+      "Lately I've been building products around AI, or bringing AI into the features of products that already exist.",
     "about.body.4":
-      "I speak Spanish and English (B2), and I'm learning Japanese.",
+      "Outside of code I love music, video games and tech, and spending time with people who do what I do. If you're looking for someone like me, get in touch.",
     "stack.title": "Stack",
     // The closing line, set inside the numeral cell.
-    "stack.note": "Not a closed list. I learn whatever the project needs.",
+    "stack.note":
+      "It's not a closed list. I learn whatever each project needs.",
     // The numeral cell: tools listed.
     "stack.count.label": "technologies listed",
     "stack.services": "Services and extensions",
@@ -77,7 +78,7 @@ export const ui = {
     "work.filter": "Filter by technology",
     "work.all": "All",
     "work.more": "more",
-    "work.kind": "Filter by whose work it is",
+    "work.kind": "Filter by kind of work",
     "work.kind.own": "Own",
     "work.kind.work": "Professional",
     "work.tag.own": "Own project",
@@ -86,7 +87,7 @@ export const ui = {
     "work.pages": "Pages of projects",
     "work.prev": "Previous",
     "work.next": "Next",
-    "work.empty": "No project matches both filters.",
+    "work.empty": "There's no project that matches both filters.",
     "work.links": "Links",
     // The row's link to the project's write-up (`/work/<slug>/`).
     "work.read": "Read more",
@@ -123,7 +124,7 @@ export const ui = {
     "contact.copied.sr": "Email copied to clipboard",
     "footer.label": "Index",
     "footer.nav.label": "Sections",
-    "footer.social.label": "Elsewhere",
+    "footer.social.label": "Find me on",
     "footer.backToTop": "Back to top",
     "footer.soundtrack": "Soundtrack",
     // Gloss of the Spanish line in the credit; empty where the page is
@@ -133,7 +134,7 @@ export const ui = {
   es: {
     "meta.title": "Steven Mendez (Ampaiz) — Ingeniero de IA, Nicaragua",
     "meta.description":
-      "Steven Mendez, también Steven Ampaiz: ingeniero de IA en Managua, Nicaragua. Construyo productos sobre LLMs: RAG, agentes y evals, con backends en Python y FastAPI y experiencia full stack.",
+      "Hola, soy Steven Mendez (Steven Ampaiz), ingeniero de IA en Managua, Nicaragua. Hago productos con LLMs, RAG, agentes y evals, con backends en Python y FastAPI.",
     "nav.language": "Idioma",
     "nav.sections": "Secciones",
     "nav.home": "Inicio",
@@ -159,20 +160,21 @@ export const ui = {
     "hero.image.alt":
       "Steven Mendez de perfil sobre un fondo azul cobalto, con humo azul que sube, al estilo de la portada de Bocanada de Cerati",
     // Bio: facts from LinkedIn (2026-10-24). body.1 is the lead, body.2 to
-    // body.4 the continuation (what an AI engineer is, the background, languages). `{codingAge}` and `{tenure}` are filled by About from the
+    // body.4 the continuation (stack, AI work, life outside code). `{codingAge}` and `{tenure}` are filled by About from the
     // profile and the earliest job's start date, so the count never goes stale.
     "about.title": "Sobre mí",
     "about.body.1":
-      "Hola, soy Steven, ingeniero de IA en Managua, Nicaragua. En internet me encuentras como Steven Ampaiz. Programo desde los {codingAge} y llevo {tenure} viviendo de esto.",
+      "Hola, soy Steven, ingeniero de IA. Vivo en Managua, Nicaragua. Programo desde los {codingAge} años y llevo {tenure} dedicándome a esto de forma profesional.",
     "about.body.2":
-      "No entreno modelos: hago productos con los que ya existen. Un tutor de IA con RAG, un entrevistador por voz con tres agentes y una plataforma que pone a prueba agentes que usan una computadora.",
+      "Me encantan Python, TypeScript, Rust y C#, y hago un poco de todo: backend, móvil, web y escritorio.",
     "about.body.3":
-      "Vengo del backend y del full stack (Python, React, AWS): lo que hago con IA lo llevo hasta producción. Hoy trabajo en los productos propios de WERN, una agencia de desarrollo.",
-    "about.body.4": "Hablo español e inglés (B2), y estoy aprendiendo japonés.",
+      "Últimamente me dedico a crear productos con IA, o a llevar la IA a las funciones de productos que ya existen.",
+    "about.body.4":
+      "Fuera del código me encantan la música, los videojuegos y la tecnología, y convivir con gente que se dedica a lo mismo que yo. Si buscas a alguien como yo, escríbeme.",
     "stack.title": "Stack",
     // One muted line under the rows.
     "stack.note":
-      "No es una lista cerrada. Aprendo lo que el proyecto necesite.",
+      "No es una lista cerrada. Aprendo lo que cada proyecto necesite.",
     "stack.count.label": "tecnologías en la lista",
     "stack.services": "Servicios y extensiones",
     "section.note.role": "puesto",
@@ -191,7 +193,7 @@ export const ui = {
     "work.filter": "Filtrar por tecnología",
     "work.all": "Todos",
     "work.more": "más",
-    "work.kind": "Filtrar por de quién es el trabajo",
+    "work.kind": "Filtrar por tipo de trabajo",
     "work.kind.own": "Propios",
     "work.kind.work": "Profesionales",
     "work.tag.own": "Proyecto propio",
@@ -200,7 +202,7 @@ export const ui = {
     "work.pages": "Páginas de proyectos",
     "work.prev": "Anterior",
     "work.next": "Siguiente",
-    "work.empty": "Ningún proyecto coincide con los dos filtros.",
+    "work.empty": "No hay ningún proyecto que coincida con los dos filtros.",
     "work.links": "Enlaces",
     "work.read": "Leer más",
     "writeup.year": "Año",
@@ -234,7 +236,7 @@ export const ui = {
     "contact.copied.sr": "Correo copiado al portapapeles",
     "footer.label": "Índice",
     "footer.nav.label": "Secciones",
-    "footer.social.label": "En otros sitios",
+    "footer.social.label": "Encuéntrame en",
     "footer.backToTop": "Volver arriba",
     "footer.soundtrack": "Banda sonora",
     "footer.soundtrack.gloss": "",

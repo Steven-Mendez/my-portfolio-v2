@@ -7,16 +7,16 @@ export const benchmarkStudio: Writeup = {
   // is the tile picture on the home page.
   slug: "benchmark-studio",
   lead: {
-    en: "MILRD AI had a benchmark for agents that use a computer, but only an engineer with a terminal could run it. They hired me to build a web platform around it. Now the whole team runs it on AWS and creates new tasks just by describing them.",
-    es: "MILRD AI tenía un benchmark para agentes que usan una computadora, pero solo lo podía correr un ingeniero desde una terminal. Me contrataron para hacerle una plataforma web. Ahora todo el equipo lo corre en AWS y crea tareas nuevas con solo describirlas.",
+    en: "MILRD AI had a benchmark for AI agents that use a computer, but only an engineer at a terminal could run it, and only a programmer could add tasks to it. They hired me to build a web platform around it that the whole team could use. Now the team runs it on AWS from a web page and creates new tasks just by describing them.",
+    es: "MILRD AI tenía un benchmark para agentes de IA que usan una computadora, pero solo lo podía correr un ingeniero desde una terminal, y solo alguien que programara podía agregarle tareas. Me contrataron para hacerle una plataforma web que pudiera usar todo el equipo. Ahora el equipo lo corre en AWS desde una página web y crea tareas nuevas con solo describirlas.",
   },
   pageTitle: {
     en: "Benchmark Studio: Computer-Use Benchmark on AWS",
     es: "Estudio de Benchmarks: benchmark de computer-use en AWS",
   },
   description: {
-    en: "How I built an internal platform for MILRD AI to run a computer-use benchmark on AWS and author its tasks: FastAPI, React, isolated workers, a cost broker and Terraform.",
-    es: "Cómo construí una plataforma interna de MILRD AI para correr un benchmark de computer-use en AWS y crear sus tareas: FastAPI, React, workers aislados, un broker de costo y Terraform.",
+    en: "How I built an internal platform for MILRD AI to run a computer-use benchmark on AWS and author its tasks, with FastAPI, React, isolated workers, a cost broker and Terraform.",
+    es: "Cómo construí una plataforma interna de MILRD AI para correr un benchmark de computer-use en AWS y crear sus tareas, con FastAPI, React, workers aislados, un broker de costo y Terraform.",
   },
   role: {
     en: "Full-stack and AI engineer, direct contract",
@@ -28,22 +28,22 @@ export const benchmarkStudio: Writeup = {
   chapters: [
     {
       heading: {
-        en: "A benchmark behind a terminal",
-        es: "Un benchmark detrás de una terminal",
+        en: "A test only an engineer could run",
+        es: "Una prueba que solo un ingeniero podía correr",
       },
       blocks: [
         {
           type: "p",
           text: {
-            en: "The benchmark gives an AI agent a real desktop and a job (fill in a spreadsheet, fix a document, change a setting) and then checks whether it got done. Running it took a repository and a terminal.",
-            es: "El benchmark le da a un agente de IA un escritorio real y un encargo (llenar una hoja de cálculo, corregir un documento, cambiar una configuración) y después revisa si quedó hecho. Para correrlo hacían falta un repositorio y una terminal.",
+            en: "A benchmark is a fixed set of tests, like an exam that every AI model sits so you can compare them fairly. This one tests computer-use agents, AI models that operate a computer the way a person would, with a mouse and keyboard. It gives the agent a real desktop and a job (fill in a spreadsheet, fix a document, change a setting) and then checks whether it got done. The problem was that running it meant cloning a repository and typing commands in a terminal.",
+            es: "Un benchmark es un conjunto fijo de pruebas, como un examen que hacen todos los modelos de IA para poder compararlos de forma justa. Este pone a prueba agentes de computer-use, modelos de IA que manejan una computadora como lo haría una persona, con mouse y teclado. Le da al agente un escritorio real y un encargo (llenar una hoja de cálculo, corregir un documento, cambiar una configuración) y después revisa si quedó hecho. El problema era que para correrlo había que clonar un repositorio y escribir comandos en una terminal.",
           },
         },
         {
           type: "p",
           text: {
-            en: "Writing a new task was worse. A task is two pieces of code, one that prepares the desktop and one that checks the result, and the person who knows what a good task looks like is often not a programmer.",
-            es: "Crear una tarea nueva era peor. Una tarea son dos piezas de código, una que prepara el escritorio y otra que revisa el resultado, y quien sabe cómo es una buena tarea muchas veces no programa.",
+            en: "Writing a new task was even harder. Each task is two pieces of code, one that sets up the desktop and one that checks the result. But the person who knows what makes a good task is often not a programmer. That was the real problem to solve.",
+            es: "Crear una tarea nueva era todavía más difícil. Cada tarea son dos piezas de código, una que prepara el escritorio y otra que revisa el resultado. Pero la persona que sabe qué hace buena a una tarea muchas veces no programa. Ese era el problema de fondo.",
           },
         },
       ],
@@ -54,19 +54,19 @@ export const benchmarkStudio: Writeup = {
         {
           type: "p",
           text: {
-            en: "The benchmark itself stayed as it was. I put it behind a web page that does two things.",
-            es: "El benchmark quedó como estaba. Lo puse detrás de una página web que hace dos cosas.",
+            en: "The first decision was about scope. I didn't touch the benchmark itself. Instead I put it behind a web page that does two things, one for each problem.",
+            es: "La primera decisión fue de alcance. No toqué el benchmark en sí. Lo que hice fue ponerlo detrás de una página web que hace dos cosas, una por cada problema.",
           },
         },
         {
           type: "list",
           items: {
             en: [
-              "**Run it from the browser.** You pick the tasks and the model and press start; the platform brings up the desktops on AWS and collects the results.",
+              "**Run it from the browser.** You pick the tasks and the model and press start, and the platform brings up the desktops on AWS and collects the results.",
               "**Write tasks without code.** You describe the task and upload its files, and the platform writes it, tests it and publishes it.",
             ],
             es: [
-              "**Correrlo desde el navegador.** Eliges las tareas y el modelo y le das iniciar; la plataforma levanta los escritorios en AWS y recoge los resultados.",
+              "**Correrlo desde el navegador.** Eliges las tareas y el modelo, le das iniciar, y la plataforma levanta los escritorios en AWS y recoge los resultados.",
               "**Crear tareas sin programar.** Describes la tarea, subes sus archivos y la plataforma la escribe, la prueba y la publica.",
             ],
           },
@@ -82,8 +82,8 @@ export const benchmarkStudio: Writeup = {
             es: "Wireframe del creador de tareas: una barra lateral con corridas, tareas, el creador de tareas y nueva corrida; a la izquierda una conversación con el modelo y los archivos a enviar; en el centro el árbol de archivos y el código de la tarea; abajo, los controles que una tarea debe pasar antes del botón Publicar, y arriba un medidor de presupuesto.",
           },
           caption: {
-            en: "The task creator, as a wireframe. The product is internal, so this is a drawing, not a capture.",
-            es: "El creador de tareas, como wireframe. El producto es interno: es un dibujo, no una captura.",
+            en: "The task creator as a wireframe. The product is internal, so this is a drawing and not a capture.",
+            es: "El creador de tareas en wireframe. Como el producto es interno, esto es un dibujo y no una captura.",
           },
         },
       ],
@@ -97,8 +97,8 @@ export const benchmarkStudio: Writeup = {
         {
           type: "p",
           text: {
-            en: "A new task goes through four stages on its own, and a real agent attempts it before it's published.",
-            es: "Una tarea nueva recorre sola cuatro etapas, y un agente real la intenta antes de que se publique.",
+            en: "If anyone can create a task, someone has to make sure it works before the team relies on it. So a new task goes through four stages by itself, and before it's published a real agent attempts it. A task that fails that attempt doesn't get published.",
+            es: "Si cualquiera puede crear una tarea, alguien tiene que asegurarse de que funcione antes de que el equipo confíe en ella. Por eso una tarea nueva pasa sola por cuatro etapas, y antes de publicarse un agente real la intenta resolver. La tarea que falla ese intento no se publica.",
           },
         },
         {
@@ -127,30 +127,30 @@ export const benchmarkStudio: Writeup = {
         {
           type: "p",
           text: {
-            en: "That leaves an awkward question: who checks the checker? A grader that accepts anything looks exactly like one that works. So I wrote tests that take a correct result, break it slightly (a spreadsheet cell, a CSV row, a paragraph, a PDF, an image, an app setting) and confirm the grader says no.",
-            es: "Queda una pregunta incómoda: ¿quién revisa al que revisa? Un evaluador que acepta cualquier cosa se ve igual que uno que funciona. Escribí pruebas que toman un resultado correcto, lo dañan un poco (una celda, una fila de CSV, un párrafo, un PDF, una imagen, un ajuste de una app) y confirman que el evaluador lo rechaza.",
+            en: "That left me with an awkward question. If a program grades the agent, who checks the program? A grader that accepts anything looks exactly like one that works, and you'd never notice. So I wrote tests that take a correct result, break it slightly (a spreadsheet cell, a CSV row, a paragraph, a PDF, an image, an app setting) and make sure the grader says no.",
+            es: "Eso me dejó con una pregunta incómoda. Si un programa califica al agente, ¿quién revisa al programa? Un evaluador que acepta cualquier cosa se ve igualito a uno que funciona, y nunca te darías cuenta. Así que escribí pruebas que toman un resultado correcto, lo dañan un poco (una celda, una fila de CSV, un párrafo, un PDF, una imagen, un ajuste de una app) y se aseguran de que el evaluador lo rechace.",
           },
         },
       ],
     },
     {
       heading: {
-        en: "Generated code on a budget",
-        es: "Código generado, con presupuesto",
+        en: "Keeping generated code safe and on budget",
+        es: "Código generado, seguro y con presupuesto",
       },
       blocks: [
         {
           type: "p",
           text: {
-            en: "The first time a model-written task runs, nobody has read it. I treat it like a stranger's code: it runs isolated from the rest of the system until it has passed the checks.",
-            es: "Cuando la tarea que escribió un modelo corre por primera vez, nadie la ha leído. La trato como código de un desconocido: corre aislada del resto del sistema hasta que pasa los controles.",
+            en: "The first time a task written by a model runs, no person has read it yet. So I treat it like code from a stranger. It runs isolated from the rest of the system, in what's called a sandbox, a closed box where it can't touch anything else, until it has passed the checks.",
+            es: "Cuando una tarea que escribió un modelo corre por primera vez, ninguna persona la ha leído todavía. Por eso la trato como código de un desconocido. Corre aislada del resto del sistema, en lo que se llama un sandbox, una caja cerrada donde no puede tocar nada más, hasta que pasa los controles.",
           },
         },
         {
           type: "p",
           text: {
-            en: "The other worry is money: an agent stuck in a loop can spend a lot without anyone noticing. Workers never call the model directly; they go through a broker that keeps each job inside its budget.",
-            es: "Lo otro es el dinero: un agente atrapado en un ciclo puede gastar mucho sin que nadie lo note. Los workers nunca llaman al modelo directamente; pasan por un broker que mantiene cada trabajo dentro de su presupuesto.",
+            en: "The other risk was money. Every call to an AI model costs something, and an agent stuck in a loop can spend a lot without anyone noticing. So the workers never call the model directly. They go through a broker that works like a prepaid card, keeping each job within its budget.",
+            es: "El otro riesgo era el dinero. Cada llamada a un modelo de IA cuesta, y un agente atrapado en un ciclo puede gastar mucho sin que nadie se dé cuenta. Por eso los workers nunca llaman al modelo directamente. Pasan por un broker que funciona como una tarjeta prepago y mantiene cada trabajo dentro de su presupuesto.",
           },
         },
       ],
@@ -161,8 +161,8 @@ export const benchmarkStudio: Writeup = {
         {
           type: "p",
           text: {
-            en: "There's one API in the middle, and everything slow or risky happens somewhere else. The web app only talks to the API; the API keeps its state in a small database and hands out two kinds of work: validating a new task and running the benchmark. Everything on AWS is declared in Terraform.",
-            es: "Hay una sola API en el centro, y lo lento o riesgoso ocurre en otro lado. La app web solo habla con la API; la API guarda su estado en una base de datos pequeña y reparte dos tipos de trabajo: validar una tarea nueva y correr el benchmark. Todo lo de AWS está declarado en Terraform.",
+            en: "Behind it all there's one API in the middle, and anything slow or risky happens somewhere else. The web app only talks to the API. The API keeps its state in a small database and hands out two kinds of work, validating a new task and running the benchmark. Everything on AWS is declared in Terraform, which means the whole infrastructure is written down as code and can be rebuilt the same way every time. It's an internal tool, so I can't share more details, but it was a success. It was what the team needed and it met their expectations.",
+            es: "Por detrás hay una sola API en el centro, y todo lo lento o riesgoso pasa en otro lado. La app web solo habla con la API. La API guarda su estado en una base de datos pequeña y reparte dos tipos de trabajo, validar una tarea nueva y correr el benchmark. Todo lo de AWS está declarado en Terraform, o sea, toda la infraestructura está escrita como código y se puede levantar igual cada vez. Es una herramienta interna, así que no puedo dar más detalles, pero fue un éxito. Era lo que el equipo necesitaba y cumplió con lo que esperaban.",
           },
         },
         {
@@ -197,8 +197,8 @@ export const benchmarkStudio: Writeup = {
             {
               name: "SQLite",
               why: {
-                en: "The platform's state: one file, no database server to run.",
-                es: "El estado de la plataforma: un archivo, sin servidor de base de datos que mantener.",
+                en: "The platform's state, in one file with no database server to run.",
+                es: "El estado de la plataforma, en un solo archivo y sin servidor de base de datos que mantener.",
               },
             },
             {

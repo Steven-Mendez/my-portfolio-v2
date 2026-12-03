@@ -43,14 +43,14 @@ export const projects: readonly Project[] = [
     },
     built: {
       en: [
-        "A SwiftUI iPhone app that keeps its data on the device, and a Next.js web app that works offline as a PWA.",
-        "A Hono API on AWS Lambda over Aurora DSQL that syncs the two without losing a payment or a deletion.",
-        "An MCP server on the same API, behind OAuth, so an assistant can read the ledger with the person's permission.",
+        "I made a SwiftUI iPhone app that keeps its data on the device, and a Next.js web app that works offline as a PWA.",
+        "The two sync through a Hono API on AWS Lambda and Aurora DSQL, without losing a payment or a deletion.",
+        "The same API runs an MCP server behind OAuth, so an assistant can read the ledger if you give it permission.",
       ],
       es: [
-        "Una app de iPhone en SwiftUI que guarda sus datos en el dispositivo y una app web en Next.js que funciona sin conexión como PWA.",
-        "Una API en Hono sobre AWS Lambda y Aurora DSQL que sincroniza las dos sin perder un pago ni un borrado.",
-        "Un servidor MCP en la misma API, detrás de OAuth, para que un asistente lea el libro con permiso de la persona.",
+        "Hice una app de iPhone en SwiftUI que guarda sus datos en el dispositivo y una app web en Next.js que funciona sin conexión como PWA.",
+        "Las dos se sincronizan con una API en Hono sobre AWS Lambda y Aurora DSQL, sin perder un pago ni un borrado.",
+        "La misma API corre un servidor MCP detrás de OAuth, para que un asistente pueda leer tus cuentas si le das permiso.",
       ],
     },
     stack: [
@@ -73,18 +73,18 @@ export const projects: readonly Project[] = [
     title: "Bidali",
     year: "2026",
     summary: {
-      en: "A home delivery app for Nicaragua: a business posts an order, a courier delivers it and the customer follows it on a map.",
-      es: "Una app de entregas a domicilio para Nicaragua: el negocio publica el pedido, un repartidor lo lleva y el cliente lo sigue en el mapa.",
+      en: "A home delivery app for Nicaragua. A business posts an order, a courier delivers it and the customer follows it on a map.",
+      es: "Una app de entregas a domicilio para Nicaragua. El negocio publica el pedido, un repartidor lo lleva y el cliente lo sigue en el mapa.",
     },
     built: {
       en: [
-        "A Rust and Axum API over PostgreSQL with PostGIS, built to keep working when the courier loses signal.",
-        "One SvelteKit app for the web and, through Tauri, for iOS and Android.",
+        "The API is in Rust and Axum over PostgreSQL with PostGIS, and it's built to keep working when the courier loses signal.",
+        "It's a single SvelteKit app that runs on the web and, through Tauri, on iOS and Android.",
         "I declared Google Cloud in Terraform, with Firebase for sign-in, Mapbox for maps and Bunny for photos.",
       ],
       es: [
-        "Una API en Rust y Axum sobre PostgreSQL con PostGIS, hecha para seguir funcionando cuando el repartidor pierde la señal.",
-        "Una sola app en SvelteKit para la web y, a través de Tauri, para iOS y Android.",
+        "La API está en Rust y Axum sobre PostgreSQL con PostGIS, y está hecha para seguir funcionando cuando el repartidor pierde la señal.",
+        "Es una sola app en SvelteKit que corre en la web y, a través de Tauri, en iOS y Android.",
         "Declaré Google Cloud en Terraform, con Firebase para el acceso, Mapbox para los mapas y Bunny para las fotos.",
       ],
     },
@@ -116,12 +116,12 @@ export const projects: readonly Project[] = [
     built: {
       en: [
         "FastAPI services, migrated from Flask, serve product and pricing data over HTTP and push results live over Socket.IO.",
-        "Product data comes from Amazon, Walmart, Wayfair and eBay through a layer that tries each source in order: official APIs first, scraping providers after.",
+        "Product data comes from Amazon, Walmart, Wayfair and eBay through a layer that tries each source in order, official APIs first and scraping providers after.",
         "PostgreSQL with async SQLAlchemy for users and products, and a Redis cache with distributed locks in front of the slow lookups.",
       ],
       es: [
         "Servicios en FastAPI, migrados desde Flask, sirven productos y precios por HTTP y envían los resultados en vivo por Socket.IO.",
-        "Los datos de producto vienen de Amazon, Walmart, Wayfair y eBay a través de una capa que prueba cada fuente en orden: primero las APIs oficiales, después los proveedores de scraping.",
+        "Los datos de producto vienen de Amazon, Walmart, Wayfair y eBay a través de una capa que prueba cada fuente en orden, primero las APIs oficiales y después los proveedores de scraping.",
         "PostgreSQL con SQLAlchemy asíncrono para usuarios y productos, y una caché en Redis con locks distribuidos delante de las consultas lentas.",
       ],
     },
@@ -145,14 +145,14 @@ export const projects: readonly Project[] = [
     },
     built: {
       en: [
-        "Three AI agents share the work: one plans, one interviews you by voice and one grades.",
-        "A React web app and a FastAPI API, with the data in PostgreSQL.",
-        "An unfinished interview still gets feedback per topic, but no overall score.",
+        "Three AI agents split the work. One plans, another interviews you by voice and the last one grades.",
+        "I built a React web app and a FastAPI API, with the data in PostgreSQL.",
+        "If you don't finish an interview, you still get feedback per topic, just no overall score.",
       ],
       es: [
-        "Tres agentes de IA se reparten el trabajo: uno planifica, otro te entrevista por voz y otro califica.",
-        "Una app web en React y una API en FastAPI, con los datos en PostgreSQL.",
-        "Una entrevista incompleta igual recibe comentarios por tema, pero sin nota global.",
+        "Tres agentes de IA se reparten el trabajo. Uno planifica, otro te entrevista por voz y el último califica.",
+        "Hice una app web en React y una API en FastAPI, con los datos en PostgreSQL.",
+        "Si no terminas una entrevista, igual recibes comentarios por tema, solo que sin nota global.",
       ],
     },
     stack: ["React", "FastAPI", "LangGraph", "LiveKit", "OpenAI", "PostgreSQL"],
@@ -173,12 +173,12 @@ export const projects: readonly Project[] = [
     built: {
       en: [
         "I built all the front end from Daiara Flores's UX/UI design: Astro and Tailwind CSS, fluid from a phone to a wide desktop.",
-        "A sushi train that moves by itself, slows when you hover and can be dragged, plus a gallery, a poster carousel and a simulated reservation form.",
+        "There's a sushi train that moves on its own, slows down when you hover and can be dragged, plus a gallery, a poster carousel and a simulated reservation form.",
         "I deployed it on Vercel and cut the fonts down to the characters the site uses.",
       ],
       es: [
         "Hice todo el front end a partir del diseño UX/UI de Daiara Flores: Astro y Tailwind CSS, fluido desde un teléfono hasta un escritorio ancho.",
-        "Un tren de sushi que avanza solo, se frena al pasar el cursor y se puede arrastrar, más una galería, un carrusel de afiches y un formulario de reserva simulado.",
+        "Tiene un tren de sushi que avanza solo, se frena al pasar el cursor y se puede arrastrar, además de una galería, un carrusel de afiches y un formulario de reserva simulado.",
         "Lo desplegué en Vercel y recorté las fuentes a los caracteres que usa el sitio.",
       ],
     },
@@ -201,14 +201,14 @@ export const projects: readonly Project[] = [
     },
     built: {
       en: [
-        "A new task needs no programmer: the author uploads the files, a model writes the task and a real agent attempts it on a fresh desktop before it is published.",
+        "Adding a task doesn't take a programmer. The author uploads the files, a model writes the task and a real agent tries it on a fresh desktop before it's published.",
         "The code a model writes runs isolated, and every job has a budget for its model calls.",
-        "A React web app and a FastAPI API on AWS, all declared in Terraform and deployed from GitHub Actions.",
+        "The web app is React and the API is FastAPI, on AWS, all declared in Terraform and deployed from GitHub Actions.",
       ],
       es: [
-        "Una tarea nueva no necesita programador: el autor sube los archivos, un modelo escribe la tarea y un agente real la intenta en un escritorio nuevo antes de publicarse.",
+        "Para crear una tarea no hace falta programar. El autor sube los archivos, un modelo escribe la tarea y un agente real la intenta en un escritorio nuevo antes de publicarse.",
         "El código que escribe un modelo corre aislado, y cada trabajo tiene un presupuesto para sus llamadas al modelo.",
-        "Una app web en React y una API en FastAPI sobre AWS, todo declarado en Terraform y desplegado desde GitHub Actions.",
+        "La app web es React y la API es FastAPI, sobre AWS, todo declarado en Terraform y desplegado desde GitHub Actions.",
       ],
     },
     stack: [
@@ -225,24 +225,24 @@ export const projects: readonly Project[] = [
   },
   {
     // PENDIENTE DE STEVEN: no `repoUrl` until he says the repo is public.
-    // No Lighthouse figures until they are measured on v3.
+    // Lighthouse on v3 measured 2026-12-03 (mobile): all four categories 100.
     slug: "portfolio",
     title: "Portfolio",
     year: "2026",
     summary: {
-      en: "This site: my portfolio, designed like an album booklet.",
-      es: "Este sitio: mi portfolio, diseñado como el libreto de un disco.",
+      en: "This site. It's my portfolio, and I designed it like an album booklet.",
+      es: "Este sitio. Es mi portfolio, y lo diseñé como el libreto de un disco.",
     },
     built: {
       en: [
         "I built it with Astro, in English and Spanish.",
         "I use the same type sizes and spacing in every section.",
-        "The GSAP animations switch off without JavaScript or with reduced motion.",
+        "The GSAP animations turn off if JavaScript is off or you prefer reduced motion.",
       ],
       es: [
         "Lo hice con Astro, en inglés y español.",
         "Uso los mismos tamaños de letra y espacios en todas las secciones.",
-        "Las animaciones con GSAP se apagan sin JavaScript o con movimiento reducido.",
+        "Las animaciones con GSAP se apagan si no hay JavaScript o si prefieres movimiento reducido.",
       ],
     },
     stack: ["Astro", "TypeScript", "Tailwind CSS", "GSAP"],
@@ -260,14 +260,14 @@ export const projects: readonly Project[] = [
     },
     built: {
       en: [
-        "An Electron and React desktop app for Windows, macOS and Linux that updates itself.",
-        "Uploads survive a closed app or a lost connection: each recording waits in a queue saved on disk.",
-        "FastAPI API over PostgreSQL, with the video analysed later by a worker fed from a queue.",
+        "It's an Electron and React desktop app for Windows, macOS and Linux that updates itself.",
+        "Closing the app or losing the connection doesn't lose an upload, because each recording waits in a queue saved on disk.",
+        "The API is FastAPI over PostgreSQL, and a worker fed from a queue analyses the video later.",
       ],
       es: [
-        "App de escritorio en Electron y React para Windows, macOS y Linux que se actualiza sola.",
-        "Las subidas sobreviven a una app cerrada o a una conexión perdida: cada grabación espera en una cola guardada en disco.",
-        "API en FastAPI sobre PostgreSQL, con el video analizado después por un worker que lee de una cola.",
+        "Es una app de escritorio en Electron y React para Windows, macOS y Linux que se actualiza sola.",
+        "Si la app se cierra o se cae la conexión, no se pierde ninguna subida, porque cada grabación espera en una cola guardada en disco.",
+        "La API es FastAPI sobre PostgreSQL, y un worker que lee de una cola analiza el video después.",
       ],
     },
     stack: [
@@ -289,8 +289,8 @@ export const projects: readonly Project[] = [
     title: { en: "Lesson Graph", es: "Grafo de Lecciones" },
     year: "2025",
     summary: {
-      en: "An editor for study flowcharts: draw them by hand or let AI generate them.",
-      es: "Un editor de diagramas de estudio: los dibujas a mano o los genera la IA.",
+      en: "An editor for study flowcharts. You can draw them by hand or let AI generate them.",
+      es: "Un editor de diagramas de estudio. Los puedes dibujar a mano o dejar que la IA los genere.",
     },
     built: {
       en: [

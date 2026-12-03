@@ -166,8 +166,8 @@ export const stack: readonly StackGroup[] = [
   {
     id: "daily",
     label: {
-      en: "Daily work tools",
-      es: "Herramientas de trabajo diario",
+      en: "Tools I use every day",
+      es: "Herramientas que uso a diario",
     },
     items: [
       { name: "Claude Code", icon: "siClaude" },

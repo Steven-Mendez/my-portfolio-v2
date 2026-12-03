@@ -43,7 +43,7 @@ export const experience: readonly ExperienceEntry[] = [
     start: "2025-01",
     summary: {
       en: "A development agency. I did client projects end to end, such as Dupely (below), and now I work on its in-house products.",
-      es: "Agencia de desarrollo. Hice proyectos de clientes de punta a punta, como Dupely (abajo), y hoy trabajo en sus productos propios.",
+      es: "Una agencia de desarrollo. Hice proyectos de clientes de punta a punta, como Dupely (abajo), y hoy trabajo en sus productos propios.",
     },
     bullets: {
       en: [
@@ -88,13 +88,13 @@ export const experience: readonly ExperienceEntry[] = [
     },
     bullets: {
       en: [
-        "Built the backend the beta launched on: FastAPI services serving product and pricing data in real time.",
-        "Built the ingestion of products, price history and attributes from Amazon, Walmart and eBay: official APIs where they existed; otherwise in-house scraping or providers such as Bright Data and Oxylabs.",
+        "Built the backend the beta launched on, with FastAPI services that serve product and pricing data in real time.",
+        "Built the ingestion of products, price history and attributes from Amazon, Walmart and eBay, using official APIs where they existed and, where they didn't, in-house scraping or providers such as Bright Data and Oxylabs.",
         "Contributed to the PostgreSQL schema, the migrations and lookup performance, and proposed a Redis cache-aside for product data.",
       ],
       es: [
-        "Hice el backend con el que salió la beta: servicios en FastAPI que sirven productos y precios en tiempo real.",
-        "Hice la ingesta de productos, historial de precios y atributos de Amazon, Walmart y eBay: APIs oficiales donde las había; donde no, scraping propio o proveedores como Bright Data y Oxylabs.",
+        "Hice el backend con el que salió la beta, con servicios en FastAPI que sirven productos y precios en tiempo real.",
+        "Hice la ingesta de productos, historial de precios y atributos de Amazon, Walmart y eBay, con las APIs oficiales donde las había y, donde no, con scraping propio o proveedores como Bright Data y Oxylabs.",
         "Colaboré en el esquema de PostgreSQL, las migraciones y el rendimiento de las búsquedas, y propuse una caché de productos en Redis (cache-aside).",
       ],
     },
@@ -115,18 +115,18 @@ export const experience: readonly ExperienceEntry[] = [
     end: "2025-12",
     summary: {
       en: "A US company that builds AI copilots for teaching. A direct contract, alongside WERN and with its authorization.",
-      es: "Empresa de EE. UU. que hace copilotos de IA para la enseñanza. Contrato directo, en paralelo a WERN y con su autorización.",
+      es: "Una empresa de EE. UU. que hace copilotos de IA para la enseñanza. Contrato directo, en paralelo a WERN y con su autorización.",
     },
     bullets: {
       en: [
-        "Built the web platform their team uses to run a computer-use benchmark on AWS: it puts models through 20-50 tasks, scores the results and lets anyone write a new task without code.",
+        "Built the web platform their team uses to run a computer-use benchmark on AWS. It puts models through 20-50 tasks, scores the results and lets anyone write a new task without code.",
         "Built the flowchart editor of their training platform, with AI generation, and shipped LLM and RAG features (pgvector) inside their team, on two-week sprints.",
-        "Built Vidlog from start to finish: a desktop app that records gameplay with everything the player presses, and the backend that stores and analyses it as training data.",
+        "Built Vidlog from start to finish, a desktop app that records gameplay with everything the player presses, and the backend that stores and analyses it as training data.",
       ],
       es: [
-        "Hice la plataforma web con la que su equipo corre un benchmark de computer-use en AWS: pone a los modelos a resolver de 20 a 50 tareas, califica los resultados y deja crear tareas nuevas sin programar.",
+        "Hice la plataforma web con la que su equipo corre un benchmark de computer-use en AWS. Pone a los modelos a resolver de 20 a 50 tareas, califica los resultados y deja crear tareas nuevas sin programar.",
         "Hice el editor de diagramas de su plataforma de entrenamiento, con generación por IA, y funcionalidades con LLM y RAG (pgvector) dentro de su equipo, en sprints de dos semanas.",
-        "Hice Vidlog de principio a fin: una app de escritorio que graba partidas con todo lo que presiona el jugador, y el backend que las guarda y las analiza como datos de entrenamiento.",
+        "Hice Vidlog de principio a fin, una app de escritorio que graba partidas con todo lo que presiona el jugador, y el backend que las guarda y las analiza como datos de entrenamiento.",
       ],
     },
     stack: [
@@ -161,14 +161,14 @@ export const experience: readonly ExperienceEntry[] = [
     bullets: {
       en: [
         "Maintained and extended two legacy ASP.NET / SQL Server systems. The heaviest budget report went from **6 minutes to 7-15 seconds** once I rewrote and indexed its queries.",
-        "Built the warehouse and helpdesk systems end to end: .NET backend, React front end, integrations.",
+        "Built the warehouse and helpdesk systems end to end, with a .NET backend, a React front end and their integrations.",
         "Restored CI/CD after the on-premise servers were renewed, rotating credentials and repointing deployments.",
         "Mentored **8** interns on backend fundamentals and Git.",
       ],
       es: [
         "Mantuve y amplié dos sistemas heredados en ASP.NET y SQL Server. El reporte más pesado de presupuesto pasó de **6 minutos a 7-15 segundos** al optimizar sus consultas.",
-        "Hice de punta a punta los sistemas de bodega y helpdesk: backend en .NET, front end en React e integraciones.",
-        "Recuperé el CI/CD cuando se renovaron los servidores on-premise: roté credenciales y reapunté los despliegues.",
+        "Hice de punta a punta los sistemas de bodega y helpdesk, con backend en .NET, front end en React y sus integraciones.",
+        "Recuperé el CI/CD cuando se renovaron los servidores on-premise, rotando credenciales y reapuntando los despliegues.",
         "Fui mentor de **8** pasantes en fundamentos de backend y Git.",
       ],
     },
