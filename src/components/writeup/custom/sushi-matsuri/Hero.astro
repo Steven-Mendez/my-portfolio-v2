@@ -1,15 +1,11 @@
 ---
 /**
- * The page's cover: real captures of the live site, taken signed out. The
- * phone (its whole screen, at its real proportion) stands in front of the
- * desktop page, and both change slowly between the top of the page, the sushi
- * train and the reservation section. With reduced motion, or without CSS
- * animation, the first screen stays.
+ * The page's cover: real captures of the live site on a desktop, taken signed
+ * out. The page changes slowly between its top, the sushi train and the
+ * reservation section. With reduced motion, or without CSS animation, the
+ * first screen stays.
  */
 import { Image } from "astro:assets"
-import phoneMenu from "@/assets/work/sushi-matsuri/phone-menu.jpg"
-import phoneReservation from "@/assets/work/sushi-matsuri/phone-reservation.jpg"
-import phoneTop from "@/assets/work/sushi-matsuri/phone-top.jpg"
 import webMenu from "@/assets/work/sushi-matsuri/web-menu.jpg"
 import webReservation from "@/assets/work/sushi-matsuri/web-reservation.jpg"
 import webTop from "@/assets/work/sushi-matsuri/web-top.jpg"
@@ -23,11 +19,10 @@ interface Props {
 
 const { lang } = Astro.props
 const web = [webTop, webMenu, webReservation]
-const phone = [phoneTop, phoneMenu, phoneReservation]
 const alt =
   lang === "en"
-    ? "Captures of the live Sushi Matsuri 2026 site, in Japanese: a phone screen in front of the desktop page, both changing slowly between the top of the page, the sushi train and the reservation section."
-    : "Capturas del sitio en vivo de Sushi Matsuri 2026, en japonés: una pantalla de teléfono delante de la página de escritorio, ambas cambiando despacio entre el inicio de la página, el tren de sushi y la sección de reservas."
+    ? "Captures of the live Sushi Matsuri 2026 site, in Japanese: the desktop page, changing slowly between its top, the sushi train and the reservation section."
+    : "Capturas del sitio en vivo de Sushi Matsuri 2026, en japonés: la página de escritorio, que cambia despacio entre su inicio, el tren de sushi y la sección de reservas."
 const tag = lang === "en" ? "Capture · live site" : "Captura · sitio en vivo"
 ---
 
@@ -39,20 +34,8 @@ const tag = lang === "en" ? "Capture · live site" : "Captura · sitio en vivo"
           class:list={["sm-shot", `sm-s${i}`]}
           src={src}
           alt=""
-          widths={[480, 720, 1000]}
-          sizes="(min-width: 64rem) 36rem, 90vw"
-          loading={i === 0 ? "eager" : "lazy"}
-        />
-      ))}
-    </div>
-    <div class="sm-phone">
-      {phone.map((src, i) => (
-        <Image
-          class:list={["sm-shot", `sm-s${i}`]}
-          src={src}
-          alt=""
-          widths={[240, 400]}
-          sizes="(min-width: 64rem) 12rem, 30vw"
+          widths={[480, 720, 1000, 1400]}
+          sizes="(min-width: 64rem) 46rem, 90vw"
           loading={i === 0 ? "eager" : "lazy"}
         />
       ))}
@@ -79,28 +62,13 @@ const tag = lang === "en" ? "Capture · live site" : "Captura · sitio en vivo"
 
   .sm-web {
     position: absolute;
-    left: 29cqw;
+    left: 7cqw;
     top: 50%;
-    width: 67cqw;
+    width: 86cqw;
     aspect-ratio: 1512 / 806;
     transform: translateY(-56%);
     border: 1px solid var(--rule);
     border-radius: 0.5cqw;
-    overflow: hidden;
-  }
-
-  /* The whole phone screen at its real proportion, in a thin dark body. */
-  .sm-phone {
-    position: absolute;
-    left: 5cqw;
-    top: 50%;
-    height: 50cqw;
-    aspect-ratio: 780 / 1688;
-    transform: translateY(-50%);
-    border: 0.55cqw solid #0b0d14;
-    border-radius: 3.4cqw;
-    outline: 1px solid var(--rule);
-    box-sizing: content-box;
     overflow: hidden;
   }
 
