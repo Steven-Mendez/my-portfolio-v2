@@ -81,10 +81,20 @@ const members: Record<Exclude<CategoryId, "other">, readonly string[]> = {
     "Terraform",
     "Packer",
     "GitHub Actions",
+    "Vercel",
     "Grafana",
     "Sentry",
   ],
-  tooling: ["pytest", "ruff", "uv", "Lighthouse CI"],
+  tooling: [
+    "pytest",
+    "ruff",
+    "uv",
+    "Lighthouse CI",
+    "pnpm",
+    "Prettier",
+    "Husky",
+    "Commitlint",
+  ],
 }
 
 // "Astro 7", "Tailwind CSS 4": the version is not part of the name.

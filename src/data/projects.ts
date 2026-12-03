@@ -1,6 +1,6 @@
 /**
  * Selected projects, in the order the owner wants them shown: Keepwell,
- * Bidali, Dupely and Interview Agent lead, then the rest newest first. Years are the repositories' creation
+ * Bidali, Dupely, Interview Agent and Sushi Matsuri lead, then the rest newest first. Years are the repositories' creation
  * dates on GitHub (Bidali: its first migration). Interview Agent's copy comes from
  * `../v2/lib/data.ts` and `../v2/lib/case-studies.ts`.
  */
@@ -158,6 +158,33 @@ export const projects: readonly Project[] = [
     stack: ["React", "FastAPI", "LangGraph", "LiveKit", "OpenAI", "PostgreSQL"],
     repoUrl: "https://github.com/Steven-Mendez/interview-agent",
     liveUrl: "https://interview-agent-lime-seven.vercel.app",
+  },
+  {
+    // The owner's own project, with a UX/UI designer, Daiara Flores, who made
+    // the design; the front end is his. Year = creation of the repo on GitHub
+    // (2026-12-01). The event is fictional (the repo's README says so).
+    slug: "sushi-matsuri",
+    title: "Sushi Matsuri 2026",
+    year: "2026",
+    summary: {
+      en: "The bilingual landing page of a fictional sushi festival, in Japanese and Spanish, designed by Daiara Flores.",
+      es: "La página de aterrizaje bilingüe de un festival de sushi ficticio, en japonés y español, diseñada por Daiara Flores.",
+    },
+    built: {
+      en: [
+        "All the front end, built from Daiara Flores's UX/UI design: Astro and Tailwind CSS, fluid from a phone to a wide desktop.",
+        "A sushi train that moves by itself, slows when you hover and can be dragged, plus a gallery, a poster carousel and a simulated reservation form.",
+        "Deployed on Vercel, with fonts cut down to the characters the site uses.",
+      ],
+      es: [
+        "Todo el front end, construido a partir del diseño UX/UI de Daiara Flores: Astro y Tailwind CSS, fluido desde un teléfono hasta un escritorio ancho.",
+        "Un tren de sushi que avanza solo, se frena al pasar el cursor y se puede arrastrar, más una galería, un carrusel de afiches y un formulario de reserva simulado.",
+        "Desplegado en Vercel, con las fuentes recortadas a los caracteres que usa el sitio.",
+      ],
+    },
+    stack: ["Astro", "TypeScript", "Tailwind CSS", "Vercel"],
+    repoUrl: "https://github.com/Steven-Mendez/sushi-matsuri-2026",
+    liveUrl: "https://sushi-matsuri-2026.vercel.app",
   },
   {
     // Client work with private code (the "MILRD" entry in `experience.ts`): a

@@ -1,0 +1,168 @@
+---
+/**
+ * The page's cover: real captures of the live site, taken signed out. The
+ * phone (its whole screen, at its real proportion) stands in front of the
+ * desktop page, and both change slowly between the top of the page, the sushi
+ * train and the reservation section. With reduced motion, or without CSS
+ * animation, the first screen stays.
+ */
+import { Image } from "astro:assets"
+import phoneMenu from "@/assets/work/sushi-matsuri/phone-menu.jpg"
+import phoneReservation from "@/assets/work/sushi-matsuri/phone-reservation.jpg"
+import phoneTop from "@/assets/work/sushi-matsuri/phone-top.jpg"
+import webMenu from "@/assets/work/sushi-matsuri/web-menu.jpg"
+import webReservation from "@/assets/work/sushi-matsuri/web-reservation.jpg"
+import webTop from "@/assets/work/sushi-matsuri/web-top.jpg"
+
+interface Props {
+  lang: "en" | "es"
+  slug: string
+  writeup?: unknown
+  project?: unknown
+}
+
+const { lang } = Astro.props
+const web = [webTop, webMenu, webReservation]
+const phone = [phoneTop, phoneMenu, phoneReservation]
+const alt =
+  lang === "en"
+    ? "Captures of the live Sushi Matsuri 2026 site, in Japanese: a phone screen in front of the desktop page, both changing slowly between the top of the page, the sushi train and the reservation section."
+    : "Capturas del sitio en vivo de Sushi Matsuri 2026, en japonés: una pantalla de teléfono delante de la página de escritorio, ambas cambiando despacio entre el inicio de la página, el tren de sushi y la sección de reservas."
+const tag = lang === "en" ? "Capture · live site" : "Captura · sitio en vivo"
+---
+
+<div class="sm-hero tone-ink" role="img" aria-label={alt}>
+  <div class="sm-in" aria-hidden="true">
+    <div class="sm-web">
+      {web.map((src, i) => (
+        <Image
+          class:list={["sm-shot", `sm-s${i}`]}
+          src={src}
+          alt=""
+          widths={[480, 720, 1000]}
+          sizes="(min-width: 64rem) 36rem, 90vw"
+          loading={i === 0 ? "eager" : "lazy"}
+        />
+      ))}
+    </div>
+    <div class="sm-phone">
+      {phone.map((src, i) => (
+        <Image
+          class:list={["sm-shot", `sm-s${i}`]}
+          src={src}
+          alt=""
+          widths={[240, 400]}
+          sizes="(min-width: 64rem) 12rem, 30vw"
+          loading={i === 0 ? "eager" : "lazy"}
+        />
+      ))}
+    </div>
+    <p class="meta sm-tag">
+      <span class="sm-pip"></span>
+      {tag}
+    </p>
+  </div>
+</div>
+
+<style>
+  .sm-hero {
+    width: 100%;
+    height: 100%;
+    container-type: size;
+  }
+
+  .sm-in {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sm-web {
+    position: absolute;
+    left: 29cqw;
+    top: 50%;
+    width: 67cqw;
+    aspect-ratio: 1512 / 806;
+    transform: translateY(-56%);
+    border: 1px solid var(--rule);
+    border-radius: 0.5cqw;
+    overflow: hidden;
+  }
+
+  /* The whole phone screen at its real proportion, in a thin dark body. */
+  .sm-phone {
+    position: absolute;
+    left: 5cqw;
+    top: 50%;
+    height: 50cqw;
+    aspect-ratio: 780 / 1688;
+    transform: translateY(-50%);
+    border: 0.55cqw solid #0b0d14;
+    border-radius: 3.4cqw;
+    outline: 1px solid var(--rule);
+    box-sizing: content-box;
+    overflow: hidden;
+  }
+
+  .sm-shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+
+  .sm-s0 {
+    opacity: 1;
+  }
+
+  .sm-tag {
+    position: absolute;
+    right: 4cqw;
+    bottom: 2.2cqw;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: clamp(0.4rem, 1.6cqw, 0.625rem);
+  }
+
+  .sm-pip {
+    width: 0.3rem;
+    height: 0.5rem;
+    background: var(--color-red);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sm-shot {
+      animation: sm-cycle 15s ease-in-out infinite both;
+    }
+
+    .sm-s0 {
+      animation-delay: -0.6s;
+    }
+
+    .sm-s1 {
+      animation-delay: 4.4s;
+    }
+
+    .sm-s2 {
+      animation-delay: 9.4s;
+    }
+  }
+
+  @keyframes sm-cycle {
+    0% {
+      opacity: 0;
+    }
+    4%,
+    30% {
+      opacity: 1;
+    }
+    36%,
+    100% {
+      opacity: 0;
+    }
+  }
+</style>

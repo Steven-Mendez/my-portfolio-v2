@@ -29,6 +29,7 @@ import { interviewAgent } from "./interview-agent"
 import { keepwell } from "./keepwell"
 import { lessonGraph } from "./lesson-graph"
 import { portfolio } from "./portfolio"
+import { sushiMatsuri } from "./sushi-matsuri"
 import type { DiagramBlock, Writeup } from "./types"
 import { vidlog } from "./vidlog"
 
@@ -48,6 +49,7 @@ export const writeups: readonly Writeup[] = [
   bidali,
   dupely,
   interviewAgent,
+  sushiMatsuri,
   benchmarkStudio,
   portfolio,
   vidlog,
