@@ -7,8 +7,8 @@ export const benchmarkStudio: Writeup = {
   // is the tile picture on the home page.
   slug: "benchmark-studio",
   lead: {
-    en: "MILRD AI's benchmark for computer-using agents could only be run by an engineer with a terminal. On a direct contract, I built the web platform around it, so the whole team can run it on AWS and write new tasks by describing them.",
-    es: "El benchmark de MILRD AI para agentes que usan una computadora solo lo podía correr un ingeniero con una terminal. En un contrato directo construí la plataforma web alrededor de él, para que todo el equipo lo corra en AWS y escriba tareas nuevas describiéndolas.",
+    en: "MILRD AI had a benchmark for agents that use a computer, but only an engineer with a terminal could run it. They hired me directly to build a web platform around it. Now the whole team runs it on AWS and creates new tasks just by describing them.",
+    es: "MILRD AI tenía un benchmark para agentes que usan una computadora, pero solo lo podía correr un ingeniero desde una terminal. Me contrataron directamente para hacerle una plataforma web. Ahora todo el equipo lo corre en AWS y crea tareas nuevas con solo describirlas.",
   },
   pageTitle: {
     en: "Benchmark Studio: Computer-Use Benchmark on AWS",

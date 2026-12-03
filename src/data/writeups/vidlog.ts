@@ -17,8 +17,8 @@ export const vidlog: Writeup = {
   },
   mood: { opening: "navy" },
   lead: {
-    en: "A model that learns to play a video game has to watch people play, and it has to know what they pressed at every moment. Vidlog is the system I built for MILRD AI to collect exactly that: a desktop app that records the game together with the player's inputs, and the cloud behind it.",
-    es: "Un modelo que aprende a jugar un videojuego tiene que ver jugar a personas y saber qué presionaron en cada momento. Vidlog es el sistema que construí para MILRD AI para recoger justo eso: una app de escritorio que graba la partida junto con las entradas del jugador, y la nube que hay detrás.",
+    en: "For a model to learn to play a video game, it needs to watch people play and know what they pressed at every moment. Vidlog is what I built for MILRD AI to get that data: a desktop app that records the game along with everything the player presses, and the cloud backend that receives it.",
+    es: "Para que un modelo aprenda a jugar un videojuego, necesita ver a gente jugando y saber qué presionaron en cada momento. Vidlog es lo que hice para MILRD AI para conseguir esos datos: una app de escritorio que graba la partida junto con todo lo que presiona el jugador, y el backend en la nube que lo recibe.",
   },
   pageTitle: {
     en: "Vidlog: Electron App and FastAPI on AWS",

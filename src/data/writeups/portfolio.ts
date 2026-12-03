@@ -4,8 +4,8 @@ import type { Writeup } from "./types"
 export const portfolio: Writeup = {
   slug: "portfolio",
   lead: {
-    en: "This is the site you're reading, and I designed and built all of it. I wanted it to feel like opening a record's booklet, so I took the colours, red rhombuses and dots of Gustavo Cerati's 1999 album Bocanada and turned them into a few rules.",
-    es: "Este es el sitio que estás leyendo, y lo diseñé y construí yo por completo. Quería que se sintiera como abrir el libreto de un disco, así que tomé los colores, los rombos rojos y los puntos de Bocanada, el disco de Gustavo Cerati de 1999, y los convertí en unas pocas reglas.",
+    en: "This is the site you're reading. I designed it and coded it myself. I wanted it to feel like opening a record's booklet, so I took the colours, the red rhombuses and the dots from Bocanada, Gustavo Cerati's 1999 album, and turned them into a handful of rules.",
+    es: "Este es el sitio que estás leyendo. Lo diseñé y lo programé yo. Quería que se sintiera como abrir el libreto de un disco, así que agarré los colores, los rombos rojos y los puntos de Bocanada, el disco de Gustavo Cerati de 1999, y los convertí en unas pocas reglas.",
   },
   pageTitle: {
     en: "Astro Portfolio Build, Bocanada-Inspired",

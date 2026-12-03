@@ -6,8 +6,8 @@ import type { Writeup } from "./types"
 export const interviewAgent: Writeup = {
   slug: "interview-agent",
   lead: {
-    en: "Interview Agent is a voice app I built for practising job interviews. You give it your CV and the job offer, it interviews you out loud, and afterwards it shows you how to improve each answer.",
-    es: "Interview Agent es una app de voz que hice para practicar entrevistas de trabajo. Le das tu CV y la oferta, te entrevista en voz alta y después te muestra cómo mejorar cada respuesta.",
+    en: "I built Interview Agent to practise job interviews out loud. You give it your CV and the job offer, it interviews you by voice, and at the end it shows you how to improve each answer.",
+    es: "Hice Interview Agent para practicar entrevistas de trabajo hablando. Le das tu CV y la oferta, te entrevista en voz alta y al final te muestra cómo mejorar cada respuesta.",
   },
   pageTitle: {
     en: "Interview Agent: Voice AI Mock Interviews",

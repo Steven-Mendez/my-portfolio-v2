@@ -7,8 +7,8 @@ export const dupely: Writeup = {
   // is drawn in `design/client-work/`. No code and no internal figures.
   slug: "dupely",
   lead: {
-    en: "Dupely is a shopping assistant: while you look at a product, it finds the same item sold for less and scores how close each match is. I worked on its backend from December 2025 to April 2026, through WERN.",
-    es: "Dupely es un asistente de compras: mientras ves un producto, encuentra el mismo artículo a menor precio y le pone un puntaje a qué tan parecida es cada coincidencia. Trabajé en su backend de diciembre de 2025 a abril de 2026, a través de WERN.",
+    en: "Dupely is a shopping assistant: you're looking at a product and it finds you the same thing for less, with a score for how close each match is. I worked on the backend from December 2025 to April 2026, through WERN.",
+    es: "Dupely es un asistente de compras: estás viendo un producto y te busca lo mismo más barato, con un puntaje de qué tan parecida es cada opción. Yo trabajé en el backend, de diciembre de 2025 a abril de 2026, a través de WERN.",
   },
   pageTitle: {
     en: "Dupely: FastAPI Backend for a Shopping Assistant",

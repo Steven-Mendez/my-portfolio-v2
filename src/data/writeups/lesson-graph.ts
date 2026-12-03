@@ -74,8 +74,8 @@ export const lessonGraph: Writeup = {
     },
   },
   lead: {
-    en: "MILRD AI teaches medicine with flowcharts, and they used to be drawn outside the product. I built the editor inside their training platform where you draw them now, or have AI generate them. The same flowcharts reach students through Telegram bots.",
-    es: "MILRD AI enseña medicina con diagramas de flujo, y antes se dibujaban fuera del producto. Construí el editor dentro de su plataforma de entrenamiento, donde ahora se dibujan o se le pide a la IA que los genere. Los mismos diagramas llegan a los estudiantes por bots de Telegram.",
+    en: "MILRD AI teaches medicine with flowcharts, and they used to draw them outside their platform. I built the editor that now lives inside it: you draw them right there, or ask the AI to generate them. Those same flowcharts then reach students through Telegram bots.",
+    es: "MILRD AI enseña medicina con diagramas de flujo, y antes los dibujaban fuera de su plataforma. Yo hice el editor que ahora vive adentro: los dibujas ahí mismo o le pides a la IA que los genere. Después esos mismos diagramas les llegan a los estudiantes por bots de Telegram.",
   },
   pageTitle: {
     en: "Lesson Graph: React Flow Editor with AI Generation",

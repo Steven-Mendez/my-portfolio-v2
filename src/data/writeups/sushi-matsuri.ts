@@ -5,8 +5,8 @@ import type { Writeup } from "./types"
 export const sushiMatsuri: Writeup = {
   slug: "sushi-matsuri",
   lead: {
-    en: "Sushi Matsuri 2026 is a landing page for a sushi festival that doesn't exist. It began as a poster assignment for my Japanese class. Daiara Flores designed it, and I built all of its front end, which meant making a phone-sized page sell a party and still look like she drew it.",
-    es: "Sushi Matsuri 2026 es la página de un festival de sushi que no existe. Nació de una tarea de afiche para mi clase de japonés. Daiara Flores la diseñó y yo construí todo su front end, que era lograr que una página del tamaño de un teléfono vendiera una fiesta y aun así se viera como ella la dibujó.",
+    en: "In my Japanese class we got an assignment: make up a festival and design a poster for it. We took it further and ended up with the posters and a website too. Daiara Flores designed it and I coded it.",
+    es: "En mi clase de japonés nos dejaron una tarea: inventar un festival y hacerle un afiche. Lo llevamos más allá y terminamos haciendo los afiches y también la web. Daiara Flores la diseñó y yo la programé.",
   },
   pageTitle: {
     en: "Sushi Matsuri 2026: a bilingual landing page, designed by Daiara Flores",
@@ -41,8 +41,8 @@ export const sushiMatsuri: Writeup = {
         {
           type: "p",
           text: {
-            en: "This started as homework for my Japanese class: invent a festival and make a poster for it. We took it further and made the posters and a whole website. So the festival is made up, and the repository's README says so. The site is in Japanese at the root and in Spanish under /es/.",
-            es: "Esto empezó como una tarea de mi clase de japonés: inventar un festival y hacerle un afiche. Lo llevamos más allá e hicimos los afiches y también la web. Por eso el festival es inventado, y el README del repositorio lo dice. El sitio está en japonés en la raíz y en español bajo /es/.",
+            en: "Since it came out of a class assignment, the festival is made up, and the repository's README says so. The site is in Japanese at the root and in Spanish under /es/.",
+            es: "Como salió de una tarea de clase, el festival es inventado, y el README del repositorio lo dice. El sitio está en japonés en la raíz y en español bajo /es/.",
           },
         },
         {

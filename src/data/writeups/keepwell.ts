@@ -5,8 +5,8 @@ import type { Writeup } from "./types"
 export const keepwell: Writeup = {
   slug: "keepwell",
   lead: {
-    en: "A ledger in two currencies has to work with no signal and no account, and still agree with itself on the phone and on the web. Keepwell is the personal finance app I built around that: an iPhone app, a web app and the API that syncs them.",
-    es: "Un libro de cuentas en dos monedas tiene que funcionar sin señal y sin cuenta, y aun así coincidir consigo mismo en el teléfono y en la web. Keepwell es la app de finanzas personales que construí alrededor de eso: una app de iPhone, una app web y la API que las sincroniza.",
+    en: "Keepwell is the app I made to keep track of my own money, which I have in two currencies. It's an iPhone app, a web app and the API that keeps them in sync, and it works even with no signal and no account.",
+    es: "Keepwell es la app que hice para llevar mis propias cuentas, porque tengo mi dinero en dos monedas. Es una app de iPhone, una app web y la API que las sincroniza, y funciona aunque no tengas señal ni cuenta.",
   },
   pageTitle: {
     en: "Keepwell: a personal finance ledger on iPhone and the web",
