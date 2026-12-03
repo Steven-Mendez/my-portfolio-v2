@@ -4,6 +4,10 @@
  * out. The page changes slowly between its top, the sushi train and the
  * reservation section. With reduced motion, or without CSS animation, the
  * first screen stays.
+ *
+ * The capture fills the whole frame: the frame takes the capture's own
+ * proportion (instead of the shared 16:9), so nothing is cropped and no
+ * margin is left around it. The tag sits over its corner.
  */
 import { Image } from "astro:assets"
 import webMenu from "@/assets/work/sushi-matsuri/web-menu.jpg"
@@ -48,6 +52,11 @@ const tag = lang === "en" ? "Capture · live site" : "Captura · sitio en vivo"
 </div>
 
 <style>
+  /* The cover frame, at the capture's proportion (1512 × 806). */
+  :global(.writeup-hero:has(> .sm-hero)) {
+    aspect-ratio: 1512 / 806;
+  }
+
   .sm-hero {
     width: 100%;
     height: 100%;
@@ -62,13 +71,7 @@ const tag = lang === "en" ? "Capture · live site" : "Captura · sitio en vivo"
 
   .sm-web {
     position: absolute;
-    left: 7cqw;
-    top: 50%;
-    width: 86cqw;
-    aspect-ratio: 1512 / 806;
-    transform: translateY(-56%);
-    border: 1px solid var(--rule);
-    border-radius: 0.5cqw;
+    inset: 0;
     overflow: hidden;
   }
 
@@ -87,11 +90,14 @@ const tag = lang === "en" ? "Capture · live site" : "Captura · sitio en vivo"
 
   .sm-tag {
     position: absolute;
-    right: 4cqw;
-    bottom: 2.2cqw;
+    right: 2cqw;
+    bottom: 2cqw;
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    padding: 0.5em 0.8em;
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, var(--color-ink) 88%, transparent);
     font-size: clamp(0.4rem, 1.6cqw, 0.625rem);
   }
 
